@@ -7,10 +7,17 @@ import {
   STYLE_ORDER,
   STYLE_LABELS,
   STYLE_NOTES,
-  KUNDALINI_UNAVAILABLE_NOTE,
+  KUNDALINI_NOTE,
 } from "./data/sequences";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
-import type { CenterId, Pose, PoseImage, PracticeSequence, Style } from "./data/types";
+import type {
+  BreathPhaseKind,
+  CenterId,
+  Pose,
+  PoseImage,
+  PracticeSequence,
+  Style,
+} from "./data/types";
 
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -127,16 +134,126 @@ function renderCredit(pose: Pose): string {
   return `${label}: ${creator} · ${license}${changes}`;
 }
 
-function holdText(pose: Pose, breaths: number): string {
-  const total = breaths * (pose.breathCue.inhaleSeconds + pose.breathCue.exhaleSeconds);
-  const mins = Math.floor(total / 60);
-  const secs = total % 60;
-  const human = mins > 0 ? `${mins} min${secs ? ` ${secs} s` : ""}` : `${total} s`;
-  return `${breaths} slow breaths (about ${human} with this pose's breath cue)`;
+// ---------- Breath phases (pose cue or sequence breath pattern) ----------
+
+type PhaseKind = BreathPhaseKind;
+
+interface PracticePhase {
+  kind: PhaseKind;
+  seconds: number;
+  label: string;
+  hint: string;
+  announce: string;
 }
 
-function renderSlide(pose: Pose, index: number, total: number, suggestedBreaths: number): string {
+const PHASE_NAMES: Record<PhaseKind, string> = {
+  inhale: "in",
+  "hold-in": "hold",
+  exhale: "out",
+  "hold-out": "hold out",
+};
+
+function phaseLabels(kind: PhaseKind, seconds: number): { label: string; hint: string; announce: string } {
+  switch (kind) {
+    case "inhale":
+      return {
+        label: "Breathe in",
+        hint: "Let the breath come in softly through the nose.",
+        announce: `Breathe in for ${seconds} seconds.`,
+      };
+    case "hold-in":
+      return {
+        label: "Hold gently",
+        hint: "Stay soft at the top. Keep the hold short and easy. Breathe out sooner if you need to.",
+        announce: `Hold gently for ${seconds} seconds. Breathe out sooner if you need to.`,
+      };
+    case "exhale":
+      return {
+        label: "Breathe out",
+        hint: "Let the breath leave slowly and softly.",
+        announce: `Breathe out for ${seconds} seconds.`,
+      };
+    case "hold-out":
+      return {
+        label: "Hold out gently",
+        hint: "Stay soft and still. Breathe in sooner if you need to.",
+        announce: `Hold gently for ${seconds} seconds. Breathe in sooner if you need to.`,
+      };
+  }
+}
+
+function summaryFromPhases(phases: { kind: PhaseKind; seconds: number }[]): string {
+  return phases.map((p) => `${p.seconds} ${PHASE_NAMES[p.kind]}`).join(" / ");
+}
+
+function secondsOf(phases: { kind: PhaseKind; seconds: number }[], kind: PhaseKind): number | undefined {
+  return phases.find((p) => p.kind === kind)?.seconds;
+}
+
+function breathLabelText(label: "traditional" | "modern"): string {
+  return label === "traditional" ? "Traditional practice" : "Modern technique";
+}
+
+function breathLabelBadge(label: "traditional" | "modern"): string {
+  return label === "traditional"
+    ? `<span class="badge badge-traditional">Traditional practice</span>`
+    : `<span class="badge badge-diff">Modern technique</span>`;
+}
+
+function phasesForPose(pose: Pose): PracticePhase[] {
+  const override = activeSequence?.breathPattern;
+  if (override) {
+    return override.phases.map((p) => ({
+      kind: p.kind,
+      seconds: p.seconds,
+      ...phaseLabels(p.kind, p.seconds),
+    }));
+  }
+  return [
+    {
+      kind: "inhale",
+      seconds: pose.breathCue.inhaleSeconds,
+      ...phaseLabels("inhale", pose.breathCue.inhaleSeconds),
+    },
+    {
+      kind: "exhale",
+      seconds: pose.breathCue.exhaleSeconds,
+      ...phaseLabels("exhale", pose.breathCue.exhaleSeconds),
+    },
+  ];
+}
+
+function cycleMs(phases: PracticePhase[]): number {
+  return phases.reduce((sum, p) => sum + p.seconds * 1000, 0);
+}
+
+function formatSeconds(totalSeconds: number): string {
+  const t = Math.max(0, Math.round(totalSeconds));
+  const mins = Math.floor(t / 60);
+  const secs = t % 60;
+  if (mins > 0) return `${mins} min${secs ? ` ${secs} s` : ""}`;
+  return `${t} s`;
+}
+
+function formatClock(ms: number): string {
+  const total = Math.max(0, Math.round(ms / 1000));
+  const mins = Math.floor(total / 60);
+  const secs = total % 60;
+  return `${mins}:${String(secs).padStart(2, "0")}`;
+}
+
+function holdText(phases: PracticePhase[], breaths: number, seq: PracticeSequence): string {
+  const totalSec = Math.round((breaths * cycleMs(phases)) / 1000);
+  const source = seq.breathPattern ? "this sequence's breath pattern" : "this pose's breath cue";
+  return `${breaths} slow breath${breaths === 1 ? "" : "s"} (about ${formatSeconds(totalSec)} with ${source})`;
+}
+
+function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequence): string {
   const pat = patternById.get(pose.breathCue.pattern);
+  const effPhases = phasesForPose(pose);
+  const seqLine = seq.breathPattern
+    ? `<p class="small"><strong>Sequence breath pattern:</strong> ${esc(seq.breathPattern.name)} · ${summaryFromPhases(seq.breathPattern.phases)} ${breathLabelBadge(seq.breathPattern.label)}. ${esc(seq.breathPattern.description)}</p>`
+    : "";
   const centers = pose.energyCenters
     .map((ec) => {
       const def = centerById.get(ec.center);
@@ -171,7 +288,8 @@ function renderSlide(pose: Pose, index: number, total: number, suggestedBreaths:
             <p class="small"><strong>${esc(pose.energyFlow.name)}</strong> — ${esc(pose.energyFlow.description)}</p>
           </div>
           <p class="small"><strong>Breath cue:</strong> ${esc(pat?.name ?? pose.breathCue.pattern)} · ${pose.breathCue.inhaleSeconds}s in / ${pose.breathCue.exhaleSeconds}s out. ${esc(pose.breathCue.instruction)}</p>
-          <p class="small"><strong>Suggested hold:</strong> ${esc(holdText(pose, suggestedBreaths))}, if comfortable. Swipe or press Next when you are ready.</p>
+          ${seqLine}
+          <p class="small"><strong>Suggested stay:</strong> ${esc(holdText(effPhases, seq.suggestedBreaths, seq))}, if comfortable. Press Start to let the pose advance with the breath, or swipe or press Next at any time.</p>
           <h3>Active energy points <span class="badge badge-traditional">Traditional / symbolic</span></h3>
           <ul class="centers">${centers}</ul>
           <h3>Modifications</h3>
@@ -191,39 +309,66 @@ function renderSlide(pose: Pose, index: number, total: number, suggestedBreaths:
 
 // ---------- State ----------
 
+const ENTRY_OPTIONS = [0, 3, 5, 10, 15];
+const BREATH_OPTIONS = [1, 2, 3, 4, 5, 6, 8, 10, 12];
+
 let activeStyle: Style = "hatha";
 let activeSequence: PracticeSequence | null = null;
 let slidePoses: Pose[] = [];
 let slideIndex = 0;
 
+// Auto-advance slideshow settings.
+let autoAdvanceOn = true;
+let entrySeconds = 5;
+let breathsPerPose = 5;
+
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// ---------- Breath timer (follows the current pose) ----------
+// ---------- Breath timer (follows the current pose and sequence breath pattern) ----------
 
 let currentPose: Pose | null = null;
+let currentPhases: PracticePhase[] = [];
 let pacerStarted = false;
 let pacerPlaying = false;
 let pacerElapsedMs = 0;
 let pacerLastNow = performance.now();
 let pacerLastLive = "";
+let entryActive = false;
+let entryElapsedMs = 0;
+let practiceComplete = false;
 
 const smooth = (t: number): number => t * t * (3 - 2 * t);
 
 interface PaceInfo {
-  kind: "inhale" | "exhale";
+  phase: PracticePhase;
   elapsedMs: number;
   durationMs: number;
   progress: number;
 }
 
-function paceInfo(inhaleSec: number, exhaleSec: number): PaceInfo {
-  const inhaleMs = inhaleSec * 1000;
-  const exhaleMs = exhaleSec * 1000;
-  const p = pacerElapsedMs % (inhaleMs + exhaleMs);
-  if (p < inhaleMs) {
-    return { kind: "inhale", elapsedMs: p, durationMs: inhaleMs, progress: p / inhaleMs };
+function paceInfo(phases: PracticePhase[]): PaceInfo {
+  const total = cycleMs(phases);
+  const p = total > 0 ? pacerElapsedMs % total : 0;
+  let acc = 0;
+  for (const phase of phases) {
+    const dur = phase.seconds * 1000;
+    if (p < acc + dur) {
+      return {
+        phase,
+        elapsedMs: p - acc,
+        durationMs: dur,
+        progress: dur > 0 ? (p - acc) / dur : 1,
+      };
+    }
+    acc += dur;
   }
-  return { kind: "exhale", elapsedMs: p - inhaleMs, durationMs: exhaleMs, progress: (p - inhaleMs) / exhaleMs };
+  const last = phases[phases.length - 1];
+  return {
+    phase: last,
+    elapsedMs: last.seconds * 1000,
+    durationMs: last.seconds * 1000,
+    progress: 1,
+  };
 }
 
 function setText(id: string, text: string): void {
@@ -237,87 +382,254 @@ function announcePacer(text: string): void {
   setText("pp-live", text);
 }
 
+function targetBreaths(): number {
+  return Math.max(1, breathsPerPose || activeSequence?.suggestedBreaths || 1);
+}
+
 function updatePacerToggleUi(): void {
   const btn = document.getElementById("pp-toggle");
-  if (btn) btn.textContent = pacerPlaying ? "Pause" : pacerStarted ? "Resume" : "Start";
+  if (!btn) return;
+  btn.textContent = practiceComplete ? "Restart" : pacerPlaying ? "Pause" : pacerStarted ? "Resume" : "Start";
 }
 
 function updatePacerFrame(): void {
   const orb = document.getElementById("pp-orb") as HTMLElement | null;
-  if (!orb || !currentPose) return;
-  const { inhaleSeconds, exhaleSeconds } = currentPose.breathCue;
+  if (!orb || !currentPose || currentPhases.length === 0) return;
 
-  if (!pacerStarted) {
-    setText("pp-phase", "Ready");
-    setText("pp-count", "—");
-    setText("pp-hint", `Ready: ${inhaleSeconds}s in / ${exhaleSeconds}s out. Press Start when you are ready. Breathe at your own pace.`);
+  if (practiceComplete) {
+    setText("pp-phase", "Complete");
+    setText("pp-count", "✓");
+    setText(
+      "pp-hint",
+      `Sequence complete. Rest in ${currentPose.names.english} as long as you like, or exit practice.`,
+    );
     orb.className = "pacer-orb is-idle";
     orb.style.setProperty("--pacer-scale", "0.74");
-    announcePacer(`Ready for ${currentPose.names.english}. ${inhaleSeconds} seconds in, ${exhaleSeconds} seconds out.`);
+    announcePacer(`Sequence complete. Rest in ${currentPose.names.english} as long as you like.`);
     return;
   }
 
-  const info = paceInfo(inhaleSeconds, exhaleSeconds);
-  const isIn = info.kind === "inhale";
-  const remaining = Math.max(1, Math.ceil((info.durationMs - info.elapsedMs) / 1000));
+  if (!pacerStarted) {
+    const summary = summaryFromPhases(currentPhases);
+    setText("pp-phase", "Ready");
+    setText("pp-count", "—");
+    setText(
+      "pp-hint",
+      `Ready: ${summary}. Press Start when you are ready. Breathe at your own pace.`,
+    );
+    orb.className = "pacer-orb is-idle";
+    orb.style.setProperty("--pacer-scale", "0.74");
+    announcePacer(`Ready for ${currentPose.names.english}. ${summary}.`);
+    return;
+  }
 
-  setText("pp-phase", pacerPlaying ? (isIn ? "Breathe in" : "Breathe out") : "Paused");
+  if (entryActive) {
+    const remaining = Math.max(1, Math.ceil((entrySeconds * 1000 - entryElapsedMs) / 1000));
+    setText("pp-phase", pacerPlaying ? "Get into pose" : "Paused");
+    setText("pp-count", String(remaining));
+    setText(
+      "pp-hint",
+      pacerPlaying
+        ? `Get into ${currentPose.names.english}. Breathe in starts in ${remaining} s. Breathe at your own pace.`
+        : "Paused. Press Resume to continue when you are ready.",
+    );
+    orb.className = "pacer-orb is-idle";
+    orb.style.setProperty("--pacer-scale", "0.74");
+    announcePacer(
+      pacerPlaying
+        ? `Get into ${currentPose.names.english}. Breathe in starts in ${remaining} seconds.`
+        : "Paused. Press Resume to continue.",
+    );
+    return;
+  }
+
+  const info = paceInfo(currentPhases);
+  const ph = info.phase;
+  const remaining = Math.max(1, Math.ceil((info.durationMs - info.elapsedMs) / 1000));
+  const isHold = ph.kind === "hold-in" || ph.kind === "hold-out";
+  const isIn = ph.kind === "inhale";
+
+  setText("pp-phase", pacerPlaying ? ph.label : "Paused");
   setText("pp-count", String(remaining));
   setText(
     "pp-hint",
-    pacerPlaying
-      ? isIn
-        ? "Let the breath come in softly through the nose."
-        : "Let the breath leave slowly and softly."
-      : "Paused. Press Resume to continue when you are ready.",
+    pacerPlaying ? ph.hint : "Paused. Press Resume to continue when you are ready.",
   );
-  orb.className = `pacer-orb ${isIn ? "is-inhale" : "is-exhale"}`;
+  orb.className = `pacer-orb ${isHold ? "is-hold" : isIn ? "is-inhale" : "is-exhale"}`;
 
   if (!reduced.matches) {
     const eased = smooth(info.progress);
-    const scale = isIn ? 0.64 + 0.36 * eased : 1 - 0.36 * eased;
+    let scale = 1;
+    if (ph.kind === "inhale") scale = 0.64 + 0.36 * eased;
+    else if (ph.kind === "hold-in") scale = 1;
+    else if (ph.kind === "exhale") scale = 1 - 0.36 * eased;
+    else scale = 0.64;
     orb.style.setProperty("--pacer-scale", scale.toFixed(3));
   }
 
-  announcePacer(
-    pacerPlaying
-      ? isIn
-        ? `Breathe in for ${inhaleSeconds} seconds.`
-        : `Breathe out for ${exhaleSeconds} seconds.`
-      : "Paused. Press Resume to continue.",
-  );
+  announcePacer(pacerPlaying ? ph.announce : "Paused. Press Resume to continue.");
+}
+
+function breathLinkFor(pose: Pose): string {
+  const override = activeSequence?.breathPattern;
+  if (!override) {
+    return `/breath.html?in=${pose.breathCue.inhaleSeconds}&out=${pose.breathCue.exhaleSeconds}`;
+  }
+  const inhale = secondsOf(override.phases, "inhale") ?? pose.breathCue.inhaleSeconds;
+  const exhale = secondsOf(override.phases, "exhale") ?? pose.breathCue.exhaleSeconds;
+  let url = `/breath.html?in=${inhale}&out=${exhale}`;
+  const holdIn = secondsOf(override.phases, "hold-in");
+  const holdOut = secondsOf(override.phases, "hold-out");
+  if (holdIn) url += `&holdIn=${holdIn}`;
+  if (holdOut) url += `&holdOut=${holdOut}`;
+  return url;
+}
+
+function currentPoseRemainingMs(): number {
+  if (!currentPose || currentPhases.length === 0 || practiceComplete) return 0;
+  const totalCycle = cycleMs(currentPhases);
+  const breaths = targetBreaths();
+  const entry = autoAdvanceOn && entrySeconds > 0 ? entrySeconds * 1000 : 0;
+  if (!pacerStarted) return entry + totalCycle * breaths;
+  if (entryActive) return Math.max(0, entry - entryElapsedMs) + totalCycle * breaths;
+  return Math.max(0, totalCycle * breaths - pacerElapsedMs);
+}
+
+function sequenceRemainingMs(): number {
+  if (!currentPose) return 0;
+  let ms = currentPoseRemainingMs();
+  for (let i = slideIndex + 1; i < slidePoses.length; i++) {
+    const phases = phasesForPose(slidePoses[i]);
+    ms += (autoAdvanceOn && entrySeconds > 0 ? entrySeconds * 1000 : 0) + cycleMs(phases) * targetBreaths();
+  }
+  return ms;
+}
+
+function updateAutoUi(): void {
+  const toggle = document.getElementById("auto-toggle") as HTMLInputElement | null;
+  if (toggle) toggle.checked = autoAdvanceOn;
+  const entrySel = document.getElementById("entry-seconds") as HTMLSelectElement | null;
+  if (entrySel && entrySel.value !== String(entrySeconds)) entrySel.value = String(entrySeconds);
+  const breathSel = document.getElementById("breaths-per-pose") as HTMLSelectElement | null;
+  if (breathSel && breathSel.value !== String(breathsPerPose)) breathSel.value = String(breathsPerPose);
+
+  const status = document.getElementById("auto-status");
+  if (!status || !currentPose) return;
+  const breaths = targetBreaths();
+  const breathWord = breaths === 1 ? "breath" : "breaths";
+  const poseName = currentPose.names.english;
+  let text = "";
+
+  if (practiceComplete) {
+    text = `Sequence complete: ${slidePoses.length} poses with ${breaths} ${breathWord} per pose. Rest as long as you like, or exit practice.`;
+  } else if (!autoAdvanceOn) {
+    text = "Auto-advance is off. The breath timer runs on the current pose; use Previous, Next, or swipe when you are ready.";
+  } else if (!pacerStarted) {
+    const thisPose = entrySeconds * 1000 + cycleMs(currentPhases) * breaths;
+    text = `Press Start. Each pose gets ${entrySeconds} s to get into, then ${breaths} ${breathWord} (about ${formatClock(thisPose)} for this pose). Full sequence about ${formatClock(sequenceRemainingMs())}.`;
+  } else if (entryActive) {
+    const secs = Math.max(1, Math.ceil((entrySeconds * 1000 - entryElapsedMs) / 1000));
+    text = `${pacerPlaying ? "Get into" : "Paused getting into"} ${poseName}: ${secs} s, then ${breaths} ${breathWord}. About ${formatClock(sequenceRemainingMs())} left in the sequence.`;
+  } else {
+    const total = cycleMs(currentPhases) || 1;
+    const phase = paceInfo(currentPhases).phase;
+    const breathNo = Math.min(breaths, Math.floor(pacerElapsedMs / total) + 1);
+    const leftPose = Math.max(0, total * breaths - pacerElapsedMs);
+    const lead = pacerPlaying ? `${phase.label} · ` : "Paused · ";
+    text = `${lead}${poseName}: breath ${breathNo} of ${breaths}, ${formatClock(leftPose)} left in this pose. Pose ${slideIndex + 1} of ${slidePoses.length}; about ${formatClock(sequenceRemainingMs())} left in the sequence.`;
+  }
+  if (status.textContent !== text) status.textContent = text;
 }
 
 function syncPacerToPose(pose: Pose): void {
   currentPose = pose;
+  currentPhases = phasesForPose(pose);
+  const override = activeSequence?.breathPattern;
   const pat = patternById.get(pose.breathCue.pattern);
-  setText("pp-note", `${pat?.name ?? "Breath"} · ${pose.breathCue.instruction}`);
+  setText(
+    "pp-note",
+    override
+      ? `${override.name} (${breathLabelText(override.label)}) · ${override.description}`
+      : `${pat?.name ?? "Breath"} · ${pose.breathCue.instruction}`,
+  );
   const link = document.getElementById("pp-open-breath") as HTMLAnchorElement | null;
-  if (link) link.href = `/breath.html?in=${pose.breathCue.inhaleSeconds}&out=${pose.breathCue.exhaleSeconds}`;
+  if (link) link.href = breathLinkFor(pose);
   updatePacerToggleUi();
   updatePacerFrame();
+  updateAutoUi();
 }
 
-function resetPracticePacer(): void {
+function clearPacerState(): void {
   pacerStarted = false;
   pacerPlaying = false;
   pacerElapsedMs = 0;
   pacerLastLive = "";
   pacerLastNow = performance.now();
+  entryActive = false;
+  entryElapsedMs = 0;
+  practiceComplete = false;
+}
+
+function resetPracticePacer(): void {
+  if (!currentPose) return;
+  clearPacerState();
+  const pose = slidePoses[slideIndex] ?? currentPose;
+  syncPacerToPose(pose);
+}
+
+function setAutoAdvance(on: boolean): void {
+  autoAdvanceOn = on;
+  if (!autoAdvanceOn && entryActive) {
+    entryActive = false;
+    entryElapsedMs = 0;
+    pacerElapsedMs = 0;
+    pacerLastLive = "";
+  } else if (autoAdvanceOn && pacerStarted && pacerPlaying && !practiceComplete) {
+    pacerElapsedMs = 0;
+    entryElapsedMs = 0;
+    entryActive = entrySeconds > 0;
+    pacerLastLive = "";
+  }
+  const toggle = document.getElementById("auto-toggle") as HTMLInputElement | null;
+  if (toggle) toggle.checked = autoAdvanceOn;
   updatePacerToggleUi();
   updatePacerFrame();
+  updateAutoUi();
 }
 
 function togglePracticePacer(): void {
   if (!currentPose) return;
+  if (practiceComplete) {
+    slideIndex = 0;
+    applySlideTransform(0);
+    updateSlideUi();
+    currentPose = slidePoses[0];
+    pacerElapsedMs = 0;
+    pacerLastLive = "";
+    entryElapsedMs = 0;
+    practiceComplete = false;
+    pacerStarted = true;
+    pacerPlaying = true;
+    entryActive = autoAdvanceOn && entrySeconds > 0;
+    pacerLastNow = performance.now();
+    syncPacerToPose(currentPose);
+    return;
+  }
   if (!pacerStarted) {
     pacerStarted = true;
+    pacerPlaying = true;
     pacerElapsedMs = 0;
+    pacerLastLive = "";
+    entryElapsedMs = 0;
+    entryActive = autoAdvanceOn && entrySeconds > 0;
+    pacerLastNow = performance.now();
+  } else {
+    pacerPlaying = !pacerPlaying;
+    if (pacerPlaying) pacerLastNow = performance.now();
   }
-  pacerPlaying = !pacerPlaying;
-  if (pacerPlaying) pacerLastNow = performance.now();
   updatePacerToggleUi();
   updatePacerFrame();
+  updateAutoUi();
 }
 
 function updatePracticeReducedNote(): void {
@@ -325,7 +637,7 @@ function updatePracticeReducedNote(): void {
   if (note) note.hidden = !reduced.matches;
 }
 
-// ---------- Slides (swipe, buttons, keyboard) ----------
+// ---------- Slides (swipe, buttons, keyboard, auto-advance) ----------
 
 function applySlideTransform(offsetPx = 0): void {
   const track = document.getElementById("slide-track");
@@ -363,7 +675,7 @@ function updateSlideUi(): void {
   if (pose) {
     setText(
       "slide-live",
-      `Pose ${slideIndex + 1} of ${total}: ${pose.names.english}. ${pose.breathCue.inhaleSeconds} seconds in, ${pose.breathCue.exhaleSeconds} seconds out.`,
+      `Pose ${slideIndex + 1} of ${total}: ${pose.names.english}. ${summaryFromPhases(phasesForPose(pose))}.`,
     );
   }
 }
@@ -376,9 +688,31 @@ function goToSlide(index: number): void {
   applySlideTransform(0);
   updateSlideUi();
   currentPose = slidePoses[slideIndex];
+  practiceComplete = false;
   pacerElapsedMs = 0;
   pacerLastLive = "";
+  entryElapsedMs = 0;
+  entryActive = autoAdvanceOn && pacerStarted && pacerPlaying && entrySeconds > 0;
+  updatePacerToggleUi();
   syncPacerToPose(currentPose);
+}
+
+function advanceAuto(): void {
+  if (!autoAdvanceOn || !pacerPlaying || !currentPose) return;
+  if (slideIndex < slidePoses.length - 1) {
+    goToSlide(slideIndex + 1);
+    return;
+  }
+  practiceComplete = true;
+  pacerPlaying = false;
+  pacerStarted = true;
+  pacerElapsedMs = 0;
+  entryActive = false;
+  entryElapsedMs = 0;
+  pacerLastLive = "";
+  updatePacerToggleUi();
+  updatePacerFrame();
+  updateAutoUi();
 }
 
 function initSwipe(viewport: HTMLElement): void {
@@ -489,12 +823,7 @@ function renderSequenceList(): void {
     host.innerHTML = `
       <div class="sequence-empty" role="note">
         <h3>${esc(STYLE_LABELS[activeStyle])} sequences are not available yet</h3>
-        <p>${esc(KUNDALINI_UNAVAILABLE_NOTE)}</p>
-        <p class="small">
-          <a href="/breath.html">Open the Breathwork guide</a> ·
-          <a href="/poses.html">Browse pose cards</a> ·
-          <a href="/channels.html">Body &amp; channels</a>
-        </p>
+        <p>Try another practice style, the Breathwork guide, or the pose cards.</p>
       </div>`;
     return;
   }
@@ -503,6 +832,9 @@ function renderSequenceList(): void {
     .map((seq) => {
       const isActive = activeSequence?.id === seq.id;
       const names = seq.poses.map((id) => poseById.get(id)?.names.english ?? id).join(" → ");
+      const breathLine = seq.breathPattern
+        ? `<p class="small">Sequence breath: ${esc(seq.breathPattern.name)} · ${summaryFromPhases(seq.breathPattern.phases)} ${breathLabelBadge(seq.breathPattern.label)}</p>`
+        : "";
       return `
         <article class="sequence-card ${isActive ? "is-active" : ""}">
           <div class="sequence-head">
@@ -510,6 +842,7 @@ function renderSequenceList(): void {
             <span class="badge badge-diff">${esc(seq.level)}</span>
           </div>
           <p class="muted small">${seq.poses.length} poses · suggested ${seq.suggestedBreaths} slow breaths per pose</p>
+          ${breathLine}
           <p>${esc(seq.summary)}</p>
           <p class="small muted sequence-preview">${esc(names)}</p>
           <button type="button" data-sequence="${esc(seq.id)}" aria-pressed="${isActive}">${isActive ? "Restart this sequence" : "Start this sequence"}</button>
@@ -525,20 +858,27 @@ function renderSequenceList(): void {
   });
 }
 
+function optionsHtml(values: number[], currentValue: number, format: (n: number) => string): string {
+  return values
+    .map((v) => `<option value="${v}"${v === currentValue ? " selected" : ""}>${esc(format(v))}</option>`)
+    .join("");
+}
+
 function renderStage(): void {
   const host = document.getElementById("practice-stage");
   if (!host) return;
 
   if (!activeSequence || slidePoses.length === 0) {
-    host.innerHTML =
-      activeStyle === "kundalini"
-        ? ""
-        : `<section class="panel practice-empty" aria-label="Practice sequence"><h2>Pick a sequence</h2><p>The available sequences are listed above.</p></section>`;
+    host.innerHTML = `<section class="panel practice-empty" aria-label="Practice sequence"><h2>Pick a sequence</h2><p>Choose a practice style and a sequence above to start. The pose slides and breath timer open here.</p></section>`;
     return;
   }
 
   const seq = activeSequence;
-  const slides = slidePoses.map((p, i) => renderSlide(p, i, slidePoses.length, seq.suggestedBreaths)).join("");
+  const slides = slidePoses.map((p, i) => renderSlide(p, i, slidePoses.length, seq)).join("");
+  const breathValues = [...new Set([...BREATH_OPTIONS, breathsPerPose, seq.suggestedBreaths])].sort((a, b) => a - b);
+  const seqBreathNote = seq.breathPattern
+    ? `<p class="small">Sequence breath: <strong>${esc(seq.breathPattern.name)}</strong> · ${summaryFromPhases(seq.breathPattern.phases)} ${breathLabelBadge(seq.breathPattern.label)}</p>`
+    : "";
 
   host.innerHTML = `
     <section class="practice-layout" aria-label="Guided sequence player">
@@ -547,10 +887,14 @@ function renderStage(): void {
           <div>
             <h2 id="seq-title">${esc(seq.title)}</h2>
             <p class="muted small">${esc(STYLE_LABELS[seq.style])} · ${esc(seq.level)} · ${esc(seq.summary)}</p>
+            ${seqBreathNote}
           </div>
-          <div class="seq-progress">
-            <span id="seq-count" class="seq-count">Pose 1 of ${slidePoses.length}</span>
-            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="seq-progress-fill"></div></div>
+          <div class="seq-side">
+            <div class="seq-progress">
+              <span id="seq-count" class="seq-count">Pose 1 of ${slidePoses.length}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="seq-progress-fill"></div></div>
+            </div>
+            <button type="button" id="exit-practice">Exit practice</button>
           </div>
         </div>
         <div class="slide-viewport" id="slide-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Pose slides. Swipe, drag, or use the left and right arrow keys.">
@@ -564,11 +908,27 @@ function renderStage(): void {
           </div>
           <button type="button" id="next-pose">Next pose →</button>
         </div>
+        <div class="slideshow-settings" role="group" aria-label="Auto-advance slideshow settings">
+          <label class="auto-toggle">
+            <input type="checkbox" id="auto-toggle"${autoAdvanceOn ? " checked" : ""} />
+            <span><strong>Auto-advance poses</strong> — move to the next pose after the breath count</span>
+          </label>
+          <div class="auto-fields">
+            <label>Time to get into pose
+              <select id="entry-seconds">${optionsHtml(ENTRY_OPTIONS, entrySeconds, (n) => (n === 0 ? "0 s (start breathing right away)" : `${n} s`))}</select>
+            </label>
+            <label>Breaths per pose
+              <select id="breaths-per-pose">${optionsHtml(breathValues, breathsPerPose, (n) => `${n} ${n === 1 ? "breath" : "breaths"}`)}</select>
+            </label>
+          </div>
+          <p class="small auto-status" id="auto-status"></p>
+          <p class="muted small">Auto-advance follows each pose's own breath cue${seq.breathPattern ? " unless this sequence sets a breath pattern (shown above)" : ""}. Pause the timer to pause the slideshow. Swipe or use Previous/Next at any time; the timer resets to the new pose's inhale. Keep any hold short and optional: breathe on sooner if you feel strain.</p>
+        </div>
         <p class="sr-only" id="slide-live" aria-live="polite"></p>
       </div>
       <aside class="practice-breath-panel" aria-label="Breath timer for this pose">
         <h2>Breath timer</h2>
-        <p class="muted small">Follows this pose's breath cue (inhale and exhale only). Optional pranayama holds are in the full Breathwork guide. Breathe at your own pace.</p>
+        <p class="muted small">Follows this pose's breath cue, or the sequence breath pattern when one is set, including gentle holds. Pause, Resume, and Reset work at any time. Breathe at your own pace.</p>
         <div class="pacer-stage compact" aria-hidden="true">
           <div class="pacer-orb is-idle" id="pp-orb"></div>
           <div class="pacer-readout">
@@ -615,6 +975,29 @@ function renderStage(): void {
   document.getElementById("next-pose")!.addEventListener("click", () => goToSlide(slideIndex + 1));
   document.getElementById("pp-toggle")!.addEventListener("click", togglePracticePacer);
   document.getElementById("pp-reset")!.addEventListener("click", resetPracticePacer);
+  document.getElementById("exit-practice")!.addEventListener("click", exitPractice);
+
+  const autoToggle = document.getElementById("auto-toggle") as HTMLInputElement;
+  autoToggle.addEventListener("change", () => setAutoAdvance(autoToggle.checked));
+
+  const entrySel = document.getElementById("entry-seconds") as HTMLSelectElement;
+  entrySel.addEventListener("change", () => {
+    entrySeconds = Number(entrySel.value);
+    if (entryActive && entrySeconds === 0) {
+      entryActive = false;
+      entryElapsedMs = 0;
+      pacerElapsedMs = 0;
+      pacerLastLive = "";
+    }
+    updatePacerFrame();
+    updateAutoUi();
+  });
+
+  const breathSel = document.getElementById("breaths-per-pose") as HTMLSelectElement;
+  breathSel.addEventListener("change", () => {
+    breathsPerPose = Number(breathSel.value);
+    updateAutoUi();
+  });
 
   const viewport = document.getElementById("slide-viewport")!;
   viewport.addEventListener("keydown", (ev) => {
@@ -633,6 +1016,8 @@ function renderStage(): void {
   applySlideTransform(0);
   updateSlideUi();
   currentPose = slidePoses[0];
+  currentPhases = phasesForPose(currentPose);
+  updatePacerToggleUi();
   syncPacerToPose(currentPose);
 }
 
@@ -641,7 +1026,10 @@ function selectSequence(seq: PracticeSequence, scroll: boolean): void {
   activeStyle = seq.style;
   slidePoses = seq.poses.map((id) => poseById.get(id)).filter((p): p is Pose => Boolean(p));
   slideIndex = 0;
-  resetPracticePacer();
+  breathsPerPose = seq.suggestedBreaths;
+  clearPacerState();
+  currentPose = null;
+  currentPhases = [];
   updateUrl(seq);
   renderStyleTabs();
   renderSequenceList();
@@ -665,11 +1053,29 @@ function selectStyle(style: Style): void {
     slidePoses = [];
     slideIndex = 0;
     currentPose = null;
-    resetPracticePacer();
+    currentPhases = [];
+    clearPacerState();
     updateUrl(null);
     renderSequenceList();
     renderStage();
   }
+}
+
+function exitPractice(): void {
+  clearPacerState();
+  activeSequence = null;
+  slidePoses = [];
+  slideIndex = 0;
+  currentPose = null;
+  currentPhases = [];
+  updateUrl(null);
+  renderStyleTabs();
+  renderSequenceList();
+  renderStage();
+  document.querySelector(".practice-picker")?.scrollIntoView({
+    behavior: reduced.matches ? "auto" : "smooth",
+    block: "start",
+  });
 }
 
 function render(): void {
@@ -685,18 +1091,19 @@ function render(): void {
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
-      <h1>Guided Practice — Sequences with a Side Breath Timer</h1>
+      <h1>Guided Practice — Sequences with Auto-Advance and a Side Breath Timer</h1>
       <p class="mission-line"><strong>Mission:</strong> ${esc(MISSION)}</p>
       <p class="muted">
-        Pick a practice style and a sequence. Each pose appears as a slide you can swipe (or move with the
-        Previous/Next buttons and the arrow keys). The breath timer stays on the side and follows every
-        pose's own inhale and exhale counts, so you can keep the breath in view while you practice.
+        Pick a practice style and a sequence, then press Start. The breath timer stays on the side and
+        follows each pose's breath cue, or the sequence breath pattern when one is set. Pose cards advance
+        on their own after the breath count; you can set the get-into-pose time and breaths per pose, pause
+        or resume at any time, or swipe and use Previous/Next by hand. Breathe at your own pace.
       </p>
     </header>
     <section class="safety compact" role="note" aria-label="Safety notice">
       <p><strong>Educational tool only — not medical advice.</strong> Stop if you feel pain, dizziness, chest pressure, or numbness.
-      Talk to a doctor first if you are pregnant or have a heart, breathing, or eye condition. Never force a breath hold or a fast breath.
-      Use the modifications shown, and skip any pose that does not feel safe today.</p>
+      Talk to a doctor first if you are pregnant or have a heart, breathing, or eye condition. Keep any breath hold short and optional;
+      never force a breath hold or a fast breath. Use the modifications shown, and skip any pose that does not feel safe today.</p>
     </section>
     <section class="panel practice-picker" aria-label="Choose a practice style and sequence">
       <h2>1. Choose a practice</h2>
@@ -709,19 +1116,19 @@ function render(): void {
     <section class="panel" aria-label="About the sequences and tradition">
       <div>
         <h2>How these sequences work</h2>
-        <p class="small">Each sequence is a curated order of existing poses from the 50-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. The side breath timer resets to an inhale on each new pose and has Start, Pause, Resume, and Reset controls. It adds no breath holds; optional gentle pranayama holds are in the Breathwork guide.</p>
+        <p class="small">Each sequence is a curated order of existing poses from the 50-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses such as Child's Pose and Corpse Pose at the end of a flow). When a sequence sets its own breath pattern, the timer follows that sequence pattern instead, including any gentle holds. The timer resets to the new pose's first inhale when the pose changes and has Start/Pause/Resume, Reset, and Exit practice controls.</p>
         <p class="small"><strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Energy points, energy flow, channel links, and emotions are traditional / symbolic maps, not measurements. Current evidence does not show meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019); <a href="/channels.html#research-findings">read the cited research notes</a>. Swipe or use the arrow keys to move through the slides; follow the breath only as much as feels comfortable.</p>
       </div>
       <div>
         <h2>Styles and availability</h2>
-        <p class="small">Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses such as Child's Pose and Corpse Pose at the end of a flow).</p>
-        <p class="small muted">${esc(KUNDALINI_UNAVAILABLE_NOTE)}</p>
+        <p class="small">Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses at the end of a flow).</p>
+        <p class="small muted">${esc(KUNDALINI_NOTE)}</p>
       </div>
     </section>
     <footer class="credits">
       <h2>Credits and respect for the traditions</h2>
       <p>
-        Yoga posture practice, nadis, chakras, and the idea of channels that carry energy come from Indian traditions.
+        Yoga posture practice, pranayama, nadis, chakras, and the idea of channels that carry energy come from Indian traditions.
         Meridian and acupoint theory comes from Chinese medicine. We credit both openly and do not claim to represent
         any lineage or teacher's authority. These sequences are educational flows made from this library's own poses.
       </p>
@@ -745,8 +1152,31 @@ function render(): void {
   requestAnimationFrame(function loop(now: number) {
     const dt = Math.min(now - pacerLastNow, 100);
     pacerLastNow = now;
-    if (pacerPlaying) pacerElapsedMs += dt;
+    if (currentPose && pacerStarted && pacerPlaying && !practiceComplete) {
+      if (entryActive && !autoAdvanceOn) {
+        entryActive = false;
+        entryElapsedMs = 0;
+        pacerElapsedMs = 0;
+        pacerLastLive = "";
+      }
+      if (entryActive) {
+        entryElapsedMs += dt;
+        if (entryElapsedMs >= entrySeconds * 1000) {
+          entryActive = false;
+          entryElapsedMs = 0;
+          pacerElapsedMs = 0;
+          pacerLastLive = "";
+        }
+      } else {
+        pacerElapsedMs += dt;
+        if (autoAdvanceOn) {
+          const total = cycleMs(currentPhases);
+          if (total > 0 && pacerElapsedMs >= total * targetBreaths()) advanceAuto();
+        }
+      }
+    }
     updatePacerFrame();
+    updateAutoUi();
     requestAnimationFrame(loop);
   });
 }

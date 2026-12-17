@@ -207,20 +207,35 @@ const GROUP_LABELS: Record<BreathPreset["group"], string> = {
   pranayama: "Pranayama practices",
 };
 
-// A pose can link here with ?in=4&out=6. Accept safe, slow counts only.
+// A pose or sequence can link here with ?in=4&out=6 (and optional
+// &holdIn=2&holdOut=2). Accept safe, slow counts and short gentle holds only.
 function readPosePreset(): BreathPreset | null {
   const params = new URLSearchParams(window.location.search);
   const inhale = Number(params.get("in"));
   const exhale = Number(params.get("out"));
+  const holdIn = Number(params.get("holdIn") ?? "0");
+  const holdOut = Number(params.get("holdOut") ?? "0");
   const ok = (n: number): boolean => Number.isInteger(n) && n >= 2 && n <= 20;
-  if (!ok(inhale) || !ok(exhale)) return null;
+  const holdOk = (n: number): boolean => Number.isInteger(n) && n >= 0 && n <= 6;
+  if (!ok(inhale) || !ok(exhale) || !holdOk(holdIn) || !holdOk(holdOut)) return null;
+  const phases: BreathPhase[] = [inPhase(inhale)];
+  if (holdIn > 0) phases.push(holdInPhase(holdIn));
+  phases.push(outPhase(exhale));
+  if (holdOut > 0) phases.push(holdOutPhase(holdOut));
+  const parts: string[] = [`${inhale} in`];
+  if (holdIn > 0) parts.push(`${holdIn} hold`);
+  parts.push(`${exhale} out`);
+  if (holdOut > 0) parts.push(`${holdOut} hold out`);
+  const hasHold = holdIn > 0 || holdOut > 0;
   return {
     id: "pose",
     name: "Pose rhythm",
-    counts: `${inhale} in / ${exhale} out`,
+    counts: parts.join(" / "),
     group: "pose",
-    note: `Pose rhythm: ${inhale} in / ${exhale} out. The breath rhythm from the pose you picked. No holds.`,
-    phases: [inPhase(inhale), outPhase(exhale)],
+    note: `Pose rhythm: ${parts.join(" / ")}. The breath rhythm from the practice you picked. ${
+      hasHold ? "Includes a short, gentle hold. Keep it optional." : "No holds."
+    }`,
+    phases,
   };
 }
 

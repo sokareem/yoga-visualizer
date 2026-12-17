@@ -1,9 +1,7 @@
 {
   "license": "CC-BY-4.0",
-  "note": "Curated practice sequences made from existing pose ids. They use each pose's breath cue and labels and are not a teacher-training course or a new lineage. No Kundalini sequence is included because no pose is tagged or sourced as Kundalini.",
-  "unavailableStyles": {
-    "kundalini": "No Kundalini sequences are available yet. No pose in this library is tagged or sourced as a Kundalini practice, and we do not relabel Hatha poses as Kundalini. You can use the Breathwork guide or try the Hatha, Vinyasa, Yin, or Restorative sequences."
-  },
+  "note": "Curated practice sequences made from existing pose ids. They use each pose's breath cue unless a sequence sets its own breathPattern (for example a gentle traditional pranayama hold), and they are not a teacher-training course or a new lineage. The Kundalini sequence is breath-led, uses shared library shapes, and does not claim any pose is sourced or tagged as a Kundalini posture.",
+  "kundaliniNote": "Kundalini here means a breath-led practice sequence that uses shared shapes already in this 50-pose library with traditional pranayama breathing (4 in / 2 hold / 6 out). No pose in this library is sourced or tagged as a Kundalini posture, and this is not a lineage-specific Kundalini class or kriya. Move gently, keep holds short and optional, and skip anything that does not feel safe.",
   "sequences": [
     {
       "id": "hatha-foundations",
@@ -143,6 +141,45 @@
         "supta-baddha-konasana",
         "supta-matsyendrasana",
         "viparita-karani",
+        "savasana"
+      ]
+    },
+    {
+      "id": "kundalini-gentle-breath-flow",
+      "style": "kundalini",
+      "title": "Kundalini Breath-Led Practice",
+      "level": "beginner",
+      "suggestedBreaths": 3,
+      "summary": "A slow, breath-led sequence that pairs shared shapes from this library with a gentle pranayama hold (4 in / 2 hold / 6 out). It is not a lineage-specific Kundalini class or kriya, and no pose is tagged as a Kundalini posture.",
+      "breathPattern": {
+        "id": "gentle-kumbhaka-4-2-6",
+        "name": "Gentle hold (kumbhaka)",
+        "label": "traditional",
+        "description": "A short, soft pause after the inhale, then a longer exhale. Holds are optional; breathe out sooner if you feel any strain.",
+        "phases": [
+          {
+            "kind": "inhale",
+            "seconds": 4
+          },
+          {
+            "kind": "hold-in",
+            "seconds": 2
+          },
+          {
+            "kind": "exhale",
+            "seconds": 6
+          }
+        ],
+        "sourceRef": "Traditional pranayama (antar kumbhaka); guided in the Breathwork guide and RESEARCH.md section 9"
+      },
+      "poses": [
+        "sukhasana",
+        "marjaryasana-bitilasana",
+        "bhujangasana",
+        "salabhasana",
+        "setu-bandhasana",
+        "baddha-konasana",
+        "ardha-matsyendrasana",
         "savasana"
       ]
     }

@@ -370,7 +370,7 @@ Rules enforced by `src/validation.ts`:
 - Every opening and traditional emotion has `sourceType: "traditional"` and a non-empty `sourceRef`.
 - `emotions.research` must have a non-empty `text` and `sourceRef`. No pose claims that a study shows it releases a specific emotion.
 - Research items have a certainty label (`well-studied`, `emerging`, `traditional`, `unproven`) and a URL or citation.
-- These fields are exported in `public/data/poses.json`; channels, acupoints, and research items are exported in `public/data/channels.json`. Manifest schema version is `1.3.0`.
+- These fields are exported in `public/data/poses.json`; channels, acupoints, and research items are exported in `public/data/channels.json`. Manifest schema version is `1.4.0`.
 
 Labels: channel and acupoint links are always shown as **Traditional / symbolic**. The app does not claim meridians, nadis, chakras, or emotion release are measured or proven. See `RESEARCH.md` for the critical evidence review and sources.
 
@@ -382,24 +382,42 @@ Labels: channel and acupoint links are always shown as **Traditional / symbolic*
 
 ```ts
 export type SequenceLevel = "beginner" | "mixed" | "intermediate";
+export type BreathPhaseKind = "inhale" | "hold-in" | "exhale" | "hold-out";
+
+export interface BreathPhaseSeconds {
+  kind: BreathPhaseKind;
+  seconds: number;
+}
+
+export interface SequenceBreathPattern {
+  id: string;
+  name: string;
+  label: "traditional" | "modern"; // honesty label shown in the UI
+  description: string;
+  phases: BreathPhaseSeconds[];       // at least one inhale and one exhale
+  sourceRef: string;
+}
 
 export interface PracticeSequence {
   id: string;              // kebab-case, unique
-  style: Style;            // hatha | vinyasa | yin | kundalini | restorative
+  style: Style;            // hatha | vinyasa | kundalini | yin | restorative
   title: string;
   level: SequenceLevel;
   summary: string;         // one plain sentence
-  suggestedBreaths: number; // slow breaths per pose (positive integer)
+  suggestedBreaths: number; // suggested slow breaths per pose (positive integer)
+  breathPattern?: SequenceBreathPattern; // optional: overrides pose breath cues for this sequence
   poses: string[];         // pose ids, at least 2, no duplicates
 }
 ```
 
 Rules enforced by `validateSequences` in `src/validation.ts`:
 - `id` is unique kebab-case; `style` is a valid `Style`; `title`, `summary`, and `level` are valid and non-empty.
-- `suggestedBreaths` is a positive integer; sequences prescribe no breath holds or fast breathing. Optional gentle pranayama holds live only in the Breathwork guide.
+- `suggestedBreaths` is a whole number from 1 to 20; no fast breathing is allowed.
 - `poses` has at least 2 entries, all pose ids exist in the library, and no id repeats within a sequence.
 - Shared rest poses (for example `balasana`, `savasana`) may appear in any style's sequence even when the rest pose does not carry that style tag.
-- Kundalini currently has no tagged poses in the library, so it has no sequences. `STYLE_NOTES.kundalini` and `KUNDALINI_UNAVAILABLE_NOTE` state this plainly on the page.
-- Sequences and style metadata are exported in `public/data/sequences.json`; the manifest lists `sequences.json`, `counts.sequences`, and schema version `1.3.0`.
+- `breathPattern` is optional. When present it needs a kebab-case `id`, `name`, `description`, `sourceRef`, a `label` of `traditional` or `modern`, and a non-empty `phases` list with at least one inhale and one exhale. Inhale and exhale seconds must be whole numbers from 2 to 20; holds must be whole numbers from 1 to 6 (gentle holds only). When present, the practice timer follows this pattern for every pose instead of the pose's own `breathCue`.
+- Kundalini has one honest breath-led sequence using shared library shapes with a gentle traditional hold (4 in / 2 hold / 6 out). No pose in the library is sourced or tagged as a Kundalini posture, and `STYLE_NOTES.kundalini` plus `KUNDALINI_NOTE` state this plainly on the page; no pose is relabeled.
+- The practice player auto-advances in step with the breath timer, honors sequence holds, allows get-into-pose time and breaths-per-pose settings, and supports pause/resume, previous/next, manual swipe, reset, and exit without desyncing.
+- Sequences, style metadata, optional breath patterns, and the Kundalini note are exported in `public/data/sequences.json`; the manifest lists `sequences.json`, `counts.sequences`, and schema version `1.4.0`.
 
 Labels: sequences are educational flows assembled from the library's own poses. Energy framing on sequence slides stays **Traditional / symbolic**.

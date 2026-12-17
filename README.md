@@ -152,15 +152,17 @@ Image credits (first 25 poses):
 
 ## Guided practice sequences
 
-`/practice.html` (linked in the main nav on every page) lets users choose a practice style and follow a curated sequence with a breath timer kept in view.
+`/practice.html` (linked in the main nav on every page) lets users choose a practice style and run a curated sequence with auto-advancing pose slides and a breath timer kept in view on the side.
 
-- **Styles:** Hatha (3 sequences), Vinyasa (2 sequences), Yin (1 sequence), and Restorative (1 sequence). Sequences are curated from existing pose IDs in `src/data/sequences.ts`, and the validator checks every ID, duplicate, and required field.
-- **Kundalini:** no Kundalini-tagged poses exist in this 50-pose library, so the Kundalini tab shows an honest notice and links to the pose cards and Breathwork guide. No pose is relabeled as Kundalini.
+- **Styles:** Hatha (3 sequences), Vinyasa (2 sequences), Kundalini (1 sequence), Yin (1 sequence), and Restorative (1 sequence). Sequences are curated from existing pose IDs in `src/data/sequences.ts`, and the validator checks every ID, duplicate, and required field.
+- **Kundalini:** no pose in this 50-pose library is sourced or tagged as a Kundalini posture. The Kundalini sequence is an honest breath-led sequence that pairs shared library shapes with a traditional gentle hold (4 in / 2 hold / 6 out). It says plainly that it is not a lineage-specific Kundalini class or kriya, and no pose is relabeled as Kundalini.
+- **Auto-advance slideshow:** pressing Start runs the breath timer and advances the pose slides by themselves after the selected breaths per pose (default: the sequence's suggested count). Users can set the get-into-pose time (0-15 s), change breaths per pose, or turn auto-advance off. A status line tracks breaths and time left in the current pose and sequence. Pause stops both the timer and auto-advance; Resume continues where it stopped; Previous/Next, dots, swipe, drag, and arrow keys jump manually and reset the timer to the new pose's inhale without losing the running or paused state; Exit practice stops the timer, clears the run, and returns to the picker.
 - **Swipe slides:** each pose is a slide in a horizontal carousel. Users can swipe or drag on touch and mouse, use the Previous/Next buttons, click a dot, or use the left and right arrow keys. Offscreen slides are `inert` and `aria-hidden`, a progress bar shows the current position, and a live region announces pose changes.
-- **Pose content:** every slide reuses that pose's photo or illustration, energy center overlay, credit, energy flow, breath cue, suggested hold, active energy points, modifications, common mistakes, and a link to the full pose card. Energy labels stay **Traditional / symbolic**.
-- **Side breath timer:** the timer follows each slide's own `breathCue` (inhale and exhale seconds). It starts again on an inhale when the pose changes, keeps its Start/Pause/Resume and Reset controls, offers a link to `/breath.html?in=..&out=..`, and leaves the circle still under reduced motion while the words and count still guide the breath.
+- **Pose content:** every slide reuses that pose's photo or illustration, energy center overlay, credit, energy flow, breath cue, suggested stay, active energy points, modifications, common mistakes, and a link to the full pose card. Energy labels stay **Traditional / symbolic**.
+- **Side breath timer:** the timer follows each slide's own `breathCue` (inhale and exhale seconds), or the sequence's optional `breathPattern` when one is set. Sequence holds are honored: the timer shows a "Hold gently" phase with a steady orb and count and keeps the same hold safety note. The circular orb stays still under reduced motion while the words and count still guide the breath. It offers a link to `/breath.html?in=..&out=..` (with hold params when present).
+- **Breath pattern labels:** a sequence-level breath pattern carries **Traditional practice** or **Modern technique** beside its counts. The Kundalini sequence's gentle hold is labeled **Traditional practice**.
 - **Honesty:** these are educational sequences assembled from the library's own poses. They are not a teacher training, a lineage transmission, or medical treatment. The page repeats the safety notice, mission line, and meridian tradition line.
-- **Open data:** `public/data/sequences.json` exports the sequences, style metadata, and Kundalini notice. The manifest schema version is `1.3.0`.
+- **Open data:** `public/data/sequences.json` exports the sequences, style metadata, optional sequence breath patterns, and the Kundalini note. The manifest schema version is `1.4.0`.
 
 ## Energy movement (symbolic layer)
 
@@ -197,7 +199,7 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - **Research and honesty panel:** states what research finds for slow breathing (Well-studied label, with sources), says evidence for specific pranayama techniques and holds is more limited, says this is not treatment, and repeats the safety advice.
 - **Shared mission:** the header shows the mission line. The meridian panel repeats that meridians are a traditional model, not a measured anatomical structure, and links to the channel guide and research.
 - **Data:** pose timings come from each pose's `breathCue`; the timer presets (slow paces and pranayama) and the pranayama guide cards live in `src/breath.ts`.
-- **Practice page:** the side breath timer on `/practice.html` follows each pose's own inhale and exhale cue and adds no holds. It links to `/breath.html` for the pranayama holds.
+- **Practice page:** the side breath timer on `/practice.html` follows each pose's own inhale and exhale cue, or the sequence's breath pattern when one is set (for the Kundalini sequence, a gentle 2-second hold). It links to `/breath.html` for the full pranayama guide.
 
 ## Files
 

@@ -238,6 +238,8 @@ export function validatePoses(
 }
 
 const SEQUENCE_LEVELS = new Set(["beginner", "mixed", "intermediate"]);
+const BREATH_KINDS = new Set(["inhale", "hold-in", "exhale", "hold-out"]);
+const BREATH_LABELS = new Set(["traditional", "modern"]);
 
 // Curated practice sequences must only reference real poses, with no repeats.
 export function validateSequences(poses: Pose[], sequences: PracticeSequence[]): string[] {
@@ -265,6 +267,46 @@ export function validateSequences(poses: Pose[], sequences: PracticeSequence[]):
         if (!poseIds.has(id)) errors.push(`sequence ${tag}: unknown pose "${id}"`);
         if (seenPoses.has(id)) errors.push(`sequence ${tag}: duplicate pose "${id}"`);
         seenPoses.add(id);
+      }
+    }
+    if (seq.breathPattern) {
+      const bp = seq.breathPattern;
+      if (!nonEmpty(bp.id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(bp.id ?? "")) {
+        errors.push(`sequence ${tag}: breathPattern id is missing or not kebab-case`);
+      }
+      if (!nonEmpty(bp.name) || !nonEmpty(bp.description) || !nonEmpty(bp.sourceRef)) {
+        errors.push(`sequence ${tag}: breathPattern needs name, description, and sourceRef`);
+      }
+      if (!BREATH_LABELS.has(bp.label)) {
+        errors.push(`sequence ${tag}: breathPattern label must be "traditional" or "modern"`);
+      }
+      if (!Array.isArray(bp.phases) || bp.phases.length === 0) {
+        errors.push(`sequence ${tag}: breathPattern needs at least one phase`);
+      } else {
+        let hasInhale = false;
+        let hasExhale = false;
+        for (const ph of bp.phases) {
+          if (!BREATH_KINDS.has(ph.kind)) {
+            errors.push(`sequence ${tag}: breathPattern has invalid phase "${ph.kind}"`);
+            continue;
+          }
+          if (typeof ph.seconds !== "number" || !Number.isInteger(ph.seconds)) {
+            errors.push(`sequence ${tag}: breathPattern ${ph.kind} seconds must be a whole number`);
+            continue;
+          }
+          if (ph.kind === "inhale" || ph.kind === "exhale") {
+            if (ph.seconds < 2 || ph.seconds > 20) {
+              errors.push(`sequence ${tag}: breathPattern ${ph.kind} seconds must be 2 to 20`);
+            }
+            if (ph.kind === "inhale") hasInhale = true;
+            else hasExhale = true;
+          } else if (ph.seconds < 1 || ph.seconds > 6) {
+            errors.push(`sequence ${tag}: breathPattern holds must be 1 to 6 seconds (gentle)`);
+          }
+        }
+        if (!hasInhale || !hasExhale) {
+          errors.push(`sequence ${tag}: breathPattern needs an inhale and an exhale`);
+        }
       }
     }
   }

@@ -567,6 +567,8 @@ button:disabled { opacity: 0.6; cursor: default; }
 .sequence-bar > div:first-child { flex: 1 1 300px; min-width: 0; }
 .sequence-bar h2 { margin: 0 0 4px; font-size: 18px; }
 .sequence-bar p { margin: 0; }
+.seq-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.seq-side #exit-practice { min-width: 120px; }
 .seq-progress { flex: 0 0 180px; min-width: 180px; text-align: right; }
 .seq-count { font-weight: 700; font-size: 13px; }
 .progress-track { height: 7px; background: #ececf2; border-radius: 999px; overflow: hidden; margin-top: 4px; }
@@ -639,6 +641,28 @@ button:disabled { opacity: 0.6; cursor: default; }
 }
 .slide-dot.is-active { background: #2c2850; border-color: #2c2850; }
 .slide-controls > button { min-width: 120px; }
+.slideshow-settings {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #fbfbfd;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.slideshow-settings .auto-toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+.slideshow-settings .auto-toggle input { width: 18px; height: 18px; margin: 0; accent-color: #6b5fc9; }
+.slideshow-settings .auto-fields { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 8px 0 4px; }
+.slideshow-settings .auto-fields label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.slideshow-settings .auto-fields select {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 6px;
+  border: 1px solid #c9c7d8;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+}
+.slideshow-settings p { margin: 4px 0; }
+.slideshow-settings .auto-status { margin: 6px 0 2px; font-weight: 600; }
 .practice-breath-panel {
   position: sticky;
   top: 12px;
@@ -693,6 +717,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 @media (max-width: 720px) {
   .slide-grid { grid-template-columns: 1fr; }
   .slide-figure { max-width: 360px; }
+  .seq-side { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px; }
   .seq-progress { flex: 0 0 auto; min-width: 0; text-align: left; }
   .seq-progress .progress-track { max-width: 220px; }
 }

@@ -215,8 +215,27 @@ export interface BreathPatternDef {
 
 export type SequenceLevel = "beginner" | "mixed" | "intermediate";
 
+export type BreathPhaseKind = "inhale" | "hold-in" | "exhale" | "hold-out";
+
+export interface BreathPhaseSeconds {
+  kind: BreathPhaseKind;
+  seconds: number;
+}
+
+// Optional sequence-level breath pattern, for example a gentle pranayama hold.
+// When present, the sequence timer follows it instead of each pose's breathCue.
+export interface SequenceBreathPattern {
+  id: string;
+  name: string;
+  label: "traditional" | "modern"; // honesty label shown in the UI
+  description: string;
+  phases: BreathPhaseSeconds[];
+  sourceRef: string;
+}
+
 // A curated order of existing poses for a guided practice. Sequences use the
-// poses' own breath cues and labels; they are not a new tradition or lineage.
+// poses' own breath cues (or an optional sequence breathPattern) and labels;
+// they are not a new tradition or lineage.
 export interface PracticeSequence {
   id: string;
   style: Style;
@@ -224,5 +243,6 @@ export interface PracticeSequence {
   level: SequenceLevel;
   summary: string;
   suggestedBreaths: number; // suggested slow breaths per pose, if comfortable
+  breathPattern?: SequenceBreathPattern; // optional override for every pose in this sequence
   poses: string[]; // pose ids from the 50-pose library
 }

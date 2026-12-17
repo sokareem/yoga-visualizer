@@ -65,8 +65,13 @@ for channel research items: `unproven` (**Not established / unsupported**).
   motion replaces the moving circle with words and a count. Evidence for specific
   pranayama techniques and holds is limited (see RESEARCH.md section 9).
 - **Meridians line:** "Meridians are a traditional model, not a measured anatomical
-  structure." appears on the channels page, pose cards, and breath page, with the
-  research findings shown beside it.
+  structure." appears on the channels page, pose cards, breath page, and guided practice,
+  with the research findings shown beside it.
+- **Guided practice:** the practice timer follows each pose's `breathCue`, or the
+  sequence's optional `breathPattern` when one is set. The Kundalini sequence uses a
+  short gentle traditional hold (4 in / 2 hold / 6 out), labelled **Traditional
+  practice**. No pose is sourced or tagged as Kundalini; the page says the sequence is
+  not a lineage-specific class or kriya. Holds follow the same safety rules as above.
 
 ## 6. Channels, acupoints, and emotions layer
 

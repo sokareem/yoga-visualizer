@@ -1,6 +1,6 @@
-import type { PracticeSequence, Style } from "./types";
+import type { PracticeSequence, SequenceBreathPattern, Style } from "./types";
 
-export const STYLE_ORDER: Style[] = ["hatha", "vinyasa", "yin", "restorative", "kundalini"];
+export const STYLE_ORDER: Style[] = ["hatha", "vinyasa", "kundalini", "yin", "restorative"];
 
 export const STYLE_LABELS: Record<Style, string> = {
   hatha: "Hatha",
@@ -15,11 +15,25 @@ export const STYLE_NOTES: Record<Style, string> = {
   vinyasa: "Poses linked in a flow with the breath. Move at a pace you can control.",
   yin: "Long, quiet holds with support. Keep every hold gentle and stop if you feel pain.",
   restorative: "Restful, supported shapes for settling the body and breath.",
-  kundalini: "Not available yet: no pose in this library is sourced or tagged as a Kundalini practice.",
+  kundalini: "Breath-led practice with shared shapes and a gentle traditional pranayama hold. No pose is tagged as a Kundalini posture; this is an educational sequence, not a lineage class.",
 };
 
-export const KUNDALINI_UNAVAILABLE_NOTE =
-  "No Kundalini sequences are available yet. No pose in this library is tagged or sourced as a Kundalini practice, and we do not relabel Hatha poses as Kundalini. You can use the Breathwork guide or try the Hatha, Vinyasa, Yin, or Restorative sequences.";
+export const KUNDALINI_NOTE =
+  "Kundalini here means a breath-led practice sequence that uses shared shapes already in this 50-pose library with traditional pranayama breathing (4 in / 2 hold / 6 out). No pose in this library is sourced or tagged as a Kundalini posture, and this is not a lineage-specific Kundalini class or kriya. Move gently, keep holds short and optional, and skip anything that does not feel safe.";
+
+const GENTLE_KUMBHAKA: SequenceBreathPattern = {
+  id: "gentle-kumbhaka-4-2-6",
+  name: "Gentle hold (kumbhaka)",
+  label: "traditional",
+  description:
+    "A short, soft pause after the inhale, then a longer exhale. Holds are optional; breathe out sooner if you feel any strain.",
+  phases: [
+    { kind: "inhale", seconds: 4 },
+    { kind: "hold-in", seconds: 2 },
+    { kind: "exhale", seconds: 6 },
+  ],
+  sourceRef: "Traditional pranayama (antar kumbhaka); guided in the Breathwork guide and RESEARCH.md section 9",
+};
 
 // Curated flows built only from pose ids in the 50-pose library. They use each
 // pose's own breath cue and difficulty; they are not a teacher-training course.
@@ -169,6 +183,26 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
       "supta-baddha-konasana",
       "supta-matsyendrasana",
       "viparita-karani",
+      "savasana",
+    ],
+  },
+  {
+    id: "kundalini-gentle-breath-flow",
+    style: "kundalini",
+    title: "Kundalini Breath-Led Practice",
+    level: "beginner",
+    suggestedBreaths: 3,
+    summary:
+      "A slow, breath-led sequence that pairs shared shapes from this library with a gentle pranayama hold (4 in / 2 hold / 6 out). It is not a lineage-specific Kundalini class or kriya, and no pose is tagged as a Kundalini posture.",
+    breathPattern: GENTLE_KUMBHAKA,
+    poses: [
+      "sukhasana",
+      "marjaryasana-bitilasana",
+      "bhujangasana",
+      "salabhasana",
+      "setu-bandhasana",
+      "baddha-konasana",
+      "ardha-matsyendrasana",
       "savasana",
     ],
   },
