@@ -50,7 +50,21 @@ If a claim is not supported, move it to `traditional` or remove it.
 For the channel and emotion layer, `src/data/evidence.ts` also accepts a fourth label
 for channel research items: `unproven` (**Not established / unsupported**).
 
-## 5. Channels, acupoints, and emotions layer
+## 5. Breathwork visual guide
+
+- **Slow breathing research:** Zaccaro et al. 2018 and Russo et al. 2017 support the
+  pacer's default pace (about 4 in / 6 out, near 6 breaths a minute) as linked with
+  higher HRV and parasympathetic activity in lab studies. Effects vary by person.
+  This is a practice aid, not a treatment. The breath page shows these sources next
+  to the guide and uses the `Well-studied` label.
+- **No breath holds or fast breathing:** the guide's presets use only gentle inhale
+  and exhale counts. Users can pause or reset at any time, and reduced motion replaces
+  the moving circle with words and a count.
+- **Meridians line:** "Meridians are a traditional model, not a measured anatomical
+  structure." appears on the channels page, pose cards, and breath page, with the
+  research findings shown beside it.
+
+## 6. Channels, acupoints, and emotions layer
 
 **Status: needs human review before release.** Full critical notes and citations are in
 `RESEARCH.md`. Key rules:

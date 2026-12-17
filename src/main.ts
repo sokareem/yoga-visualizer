@@ -5,6 +5,7 @@ import { BREATH_PATTERNS } from "./data/breathPatterns";
 import { validatePoses } from "./validation";
 import { evidenceForCenter, evidenceForEffect, evidenceForSourceRef } from "./data/evidence";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
+import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import type { CenterId, Pose } from "./data/types";
 
 const centerById = new Map(CENTERS.map((c) => [c.id, c]));
@@ -59,7 +60,8 @@ function renderBreath(pose: Pose): string {
   return `
     <div><strong>${esc(pat?.name ?? cue.pattern)}</strong> <em>(${esc(cue.pattern)})</em></div>
     <div class="muted">${cue.inhaleSeconds}s in / ${cue.exhaleSeconds}s out</div>
-    <div>${esc(cue.instruction)}</div>`;
+    <div>${esc(cue.instruction)}</div>
+    <div class="small"><a href="/breath.html?in=${cue.inhaleSeconds}&out=${cue.exhaleSeconds}">Open the breath visualizer at this pace</a></div>`;
 }
 
 function renderSources(pose: Pose): string {
@@ -169,7 +171,7 @@ function renderLegend(): string {
     <section class="panel" aria-label="Legend">
       <div>
         <h2>Seven energy points (chakras)</h2>
-        <p class="muted small">Traditional and symbolic. Not measured. Scores come from classical Hatha teaching. Channel links and emotions are also traditional maps. <a href="/channels.html">Read the channel and research guide</a>.</p>
+        <p class="muted small">Traditional and symbolic. Not measured. Scores come from classical Hatha teaching. Channel links and emotions are also traditional maps. <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> <a href="/channels.html">Read the channel and research guide</a>.</p>
         <ul class="plain legend-list">${centers}</ul>
       </div>
       <div>
@@ -241,14 +243,17 @@ function render(): void {
       <a href="/" aria-current="page">Pose table</a>
       <a href="/poses.html">Pose cards</a>
       <a href="/journey.html">Energy journey</a>
+      <a href="/breath.html">Breathwork</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header>
       <h1>Yoga Visualizer — Pose Library</h1>
+      <p class="mission-line"><strong>Mission:</strong> ${esc(MISSION)}</p>
       <p class="muted">
         ${POSES.length} Hatha poses. Energy points, channel links, and emotions are traditional / symbolic maps, not measurements.
         Physiology effects and research notes are labelled by evidence strength. This page is the plain content table.
         <a href="/poses.html">Pose cards (photo, energy points, channel map, emotions)</a>
+        · <a href="/breath.html">Breathwork visual guide</a>
         · <a href="/channels.html">Body &amp; channels guide</a>
         · <a href="/quad.html">GLSL smoke test</a>
       </p>

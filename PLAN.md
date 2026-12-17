@@ -7,7 +7,11 @@ This plan follows the user's build specification. If anything here conflicts wit
 
 ## Mission commitments (apply to every phase)
 
-Mission: bridge the gap between biological data and felt experience. Make the invisible mechanics of the body and breath easy to see and understand, and keep the human element. Four commitments:
+Mission: bridge the gap between biological data and felt experience. Help people understand, clearly and intuitively, how energy is pictured moving in the body during spiritual practice, and make breathwork easy to follow with simple visual guides. Keep the human element.
+
+**Meridians and tradition:** Meridians are a traditional model, not a measured anatomical structure. Present them as symbolic maps with respect for Chinese medicine, and show current research findings beside that framing.
+
+Four commitments:
 
 1. **Accessibility and open data.** Intuitive for different bodies and experience levels. Modifications on every pose. Text-first and not color-only. Keyboard and screen-reader friendly. Export the pose library as open JSON (CC BY 4.0) for other researchers. See `README.md`.
 2. **Clear safety stance.** The app is educational, not medical advice. Show a safety notice on every main screen. List who should talk to a doctor first. Never present breath holds or fast breathing as safe for everyone.
@@ -72,6 +76,8 @@ The app started with **25 beginner Hatha poses**; the library was then expanded 
 ### Expansion: body/energy channels and emotions (done)
 
 - **Traditional layer:** 14 TCM channels (with acupoints) and the yogic nadis/chakras are explained on `/channels.html` with schematic diagrams. Each pose record carries `meridianOpenings` and `emotions` (see DATA_MODEL.md §9).
+- **Breathwork visual guide:** `/breath.html` gives a simple circle, phase words, and a large count for slow breathing, with Start/Pause/Resume/Reset, no holds, and a reduced-motion text fallback. Pose cards and the pose table link to it with each pose's own timing. A synchronized gold dot shows symbolic energy rising on the inhale and settling on the exhale.
+- **Mission in the content:** every page shows the mission line. The channels page and pose cards state: "Meridians are a traditional model, not a measured anatomical structure," with research findings shown beside that framing and sources.
 - **Labels:** every channel, acupoint, chakra, and emotion link is **Traditional / symbolic**. A research note on each pose says no study shows a specific emotion release.
 - **Critical research:** `RESEARCH.md` records the evidence review, limits, safety cautions, and references. Source and channel links are a modern traditional synthesis; classical texts contain no asana-to-meridian maps.
 
@@ -285,7 +291,9 @@ Do not start a phase until the prior phase's check passes.
 
 - 50 Hatha poses in the spec schema; validator passes.
 - Every pose has traditional channel openings (with acupoints), traditional emotion themes, and a research note; all are labeled Traditional / symbolic.
-- `/channels.html` explains both traditional maps, gives diagrams, and states the evidence limits.
+- `/channels.html` explains both traditional maps, gives diagrams, and states the evidence limits beside the traditional framing.
+- `/breath.html` gives an easy visual breath guide with pause/reset, pose-linked timings, reduced-motion fallback, safety notes, and slow-breathing research.
+- Every page links to the Breathwork guide and shows the mission line.
 - Every pose has a real image with a recorded credit: a sourced, openly licensed photo or a captioned project illustration.
 - Every score and physiological claim has a `sourceType` and `sourceRef`.
 - Selecting a pose shows active centers first, then the 7-node glow, breath pulse, plain-language panel, source tags, style filters, layer toggle, and guided breath mode.

@@ -2,6 +2,7 @@ import "./styles.css";
 import { POSES } from "./data/poses";
 import { CENTERS } from "./data/centers";
 import { BREATH_PATTERNS } from "./data/breathPatterns";
+import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { evidenceForCenter, evidenceForSourceRef } from "./data/evidence";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { meridianSvg, channelChips } from "./meridianDiagram";
@@ -79,7 +80,7 @@ function renderMeridianBox(pose: Pose): string {
       <h3>Channels &amp; acupoints <span class="badge badge-traditional">Traditional / symbolic</span></h3>
       <figure class="meridian-figure">
         ${meridianSvg(active)}
-        <figcaption class="muted small">Schematic front and back map. Highlighted = traditionally linked channels. Not an anatomical map.</figcaption>
+        <figcaption class="muted small">Schematic front and back map. Highlighted = traditionally linked channels. ${esc(MERIDIAN_SHORT_LINE)}</figcaption>
       </figure>
       <div class="channel-chips">${channelChips(active)}</div>
       <ul class="plain opening-list">${rows}</ul>
@@ -141,6 +142,7 @@ function renderCard(pose: Pose): string {
         <p class="muted small">
           Breath cue: ${esc(pat?.name ?? pose.breathCue.pattern)} · ${pose.breathCue.inhaleSeconds}s in / ${pose.breathCue.exhaleSeconds}s out.
           ${esc(pose.breathCue.instruction)}
+          <a href="/breath.html?in=${pose.breathCue.inhaleSeconds}&out=${pose.breathCue.exhaleSeconds}">Open the breath visualizer at this pace</a>.
         </p>
         <p class="small"><a href="/#${esc(pose.id)}">Open full details in the pose table</a></p>
       </div>
@@ -373,16 +375,19 @@ function render(): void {
       <a href="/">Pose table</a>
       <a href="/poses.html" aria-current="page">Pose cards</a>
       <a href="/journey.html">Energy journey</a>
+      <a href="/breath.html">Breathwork</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
       <h1>Pose Cards — Photos, Energy Points, Channels, and Emotions</h1>
+      <p class="mission-line"><strong>Mission:</strong> ${esc(MISSION)}</p>
       <p class="muted">
         ${withPhoto} poses have a licensed real photo (CC0, public domain, or CC BY / CC BY-SA), with credit and source linked under each image.${illustrationNote}
         Node size and glow show the traditional activation score for each energy point (chakra); node color is the center's fixed hue.
         Each card also shows a schematic channel map with traditionally linked meridians and acupoints, traditional emotion themes, and a research note.
         <a href="/">Pose table (full details)</a>
         · <a href="/journey.html">Energy journey</a>
+        · <a href="/breath.html">Breathwork visual guide</a>
         · <a href="/channels.html">Body &amp; channels guide and research notes</a>
         · <a href="/quad.html">GLSL smoke test</a>
       </p>

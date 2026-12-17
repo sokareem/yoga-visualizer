@@ -21,6 +21,12 @@ A clinician or qualified teacher should still check the wording before clinical 
 3. The app does not claim that a pose opens a meridian, moves qi, releases an emotion,
    or treats an organ.
 4. Where evidence is absent or weak, the text says so.
+5. Meridians are a traditional model, not a measured anatomical structure. The app
+   presents them as symbolic maps from Chinese medicine and shows current research
+   findings beside that framing.
+6. Slow-breathing research (e.g. Zaccaro et al. 2018; Russo et al. 2017) supports the
+   breathwork pacer as a practice aid only. It does not show that breathwork moves qi,
+   opens meridians, or treats disease. Effects vary by person.
 
 ---
 

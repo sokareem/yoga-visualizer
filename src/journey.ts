@@ -1,6 +1,7 @@
 import "./styles.css";
 import { POSES } from "./data/poses";
 import { CENTERS } from "./data/centers";
+import { MISSION } from "./mission";
 import type { EnergyFlowDirection, Pose } from "./data/types";
 
 const esc = (s: string): string =>
@@ -374,10 +375,12 @@ function render(): void {
       <a href="/">Pose table</a>
       <a href="/poses.html">Pose cards</a>
       <a href="/journey.html" aria-current="page">Energy journey</a>
+      <a href="/breath.html">Breathwork</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
       <h1>Energy Journey — How energy is pictured moving</h1>
+      <p class="mission-line"><strong>Mission:</strong> ${esc(MISSION)}</p>
       <p class="muted">
         A beginner-friendly, traditional and symbolic map of energy movement in the body across a yoga practice.
         Every explanation here is <span class="badge badge-traditional">Traditional / symbolic</span> — this is a yogic map, not a measured finding.
@@ -416,6 +419,7 @@ function render(): void {
         <p class="muted small" id="reduced-note" hidden>
           Static view: reduced motion is on. The gold dots rest in place and the text below explains each movement.
         </p>
+        <p class="small"><a href="/breath.html">Open the Breathwork visual guide</a> — a simple circle, count, and synchronized energy dot to practise the breath.</p>
       </div>
       <div class="explain-panel">
         <h2>Pick a direction</h2>

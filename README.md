@@ -2,7 +2,9 @@
 
 An open, non-commercial educational tool. It shows how yoga poses and breath patterns relate to the body, the breath, and the traditional energy centers (chakras). It now has 50 poses, traditional channel (meridian) and emotion notes, schematic body maps, and a research page with critical notes.
 
-**Mission:** bridge the gap between biological data and felt experience. Make the invisible mechanics of the body and breath easy to see and understand. Keep the human element.
+**Mission:** bridge the gap between biological data and felt experience. Help people see and understand, clearly and intuitively, how energy is pictured moving in the body during spiritual practice, and make breathwork easy to follow with simple visual guides. Keep the human element.
+
+**Meridians and tradition:** Meridians are a traditional model, not a measured anatomical structure. We present them as symbolic maps from Chinese medicine, with current research findings beside them.
 
 ---
 
@@ -15,7 +17,7 @@ An open, non-commercial educational tool. It shows how yoga poses and breath pat
 - **Different bodies and levels.** Every pose has modifications, including seated, supported, and lower-effort options. The original 25 starter poses are beginner level. The 25 added poses include beginner, intermediate, and advanced shapes, each with modifications.
 - **Open data.** The pose library exports to plain JSON under `public/data/` with `npm run export`. Any researcher can reuse it under **CC BY 4.0** (credit required). Code is MIT licensed. See `LICENSE`.
 
-Planned for later: reduced-motion mode, a high-contrast option, and audio cues for guided breath.
+Reduced motion is supported on every page. Planned for later: a high-contrast option and audio cues for guided breath.
 
 ### 2. Clear safety stance
 
@@ -42,6 +44,8 @@ Every claim shows where it comes from and how well it is studied.
 | **Traditional / symbolic** | Inherited yogic tradition or energy framing. Not a measured finding. |
 
 - **Energy centers (chakras) are always "traditional / symbolic."** Chakra scores come from classical Hatha teaching. The app never presents them as measurements.
+- **Meridians are a traditional model, not a measured anatomical structure.** Meridian, nadis, and chakra links are symbolic. The app places current research findings next to that traditional framing, with certainty labels and sources.
+- **Breathwork visuals are a practice aid, not a treatment.** Slow breathing research is shown beside the guide, and the guide says plainly that matching the circle is optional.
 - **Physiology effects** cite published research and are labeled by evidence level. Every citation is still listed in `src/data/researchNotes.md` and needs a human check before release.
 - **No fake precision.** Physiology is shown as a direction ("HRV tending up"), not a made-up number. Activation scores are relative within the app, not absolute measurements.
 - **We removed weak claims.** Claims we could not back (for example, balance gains citing a heart-rate review) were removed rather than relabeled.
@@ -64,6 +68,7 @@ npm install
 npm run dev       # http://127.0.0.1:5173/  (table page)
                   # /poses.html (pose cards: photo, energy points, channels, emotions)
                   # /journey.html (energy journey)
+                  # /breath.html (breathwork visual guide)
                   # /channels.html (body & energy channels: traditions + research)
                   # /quad.html (GLSL smoke test)
 npm run validate  # check pose data against the schema rules
@@ -165,6 +170,19 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - **Five practice stages:** grounding to begin, rising through active poses, expanding or centering in held poses, circulating with breath, and settling into stillness. Stage pose lists, counts, and links are built from the `energyFlow` data, so they always match the library.
 - **Reduced motion:** the dots rest still, the play button is disabled, and all explanations and stage content stay readable.
 
+## Breathwork visual guide
+
+`/breath.html` (linked in the main nav on every page) is a simple visual breathing guide for people who find it hard to match a breath rhythm.
+
+- **Pacer:** a large circle grows on the inhale and softens on the exhale. A clear phase word ("Breathe in" / "Breathe out") and a large countdown number sit on the circle, so users can follow the circle, the words, or the count alone.
+- **Paces:** Calm 4 in / 6 out (about 6 breaths a minute), Gentle 3 in / 5 out, Even 4 in / 4 out, and Long exhale 4 in / 8 out. Pose cards and the pose table link to the guide with that pose's own counts, for example `/breath.html?in=4&out=6`.
+- **Control and safety:** Start, Pause, Resume, and Reset buttons. No breath holds and no fast breathing. The guide states that matching is optional and to stop and return to normal breathing if uncomfortable.
+- **Energy next to the breath:** a small schematic body with seven centers shows a gold dot rising on the inhale and settling on the exhale. It carries the **Traditional / symbolic** label and says it is not a measured finding.
+- **Reduced motion:** the circle and dot rest still, with a visible note. The words and count still guide each phase.
+- **Research and safety panel:** states what research finds for slow breathing (Well-studied label, with sources), says effects vary and this is not treatment, and repeats the safety advice.
+- **Shared mission:** the header shows the mission line. The meridian panel repeats that meridians are a traditional model, not a measured anatomical structure, and links to the channel guide and research.
+- **Data:** pose timings come from each pose's `breathCue`; the guide presets live in `src/breath.ts`.
+
 ## Files
 
 - `PLAN.md` — build plan and phases
@@ -172,8 +190,10 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - `RESEARCH.md` — critical research notes, certainty labels, and citations
 - `src/data/` — centers, breath patterns, 50 pose records (`poses/`), channel and acupoint registry (`channels.ts`), traditional pose profiles (`meridianProfiles.ts`), source strings, evidence labels
 - `src/data/researchNotes.md` — citation notes and review rules
+- `src/mission.ts` — shared mission and tradition wording
 - `src/meridianDiagram.ts` — schematic body and chakra diagrams (SVG)
 - `src/channels.ts` — Body & channels page (map, nadis/chakras, research cards)
+- `breath.html`, `src/breath.ts` — Breathwork visual guide (pacer, countdown, energy-flow dot, research notes)
 - `src/validation.ts` — schema validator (also checks channel/point rules and image files)
 - `src/export.ts` — open-data JSON export
 - `src/main.ts` — plain table page

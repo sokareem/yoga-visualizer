@@ -2,6 +2,7 @@ import "./styles.css";
 import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH, CHANNEL_BY_ID } from "./data/channels";
 import { CENTERS } from "./data/centers";
 import { meridianSvg, chakrasSvg } from "./meridianDiagram";
+import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import type { ChannelId } from "./data/types";
 
 const esc = (s: string): string =>
@@ -104,10 +105,12 @@ function render(): void {
       <a href="/">Pose table</a>
       <a href="/poses.html">Pose cards</a>
       <a href="/journey.html">Energy journey</a>
+      <a href="/breath.html">Breathwork</a>
       <a href="/channels.html" aria-current="page">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
       <h1>Body &amp; Energy Channels — Traditions and Research</h1>
+      <p class="mission-line"><strong>Mission:</strong> ${esc(MISSION)}</p>
       <p class="muted">
         This page explains two different traditional maps of the body: Chinese medicine channels (meridians and acupoints)
         and the yogic subtle body (nadis and chakras). They are <strong>not the same system</strong>.
@@ -119,6 +122,17 @@ function render(): void {
       <p><strong>Educational tool only — not medical advice.</strong> This app gives no needling or acupressure instructions.
       Do not press acupoints if you are pregnant or have a medical condition without advice from a clinician.
       Stop any pose if you feel pain, dizziness, chest pressure, or numbness.</p>
+    </section>
+
+    <section class="panel two-col" aria-label="Mission and meridian framing">
+      <div>
+        <h2>Our mission</h2>
+        <p>${esc(MISSION)}</p>
+      </div>
+      <div class="tradition-frame">
+        <h2>Meridians: tradition and research</h2>
+        <p><strong>${esc(MERIDIAN_SHORT_LINE)}</strong> They come from Chinese medicine. We show them as symbolic maps and place current research findings beside them in each section.</p>
+      </div>
     </section>
 
     <section class="panel" aria-label="How to read the labels">
@@ -133,12 +147,21 @@ function render(): void {
 
     <section id="tcm" aria-label="Traditional Chinese medicine channel map">
       <h2 class="section-title">1. Chinese medicine channels (meridians)</h2>
-      <p class="muted">
-        In traditional Chinese medicine (TCM), qi and blood are described as moving through a network called
-        <em>jing-luo</em>. The 14 main channels are the 12 organ channels plus the Conception Vessel (Ren Mai) and
-        Governing Vessel (Du Mai). WHO lists 361 standard acupoints on these channels.
-        <span class="badge badge-traditional">Traditional / symbolic</span>
-      </p>
+      <div class="panel two-col" aria-label="Meridian tradition framing and research findings">
+        <div class="tradition-frame">
+          <h3>Traditional model <span class="badge badge-traditional">from Chinese medicine</span></h3>
+          <p><strong>${esc(MERIDIAN_SHORT_LINE)}</strong> In traditional Chinese medicine (TCM), qi and blood are described as moving through a network called <em>jing-luo</em>. The 14 main channels are the 12 organ channels plus the Conception Vessel (Ren Mai) and Governing Vessel (Du Mai).</p>
+          <p class="muted small">WHO lists 361 standard acupoints on these channels for teaching and safety. We show them here as a symbolic map and honor the tradition they come from.</p>
+        </div>
+        <div>
+          <h3>What research shows about meridians <span class="badge badge-unproven">Not established</span></h3>
+          <ul class="plain small">
+            <li><strong>Anatomy:</strong> no high-quality study shows meridians or acupoints as discrete body structures. Fascia and electrical studies are mixed. <span class="badge badge-unproven">Not established</span></li>
+            <li><strong>Acupuncture:</strong> modest benefits for some pain and nausea. Against sham acupuncture, the effect is small (about 0.2 SD for chronic pain). This does not prove meridians exist. <span class="badge badge-emerging">Emerging</span></li>
+            <li><strong>Emotions:</strong> the five-emotion links are traditional doctrine, not evidence that anger damages the liver. <span class="badge badge-traditional">Traditional</span></li>
+          </ul>
+        </div>
+      </div>
       <div class="channels-layout">
         <div class="diagram-panel channel-map-panel">
           <h2>Channel map <span class="badge badge-traditional">Schematic</span></h2>
@@ -148,23 +171,13 @@ function render(): void {
         </div>
         <div class="explain-panel" id="channel-detail" aria-live="polite"></div>
       </div>
-      <div class="panel two-col">
-        <div>
-          <h2>TCM five emotions <span class="badge badge-traditional">Traditional / symbolic</span></h2>
-          <p class="muted small">Classical Chinese medicine links five emotions with five functional organ systems (Huangdi Neijing, Suwen ch. 5). TCM organs are functional systems, not anatomical organs.</p>
-          <table class="small-table">
-            <thead><tr><th scope="col">Emotion</th><th scope="col">TCM organ system</th><th scope="col">Phase</th></tr></thead>
-            <tbody>${fiveEmotions.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>
-          </table>
-        </div>
-        <div>
-          <h2>What research shows about meridians</h2>
-          <ul class="plain small">
-            <li><strong>Anatomy:</strong> no high-quality study shows meridians or acupoints as discrete body structures. Fascia and electrical studies are mixed. <span class="badge badge-unproven">Not established</span></li>
-            <li><strong>Acupuncture:</strong> modest benefits for some pain and nausea. Against sham acupuncture, the effect is small (about 0.2 SD for chronic pain). This does not prove meridians exist. <span class="badge badge-emerging">Emerging</span></li>
-            <li><strong>Emotions:</strong> the five-emotion links are traditional doctrine, not evidence that anger damages the liver. <span class="badge badge-traditional">Traditional</span></li>
-          </ul>
-        </div>
+      <div class="panel">
+        <h2>TCM five emotions <span class="badge badge-traditional">Traditional / symbolic</span></h2>
+        <p class="muted small">Classical Chinese medicine links five emotions with five functional organ systems (Huangdi Neijing, Suwen ch. 5). TCM organs are functional systems, not anatomical organs. This is traditional doctrine, not a measured finding.</p>
+        <table class="small-table">
+          <thead><tr><th scope="col">Emotion</th><th scope="col">TCM organ system</th><th scope="col">Phase</th></tr></thead>
+          <tbody>${fiveEmotions.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody>
+        </table>
       </div>
     </section>
 

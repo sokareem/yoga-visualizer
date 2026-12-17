@@ -412,6 +412,86 @@ button:disabled { opacity: 0.6; cursor: default; }
 .stage-card p { margin: 4px 0; }
 .stage-poses { margin: 4px 0 0; padding-left: 18px; columns: 2; }
 
+/* ---------- Mission + Breathwork page ---------- */
+.mission-line { margin: 6px 0; color: #2c2850; font-size: 13px; }
+
+.breath-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.breath-panel { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pattern-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
+.pattern-row button[aria-pressed="true"] { background: #e9e4fb; border-color: #6b5fc9; font-weight: 700; }
+.pattern-note { min-height: 2.8em; margin: 4px 0 8px; max-width: 48ch; }
+.pacer-stage {
+  position: relative;
+  width: min(300px, 76vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 6px auto 4px;
+}
+.pacer-orb {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #f4f2fb, #d8d2ee 62%, #b8afd9);
+  border: 2px solid #7e73b5;
+  box-shadow: 0 0 0 10px rgba(126, 115, 181, 0.14);
+  transform: scale(var(--pacer-scale, 0.74));
+  will-change: transform;
+}
+.pacer-orb.is-inhale {
+  background: radial-gradient(circle at 32% 28%, #e8f4ef, #a8cfc2 62%, #7fb3a3);
+  border-color: #5e9485;
+  box-shadow: 0 0 0 10px rgba(127, 179, 163, 0.18);
+}
+.pacer-orb.is-exhale {
+  background: radial-gradient(circle at 32% 28%, #fbf3df, #ebd49c 62%, #d2b166);
+  border-color: #a8842e;
+  box-shadow: 0 0 0 10px rgba(210, 177, 102, 0.16);
+}
+.pacer-readout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.breath-phase { font-size: 20px; font-weight: 700; color: #1d1d22; }
+.breath-count { font-size: 56px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; color: #1d1d22; }
+.breath-controls { display: flex; gap: 8px; justify-content: center; margin: 8px 0 6px; flex-wrap: wrap; }
+.breath-controls button { min-width: 96px; padding: 9px 14px; font-weight: 600; }
+.breath-hint { min-height: 2.6em; margin: 4px 0; max-width: 46ch; }
+.breath-side { text-align: left; }
+.breath-side h3 { margin: 12px 0 4px; font-size: 13px; }
+.breath-side .plain li { margin-bottom: 4px; }
+.breath-energy-wrap {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0;
+}
+#breath-energy {
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfbfd;
+}
+@media (max-width: 460px) {
+  .breath-energy-wrap { grid-template-columns: 1fr; }
+  #breath-energy { max-width: 160px; margin: 0 auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  .pacer-orb { transform: scale(0.82) !important; }
 }
