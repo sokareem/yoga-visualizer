@@ -710,7 +710,7 @@ function render(): void {
       <div>
         <h2>How these sequences work</h2>
         <p class="small">Each sequence is a curated order of existing poses from the 50-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. The side breath timer resets to an inhale on each new pose and has Start, Pause, Resume, and Reset controls. No breath holds and no fast breathing are used.</p>
-        <p class="small"><strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Energy points, energy flow, channel links, and emotions are traditional / symbolic maps, not measurements. Swipe or use the arrow keys to move through the slides; follow the breath only as much as feels comfortable.</p>
+        <p class="small"><strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Energy points, energy flow, channel links, and emotions are traditional / symbolic maps, not measurements. Current evidence does not show meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019); <a href="/channels.html#research-findings">read the cited research notes</a>. Swipe or use the arrow keys to move through the slides; follow the breath only as much as feels comfortable.</p>
       </div>
       <div>
         <h2>Styles and availability</h2>

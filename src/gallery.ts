@@ -84,7 +84,7 @@ function renderMeridianBox(pose: Pose): string {
       </figure>
       <div class="channel-chips">${channelChips(active)}</div>
       <ul class="plain opening-list">${rows}</ul>
-      <p class="muted small">Points are traditional Chinese medicine locations. This app gives no needling or acupressure instructions. <a href="/channels.html">How to read the channel map</a>.</p>
+      <p class="muted small">Points are traditional Chinese medicine locations. Research status: no high-quality study shows meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019). This app gives no needling or acupressure instructions. <a href="/channels.html#research-findings">Read the channel map and cited research</a>.</p>
     </div>`;
 }
 

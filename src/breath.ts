@@ -366,7 +366,7 @@ function render(): void {
         <h2>Meridians, tradition, and research</h2>
         <p><strong>${esc(MERIDIAN_SHORT_LINE)}</strong> They come from Chinese medicine. We show them as symbolic maps
         and place current research findings beside them.</p>
-        <p class="small muted">The channel guide states what research does and does not support, with sources. <a href="/channels.html">Read the Body &amp; channels guide</a>.</p>
+        <p class="small muted">Current evidence: no high-quality study shows meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019). <a href="/channels.html#research-findings">Read the cited research notes in the Body &amp; channels guide</a>.</p>
       </div>
     </section>
 

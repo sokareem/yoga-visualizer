@@ -161,6 +161,11 @@ function render(): void {
             <li><strong>Acupuncture:</strong> modest benefits for some pain and nausea. Against sham acupuncture, the effect is small (about 0.2 SD for chronic pain). This does not prove meridians exist. <span class="badge badge-emerging">Emerging</span></li>
             <li><strong>Emotions:</strong> the five-emotion links are traditional doctrine, not evidence that anger damages the liver. <span class="badge badge-traditional">Traditional</span></li>
           </ul>
+          <p class="muted small">
+            Sources: Ahn et al. 2008, <em>Bioelectromagnetics</em>; Langevin &amp; Yandow 2002, <em>Anat Rec</em>;
+            Vickers et al. 2018, <em>J Pain</em> (chronic pain meta-analysis); NCCIH, “Traditional Chinese Medicine: What You Need to Know” (2019).
+            <a href="#research-findings">Read the full citations and source links</a>.
+          </p>
         </div>
       </div>
       <div class="channels-layout">
@@ -226,7 +231,7 @@ function render(): void {
       <p class="small">See the channel map and traditional emotion links on every pose card: <a href="/poses.html">Pose cards</a> · <a href="/">Pose table</a></p>
     </section>
 
-    <section aria-label="Research findings">
+    <section id="research-findings" aria-label="Research findings">
       <h2 class="section-title">4. What research says — critical notes</h2>
       <p class="muted small">Each note below states a finding and its certainty. Where evidence is weak or missing, it says so. Full citations are in <code>RESEARCH.md</code> in the repository.</p>
       <div class="research-grid">${researchCards}</div>
