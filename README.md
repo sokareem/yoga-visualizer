@@ -1,0 +1,189 @@
+# Yoga Visualizer
+
+An open, non-commercial educational tool. It shows how yoga poses and breath patterns relate to the body, the breath, and the traditional energy centers (chakras). It now has 50 poses, traditional channel (meridian) and emotion notes, schematic body maps, and a research page with critical notes.
+
+**Mission:** bridge the gap between biological data and felt experience. Make the invisible mechanics of the body and breath easy to see and understand. Keep the human element.
+
+---
+
+## The four commitments
+
+### 1. Accessibility and open data
+
+- **Plain, text-first review.** The pose library is a plain table page. Content can be read, checked, and tested before any visuals exist. The text states every score as a number, so color is never the only signal.
+- **Keyboard and screen-reader friendly.** Skip link, real table markup with headers and a caption, and text labels on score bars.
+- **Different bodies and levels.** Every pose has modifications, including seated, supported, and lower-effort options. The original 25 starter poses are beginner level. The 25 added poses include beginner, intermediate, and advanced shapes, each with modifications.
+- **Open data.** The pose library exports to plain JSON under `public/data/` with `npm run export`. Any researcher can reuse it under **CC BY 4.0** (credit required). Code is MIT licensed. See `LICENSE`.
+
+Planned for later: reduced-motion mode, a high-contrast option, and audio cues for guided breath.
+
+### 2. Clear safety stance
+
+- **This app is educational. It is not medical advice, diagnosis, or treatment.**
+- Breathwork and some poses can be risky for some people. Talk to a doctor first if you:
+  - are pregnant,
+  - have high or low blood pressure, heart problems, or a breathing condition (asthma, COPD),
+  - have glaucoma or a recent eye, ear, or head surgery,
+  - have epilepsy, a history of fainting, or a panic or breathing disorder,
+  - have a recent injury, surgery, or a herniated disc,
+  - feel dizzy, faint, or short of breath.
+- **Stop if you feel pain, dizziness, chest pressure, or numbness.** Return to normal breathing and rest.
+- **Never force a breath hold or a fast breath** (for example "breath of fire" or long holds). They are not part of the v1 starter set.
+- The app does not replace a teacher, doctor, or therapist. It does not treat or cure any condition.
+
+### 3. Honesty about uncertainty
+
+Every claim shows where it comes from and how well it is studied.
+
+| Label | Meaning |
+|---|---|
+| **Well-studied** | Repeated research support in published physiology studies. |
+| **Emerging** | Some research, still limited, debated, or model-based. |
+| **Traditional / symbolic** | Inherited yogic tradition or energy framing. Not a measured finding. |
+
+- **Energy centers (chakras) are always "traditional / symbolic."** Chakra scores come from classical Hatha teaching. The app never presents them as measurements.
+- **Physiology effects** cite published research and are labeled by evidence level. Every citation is still listed in `src/data/researchNotes.md` and needs a human check before release.
+- **No fake precision.** Physiology is shown as a direction ("HRV tending up"), not a made-up number. Activation scores are relative within the app, not absolute measurements.
+- **We removed weak claims.** Claims we could not back (for example, balance gains citing a heart-rate review) were removed rather than relabeled.
+
+### 4. Respect for the traditions
+
+- Yoga posture practice and the chakra system come from Indian traditions. We name this openly and we do not sell or gatekeep it.
+- Sanskrit names (Tadasana, Adho Mukha Svanasana, and others) are kept beside the English names.
+- The energy layer is credited to classical Hatha teaching and the yogic tradition as a whole. We do not claim to represent any lineage or teacher's authority.
+- When teacher or text content is added later, each pose will carry a credited source. No invented quotes or invented studies.
+- The app is free of commercial wellness hype, paywalls, and proprietary claims.
+
+---
+
+## Run it
+
+```bash
+cd yoga-visualizer
+npm install
+npm run dev       # http://127.0.0.1:5173/  (table page)
+                  # /poses.html (pose cards: photo, energy points, channels, emotions)
+                  # /journey.html (energy journey)
+                  # /channels.html (body & energy channels: traditions + research)
+                  # /quad.html (GLSL smoke test)
+npm run validate  # check pose data against the schema rules
+npm run export    # write open JSON to public/data/
+npm run build     # typecheck + production build
+```
+
+## Pose photos, overlay, channels, and emotions
+
+- **Pages:** `/poses.html` shows one card per pose: the body image, an SVG overlay with seven center nodes, the active-center list, a schematic channel map with acupoints, traditional emotion themes, a research note, and the image credit. `/` is the full table. `/channels.html` explains the two traditional maps (TCM channels and yogic nadis/chakras) with diagrams and critical research notes.
+- **Overlay:** node size and glow come from each pose's `energyCenters` score. Color is the center's fixed hue. Centers not listed get a small dashed ring. The overlay reads only the pose data, so the image can later be swapped for a skeleton without changing the overlay.
+- **Image status:** all 50 poses have a real image. 49 poses use a sourced, openly licensed photo (4 CC0, 6 public domain, 25 CC BY, and 14 CC BY-SA). 1 pose, Supine Twist (`supta-matsyendrasana`), uses an original flat illustration made for this project (license `own`), captioned "Illustration" in the app. No placeholder remains.
+- **Why one illustration:** the only openly licensed supine-twist photo found (Wikimedia Commons, "Waist Rotating Pose") shows a two-knee variation (Jathara Parivartanasana), not the one-knee Supta Matsyendrasana described in the pose data. No openly licensed photo of that specific pose was found on Wikimedia Commons or Openverse, so the pose uses an accurate project illustration.
+- **Licensing:** each record stores `creator`, `license`, `alt`, `changes`, and the spine line used by the overlay. Sourced photos also store `licenseUrl` and `sourceUrl`; the validator requires them for every photo. Credits and source links appear under each image and in the exported `poses.json`.
+- **Framing:** every photo was chosen after checking that it shows the named pose. Photos come from Wikimedia Commons or Flickr; each file page was checked for its license and creator before use. Files are stored locally in `public/poses/` (no hotlinking) and resized to fit within 900 px.
+
+Image credits (first 25 poses):
+
+| Pose | Creator | License | Source |
+|---|---|---|---|
+| Tree Pose (`vrksasana`) | U.S. Fleet Forces Command | Public Domain Mark | Flickr |
+| Triangle Pose (`trikonasana`) | Wonderlane | CC0 | Flickr |
+| Downward-Facing Dog (`adho-mukha-svanasana`) | Joshua Tree National Park | Public Domain Mark | Flickr |
+| Child's Pose (`balasana`) | Joshua Tree National Park | Public Domain Mark | Flickr |
+| Easy Pose (`sukhasana`) | Matthew Henry | CC0 | StockSnap |
+| Seated Forward Fold (`paschimottanasana`) | Community Archives of Belleville & Hastings County | CC0 | Flickr |
+| Bound Angle Pose (`baddha-konasana`) | Nicholas_T | CC0 | Flickr |
+| Mountain Pose (`tadasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Tadasana_Yoga-Asana_Nina-Mel.jpg) |
+| Warrior I (`virabhadrasana-i`) | Lilianwhite | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Rocket-yoga-01-1200px.jpg) |
+| Warrior II (`virabhadrasana-ii`) | lululemon athletica | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Virabhadrasana_II_-_Warrior_II_Pose.jpg) |
+| Chair Pose (`utkatasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Utkatasana_Yoga-Asana_Nina-Mel.jpg) |
+| Warrior III (`virabhadrasana-iii`) | Robert Lindermayr | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Tuladandasana_-_Virabhadrasana_III_(cropped).jpg) |
+| Low Lunge (`anjaneyasana`) | Julija Zora Mazover | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:%C4%80%C3%B1janey%C4%81sana,_Julija_Zora_Mazover,_2023.jpg) |
+| Eagle Pose (`garudasana`) | lululemon athletica | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Garu%E1%B8%8D%C4%81sana_-_Eagle_Pose_2_in_side_view.jpg) |
+| Standing Forward Fold (`uttanasana`) | Yogini Asha | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Uttanasana...jpg) |
+| Cobra Pose (`bhujangasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bhujangasana_Yoga-Asana_Nina-Mel.jpg) |
+| Bridge Pose (`setu-bandhasana`) | Rutvi Bhimani | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Setubandhasan.jpg) |
+| Cat-Cow Pose (`marjaryasana-bitilasana`) | Mary O'Neill (U.S. National Park Service) | Public Domain (PD-USGov-NPS) | [Commons](https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bidalasana.jpg) |
+| Corpse Pose (`savasana`) | Alintoft | Public Domain (PD-self) | [Commons](https://commons.wikimedia.org/wiki/File:Helen_yoga2.jpg) |
+| Legs-Up-the-Wall Pose (`viparita-karani`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Viparita-Karani_Yoga-Asana_Nina-Mel.jpg) |
+| Locust Pose (`salabhasana`) | Nikiwiki242 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Salabhasana_(cropped).jpg) |
+| Supine Twist (`supta-matsyendrasana`) | Yoga Visualizer project | Project illustration (own work) | Local illustration (no photo source) |
+| Staff Pose (`dandasana`) | Jemasty | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Dandasana_yoga_posture.jpg) |
+| Boat Pose (`navasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Paripurna-Navasana_Yoga-Asana_Nina-Mel.jpg) |
+| Seated Twist (`ardha-matsyendrasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ardha-Matsyendrasana_Yoga-Asana_Nina-Mel.jpg) |
+| Half Moon Pose (`ardha-chandrasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ardha-Chandrasana_Yoga-Asana_Nina-Mel.jpg) |
+| Revolved Triangle Pose (`parivrtta-trikonasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Parivrtta-Trikonasana_Yoga-Asana_Nina-Mel.jpg) |
+| Wide-Legged Forward Fold (`prasarita-padottanasana`) | Nicholas A. Tonelli | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Practice_(1)_(16383984312).jpg) |
+| Extended Side Angle Pose (`parsvakonasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Utthita-Parshvakonasana_Yoga-Asana_Nina-Mel.jpg) |
+| Garland Pose (`malasana`) | robzabelyoga.com | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:M%C4%81l%C4%81sana_heel_grab_side.jpg) |
+| Dancer Pose (`natarajasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Natarajasana_Yoga-Asana_Nina-Mel.jpg) |
+| Upward Salute (`urdhva-hastasana`) | Joseph RENGER | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:2Urdva_Hastasana.JPG) |
+| Revolved Bound Side Angle Pose (`parivrtta-baddha-parsvakonasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Parivrtta-Baddha-Parsvakonasana_Yoga-Asana_Nina-Mel.jpg) |
+| Crow Pose (`kakasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kakasana_Yoga-Asana_Nina-Mel.jpg) |
+| Four-Limbed Staff Pose (`chaturanga-dandasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Chaturanga-Dandasana_low_Yoga-Asana_Nina-Mel.jpg) |
+| Upward-Facing Dog Pose (`urdhva-mukha-svanasana`) | Joseph RENGER | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:7urdhva_mukha_shvanasana.JPG) |
+| Bow Pose (`dhanurasana`) | Joseph RENGER | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Dhanurasana.jpg) |
+| Camel Pose (`ustrasana`) | lululemon athletica | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Ustrasana_-_Camel_Pose.jpg) |
+| Fish Pose (`matsyasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Matsyasana_Yoga-Asana_Nina-Mel.jpg) |
+| Plow Pose (`halasana`) | Andrew Krizhanovsky | Public Domain (PD-user) | [Commons](https://commons.wikimedia.org/wiki/File:Halasana_Sergey_Kukalev_2010_19_Sep.jpg) |
+| Shoulder Stand (`sarvangasana`) | Robin Lambrecht | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sarvangasana,_Julija_Zora_Mazover,_2022.jpg) |
+| Wheel Pose (`urdhva-dhanurasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Chakrasana_Yoga-Asana_Nina-Mel.jpg) |
+| Reclining Bound Angle Pose (`supta-baddha-konasana`) | Yogacharya kashinath | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kashinath_asana.jpg) |
+| One-Legged King Pigeon Pose (`eka-pada-rajakapotasana`) | lululemon athletica | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Eka_Pada_Rajakapotasana_-_One_Legged_Royal_Pigeon_Pose.jpg) |
+| Head-to-Knee Forward Bend (`janu-sirsasana`) | Nicholas A. Tonelli | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Forward_(9180160288).jpg) |
+| Wide-Angle Seated Forward Fold (`upavistha-konasana`) | Yogini Asha | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Upavisha_Konasana....jpg) |
+| Lotus Pose (`padmasana`) | UmaPrykhodko | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Padmasana_.jpg) |
+| Thunderbolt Pose (`vajrasana`) | Biswarup Ganguly | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:S_Selvaraj_in_Vajrasana_-_Kolkata_2017-06-21_2406.JPG) |
+| Cow Face Pose (`gomukhasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Gomukhasana_Yoga-Asana_Nina-Mel.jpg) |
+| Headstand (`sirsasana`) | Mohan Yoga India | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sirsasana_2.jpg) |
+
+## Body & energy channels (traditional layer + research)
+
+- **`/channels.html`** explains Chinese medicine channels (14 main channels, acupoints) and the yogic subtle body (ida, pingala, sushumna; seven chakras) as two different traditional maps. They are **not** presented as measured anatomy.
+- **Diagrams:** an interactive front/back schematic body map highlights each channel and lists its key acupoints with traditional uses. A second diagram shows the central channel, ida/pingala curves, and seven chakras.
+- **Per pose:** every pose record has `meridianOpenings` (1–3 traditionally linked channels with acupoint codes and a plain note) and `emotions` (1–2 traditional emotion links plus one research note). Every pose card shows a schematic channel map with the linked channels highlighted, the acupoints, the emotion themes, and the research context.
+- **Labels:** channel links, acupoint names, traditional emotions, and chakra themes always carry **Traditional / symbolic**. The research note states plainly that no study shows that a pose releases a specific emotion.
+- **Critical research:** `RESEARCH.md` summarises the evidence and limits: no established anatomy for meridians/nadis/chakras; modest, mostly non-specific acupuncture effects; TCM five emotions as traditional doctrine; yoga's small average effects on anxiety/stress; no evidence for "emotions stored in the hips"; and documented safety cautions (eye pressure in inversions, neck loading, osteoporosis). The channels page has *How to read the labels* with a fourth label: **Not established / unsupported**.
+- **Open data:** `channels.json` exports the 14 channels, acupoints, and research notes; `poses.json` includes the new fields with evidence labels.
+
+## Energy movement (symbolic layer)
+
+Each pose carries an `energyFlow` record: a direction, a short name, and one plain sentence that describes how energy is pictured moving. This supports the app's purpose: helping users understand how energy moves in the body during practice.
+
+- **Directions:** `rising` (base to crown), `grounding` (crown to base), `circulating` (up on inhale, back on exhale), `expanding` (out from the middle), `centering` (in toward the middle), `still` (resting).
+- **Label:** every flow is `traditional` and shows the **Traditional / symbolic** badge. The validator rejects any non-traditional flow.
+- **Animation:** pose cards show one or two gold dots moving along the spine line, paced by the pose's own breath cue (inhale + exhale seconds). Poses marked `still` show no dot.
+- **Reduced motion:** when the system asks for reduced motion, the dots rest still and the text description stays visible.
+- **Table page:** each row shows the pose's energy flow name with the symbolic badge.
+- **Open data:** `energyFlow` is included in `public/data/poses.json`.
+
+## Energy Journey page
+
+`/journey.html` (linked from the main nav on every page) explains how energy is pictured moving across a whole practice.
+
+- **Central channel:** a plain-language intro to the spine as the central channel, with the Traditional / symbolic badge.
+- **Six directions:** grounding, rising, expanding, centering, circulating, and stillness. Each has a plain explanation, a breath note, and the symbolic badge.
+- **Animated body diagram:** a simple body outline with the seven centers on the spine. Gold dots show the movement, paced by an inhale/exhale clock. Users can pause/play and switch pace (4 in / 6 out or 4 in / 4 out).
+- **Five practice stages:** grounding to begin, rising through active poses, expanding or centering in held poses, circulating with breath, and settling into stillness. Stage pose lists, counts, and links are built from the `energyFlow` data, so they always match the library.
+- **Reduced motion:** the dots rest still, the play button is disabled, and all explanations and stage content stay readable.
+
+## Files
+
+- `PLAN.md` — build plan and phases
+- `DATA_MODEL.md` — data contract and rules
+- `RESEARCH.md` — critical research notes, certainty labels, and citations
+- `src/data/` — centers, breath patterns, 50 pose records (`poses/`), channel and acupoint registry (`channels.ts`), traditional pose profiles (`meridianProfiles.ts`), source strings, evidence labels
+- `src/data/researchNotes.md` — citation notes and review rules
+- `src/meridianDiagram.ts` — schematic body and chakra diagrams (SVG)
+- `src/channels.ts` — Body & channels page (map, nadis/chakras, research cards)
+- `src/validation.ts` — schema validator (also checks channel/point rules and image files)
+- `src/export.ts` — open-data JSON export
+- `src/main.ts` — plain table page
+- `src/gallery.ts` — pose cards page with overlay, channel map, emotions
+- `src/journey.ts` — Energy Journey page (diagram, directions, stages)
+- `public/poses/` — 49 licensed photos and 1 project illustration
+- `public/data/` — exported open data (CC BY 4.0)
+
+## License
+
+- Code: MIT (`LICENSE`)
+- Pose data in `public/data/`: CC BY 4.0 (credit "Yoga Visualizer contributors")
+- Photos added later: each carries its own license and credit in the pose record.

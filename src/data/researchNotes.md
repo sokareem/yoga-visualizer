@@ -1,0 +1,78 @@
+# Research Notes
+
+Working notes for the physiology layer. **Status: needs human review before release.**
+
+The pose data cites these references in `physiologyEffects`. Each one must be checked
+against the published paper (title, year, journal, finding) before the app calls it "research".
+If a claim is not supported, move it to `traditional` or remove it.
+
+---
+
+## 1. Slow breathing and HRV / autonomic balance
+
+- **Zaccaro et al. 2018**, *Frontiers in Human Neuroscience*, "How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing".
+  - Use for: slow breathing (about 6 breaths per minute or slower) raises HRV and shifts toward parasympathetic activity.
+  - Used by: `slow-nasal`, `slow-breathing` driver.
+- **Russo, Santarelli, O'Rourke 2017**, *Breathe*, "The physiological effects of slow breathing in the healthy human".
+  - Use for: slow breathing and extended exhale increase HRV and vagal tone; breath rate falls.
+  - Used by: `extended-exhale`, `slow-breathing` driver.
+- **Bernardi et al. 2001**, *European Respiratory Journal*, slow breathing and baroreflex sensitivity.
+  - Use for: slow breathing increases baroreflex sensitivity and HRV.
+  - Used by: calming / rest entries.
+- **Gerritsen & Band 2018**, *Frontiers in Human Neuroscience*, "Breath of Life: The Respiratory Vagal Stimulation Model of Contemplative Activity".
+  - Use for: slow breathing and long exhale stimulate vagal (parasympathetic) pathways.
+- **Tyagi & Cohen 2016**, *Frontiers in Psychology*, "Yoga and heart rate variability: A meta-analysis of controlled studies".
+  - Use for: yoga practice is linked with higher HRV / vagal tone.
+  - Used by: balance, steady-standing, and restorative entries.
+
+## 2. Heart rate during muscle work
+
+- **ACSM's Guidelines for Exercise Testing and Prescription** — standard reference for heart rate rising with muscle load.
+  - Use for: `muscle-load` driver in strong standing, core, and back-strengthening poses.
+  - Note: yoga muscle load is usually light to moderate. Say "tending up", not a precise number.
+
+## 3. Placeholders to verify
+
+- The weak `metric: "balance"` entries (which cited the yoga/HRV review) were removed from
+  Tree, Warrior III, and Eagle. If balance claims return, cite a balance-specific study first.
+- The `heart-rate: steady` entry on Mountain Pose was also removed for the same reason.
+- Four `breath-rate: increase` entries (Warrior I, Warrior II, Chair, Boat) cited the ACSM
+  heart-rate reference, which does not cover breath rate. They were removed. If breath-rate
+  claims return, cite a breathing-specific source first.
+- Joint angles in `src/data/poses/*.ts` are preliminary. They will be refined in Phase 6.
+
+## 4. Evidence labels
+
+`src/data/evidence.ts` maps every source to one of three honesty labels shown in the UI:
+`well-studied`, `emerging`, `traditional / symbolic`. Energy-center scores are always
+`traditional / symbolic`. If you add a source, add its evidence label there too.
+
+For the channel and emotion layer, `src/data/evidence.ts` also accepts a fourth label
+for channel research items: `unproven` (**Not established / unsupported**).
+
+## 5. Channels, acupoints, and emotions layer
+
+**Status: needs human review before release.** Full critical notes and citations are in
+`RESEARCH.md`. Key rules:
+
+- **TCM channels and acupoints** come from Chinese medicine (14 main channels, 361 standard
+  points). Traditional functions and five-emotion correspondences are doctrine, not
+  measured findings. The modern asana-to-channel links are a synthesis; no classical
+  asana text contains them, and schools disagree.
+- **Nadis and chakras** come from Indian yogic tradition. The seven-chakra scheme is a
+  later synthesis; chakra emotional themes are contemporary wellness framing.
+- **Research items** in `src/data/channels.ts` each carry a certainty label and citation
+  (Ahn 2008, Vickers 2018, Mu 2020 Cochrane CD013814, Pascoe 2017, Baskaran 2006,
+  Jasien 2015, and others). Do not upgrade a label without checking the study.
+- **Emotions:** no study shows that a specific asana releases a specific emotion. Every
+  pose's `emotions.research` must state this or give an equally honest caveat.
+- **Safety:** inversions can raise eye pressure (Baskaran 2006; Jasien 2015); headstand
+  and shoulder stand load the neck. See `RESEARCH.md` for cautions.
+
+---
+
+## Rules for edits
+
+1. Never invent a study. If you cannot verify the source, do not set `sourceType: "research"`.
+2. Keep the physiology layer to direction + plain language ("HRV tending up"), unless a cited formula exists.
+3. The energy layer stays `sourceType: "traditional"`. It is symbolic, not measured.

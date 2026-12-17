@@ -1,0 +1,348 @@
+# Research Notes: Body, Energy Channels, and Emotions
+
+Status: written for the app on 16 December 2026. It summarises published reviews and
+reference works. It is **not** a systematic review and **not** medical advice.
+A clinician or qualified teacher should still check the wording before clinical use.
+
+## How to read the labels
+
+| Label | Meaning in this app |
+|---|---|
+| **Well-studied** | Repeated, consistent research support in published studies. |
+| **Emerging** | Some research, but limited, small, debated, or modest. |
+| **Traditional / symbolic** | Inherited tradition or a modern traditional synthesis. Not a measured finding. |
+| **Not established / not supported** | Current evidence does not establish the claim, or contradicts it. |
+
+## Core rules used in the app
+
+1. Energy-center scores, energy flows, channel links, acupoints, and emotion links are
+   always marked **Traditional / symbolic**.
+2. Research notes are marked separately. No study is invented.
+3. The app does not claim that a pose opens a meridian, moves qi, releases an emotion,
+   or treats an organ.
+4. Where evidence is absent or weak, the text says so.
+
+---
+
+## 1. What are meridians and acupoints?
+
+In traditional Chinese medicine (TCM), *jing-luo* is the channel and collateral network.
+The 14 main channels are the 12 regular channels plus two extraordinary vessels:
+Ren Mai (Conception Vessel, CV) and Du Mai (Governing Vessel, GV). WHO lists 361
+standard acupoints on these 14 channels. The International Standard Terminologies on
+Traditional Chinese Medicine (WHO, 2022) defines these terms for clear communication.
+WHO standardisation sets names and locations for teaching and safety. It is **not**
+evidence that the channels are anatomical structures.
+
+Rough traditional pathways (schematic; simplified from WHO and standard TCM teaching):
+
+| Channel | Rough superficial pathway | Traditional paired organ system |
+|---|---|---|
+| Lung (LU) | Upper chest → inner (thumb-side) arm → thumb | Lung, paired with Large Intestine |
+| Large Intestine (LI) | Index finger → outer arm and shoulder → neck → opposite side of nose | Large Intestine, paired with Lung |
+| Stomach (ST) | Face → neck, chest, abdomen → front of leg → second toe | Stomach, paired with Spleen |
+| Spleen (SP) | Big toe → inner leg → abdomen → side of chest | Spleen, paired with Stomach |
+| Heart (HT) | Armpit → inner (little-finger-side) arm → little finger | Heart, paired with Small Intestine |
+| Small Intestine (SI) | Little finger → back of arm and shoulder → neck, cheek, ear | Small Intestine, paired with Heart |
+| Urinary Bladder (BL) | Inner eye → over head → two lines beside spine → back of leg → little toe | Bladder, paired with Kidney |
+| Kidney (KI) | Sole → inner leg → abdomen → upper chest | Kidney, paired with Bladder |
+| Pericardium (PC) | Chest → middle of inner arm → middle finger | Pericardium, paired with Triple Burner |
+| Triple Burner (TE) | Ring finger → back of arm → shoulder, neck, ear | Triple Burner, paired with Pericardium |
+| Gallbladder (GB) | Outer eye → side of head → side of body and leg → fourth toe | Gallbladder, paired with Liver |
+| Liver (LR) | Big toe → inner leg → groin → lower ribs | Liver, paired with Gallbladder |
+| Conception Vessel (CV) | Perineum → front midline → chin | No organ pair; "Sea of Yin" |
+| Governing Vessel (GV) | Tailbone → back midline → over head → upper lip | No organ pair; "Sea of Yang" |
+
+Source: WHO (2022); WHO Regional Office for the Western Pacific (2008); Chinese Medicine
+Hospital of Hong Kong, *Meridian Theory*; Macioca, *The Eight Extraordinary Vessels*.
+Tradition varies by lineage and translation. The drawings in the app are schematics.
+
+Key acupoints used in the app, with WHO-style approximate locations and **traditional**
+uses, are listed in `src/data/channels.ts` and exported to `public/data/channels.json`.
+Examples: BL-23 Shenshu (lower back, L2 level), BL-40 Weizhong (middle of knee crease),
+GB-30 Huantiao (buttock), GB-34 Yanglingquan (below fibular head), GB-20 Fengchi
+(base of skull), ST-36 Zusanli (below knee, beside shin), SP-6 Sanyinjiao (inner lower
+leg), KI-1 Yongquan (sole), KI-3 Taixi (inner ankle), CV-4 Guanyuan (lower abdomen),
+GV-4 Mingmen (lower back midline), LU-1 Zhongfu (upper chest), PC-6 Neiguan (inner
+forearm), LI-4 Hegu (hand). Traditional texts caution against needling LI-4, SP-6, and
+CV-4 in pregnancy. This app gives no needling or acupressure instructions.
+
+## 2. Do meridians exist as body structures?
+
+**Label: Not established.**
+
+- No high-quality study shows meridians or acupoints as discrete, reproducible
+  anatomical structures.
+- **Fascia hypothesis:** Langevin & Yandow (2002, *Anat Rec*) found about 80%
+  correspondence between acupuncture points on the arm and intermuscular connective
+  tissue planes. This is interesting but limited: connective tissue planes are everywhere,
+  the sample was small, and correlation does not establish channels.
+- **Electrical hypothesis:** Ahn et al. (2008, *Bioelectromagnetics* 29(4):245–256,
+  doi:10.1002/bem.20403) systematically reviewed electrical resistance/capacitance
+  studies. Only 5 of 9 point studies and 7 of 9 meridian studies were positive. The
+  authors concluded the evidence is inconclusive.
+- **Histology:** Maurer et al. (2019) reported fascial correlates in cadavers but found
+  no histological difference between meridian and placebo sites.
+- **Interstitium / primo-vascular ideas** remain hypotheses, not replicated proof.
+- NCCIH states that how acupuncture works is not fully understood. Evidence points to
+  nervous system, local tissue, connective tissue, and non-specific effects such as
+  expectation and the treatment context.
+
+## 3. What does acupuncture research show?
+
+Clinical benefit for a symptom does not prove that meridians exist. Even so, the
+clinical evidence is worth knowing because seekers may ask about it.
+
+| Topic | Key finding | Label |
+|---|---|---|
+| Chronic pain | Vickers et al. 2018, *J Pain* (39 RCTs, 20,827 patients): acupuncture is better than no treatment by about 0.5 SD and better than sham by about 0.2 SD. Effects are modest and not specific to meridians. doi:10.1016/j.jpain.2017.11.005 | **Emerging · modest** |
+| Chronic low back pain | Mu et al. 2020, *Cochrane Database Syst Rev* CD013814 (33 trials, 8,270 participants): versus sham, pain improved by about 9 points out of 100 (95% CI −13.82 to −4.61), below the 15-point clinical threshold; versus no treatment about 20 points. Low to moderate certainty. doi:10.1002/14651858.CD013814 | **Emerging · low certainty** |
+| Postoperative nausea and vomiting | Lee et al. 2015, *Cochrane Database Syst Rev* (59 trials, 7,667 participants): PC-6 stimulation reduced nausea (RR 0.68) and vomiting (RR 0.60) versus sham; low quality evidence. | **Emerging · low certainty** |
+| Anxiety | Hong et al. 2023, *Front Psychol* (37 RCTs) and Lai et al. 2025, *Ann Gen Psychiatry* (41 RCTs): small reductions on anxiety scales; high heterogeneity; few sham-controlled trials. | **Emerging · low certainty** |
+| Acupressure | Small reviews with high heterogeneity; auricular acupressure for musculoskeletal pain had very low certainty. | **Emerging · very low certainty** |
+
+Caveats: blinding is difficult; sham controls differ; effects are often small and
+short-term; trials vary in point choice and technique; publication bias is common;
+non-specific effects are important. Safety: acupuncture is generally low-risk when
+done properly, but serious adverse effects (infection, organ puncture, nerve injury)
+have been reported with unsafe practice.
+
+## 4. TCM five emotions
+
+**Label: Traditional only.**
+
+Classical TCM links five emotions with five functional organ systems (Huangdi Neijing,
+Suwen, chapter 5):
+
+| Phase | Organ system | Emotion |
+|---|---|---|
+| Wood | Liver | Anger |
+| Fire | Heart | Joy / over-joy |
+| Earth | Spleen | Worry / overthinking / pensiveness |
+| Metal | Lung | Grief / sadness |
+| Water | Kidney | Fear |
+
+Important points:
+- TCM organs are **functional systems**, not identical to anatomical organs.
+- Later TCM uses seven emotions, and traditional texts vary. A text-mining study of the
+  Korean *DongUiBoGam* found broader links (for example, fear linked with kidneys, heart,
+  liver, and gallbladder).
+- There is no high-quality evidence that a specific emotion causes disease in a specific
+  anatomical organ in this fivefold pattern.
+- In the app, these links are used only as traditional symbolic themes. They are never
+  presented as biomedical diagnosis or as "anger damages your liver."
+
+Source: Chinese Medicine Hospital of Hong Kong, *The Five Zang Organs and
+Emotional-mental Activity*; Maciocia, *Shen* (online); *Chinese Medicine and Culture*
+(2025) review of Zang Xiang.
+
+## 5. Yogic nadis and chakras
+
+**Label: Traditional / symbolic. Not established as anatomy.**
+
+- Nadis are channels of prana in the subtle body of Hindu tantric and hatha-yoga
+  traditions. Traditional texts describe many (commonly 72,000) with three principal:
+  ida (often left, cool, lunar), pingala (often right, warm, solar), and sushumna
+  (central, along the spinal axis).
+- Chakras are meditative "wheels" or "lotuses" along the central axis. Historical
+  chakra systems varied. The modern seven-chakra scheme is a later synthesis shaped by
+  tantric texts such as the *Kubjikamatatantra* / *Sat-cakra-nirupana* and by modern
+  Theosophical works (Woodroffe, *The Serpent Power*, 1919; Leadbeater, *The Chakras*, 1927).
+- Classical texts describe locations, syllables, elements, and deities. Whole-chakra
+  psychological labels such as "root = survival" or "solar plexus = willpower" are
+  modern Western associations, not classical Sanskrit teachings.
+- Research: no reliable evidence that nadis or chakras are discrete anatomical
+  structures. Equating sushumna with the spinal cord, ida/pingala with sympathetic and
+  parasympathetic nerves, or chakras with nerve plexuses or endocrine glands is an
+  interpretive overlay, not established science.
+
+Modern chakra emotional themes used in the app (from contemporary wellness sources, for
+example Cleveland Clinic's patient explainer) are labelled "modern chakra theme" in every
+pose. They are not classical facts and not clinical findings.
+
+Meridians and nadis are **not the same system**:
+
+| | TCM channels | Yogic nadis / chakras |
+|---|---|---|
+| Origin | Chinese medicine | Hindu tantric and hatha-yoga traditions |
+| Key idea | Qi and blood in jing-luo | Prana in the subtle body |
+| Count | 14 main channels; 361 standard points | 3 principal nadis; 6 or 7 chakras in common schemes |
+| Use | Acupuncture, moxibustion, herbal medicine | Pranayama, meditation, visualisation |
+| Anatomy | Not demonstrated | Not demonstrated |
+
+## 6. How poses are linked to meridians
+
+**Label: Modern traditional synthesis; varies by school.**
+
+- No classical TCM text and no classical Hatha Yoga text assigns asanas to meridians.
+- The pose–channel links come from modern Yin and Meridian Yoga teaching (for example
+  Paul Grilley, Sarah Powers, Bernie Clark, and Lee Herrera's *Meridian Systems Yoga*).
+- Sources disagree. Examples:
+  - Forward folds: most often Urinary Bladder; also Kidney, Liver, Spleen, Governing Vessel.
+  - Backbends: Stomach/Spleen, Lung, Heart/Pericardium, Conception Vessel; lumbar
+    compression may be linked with Kidney. There is no single agreed list.
+  - Twists: most often Gallbladder, often with Liver; some add Spleen, Stomach, Kidney, Bladder.
+  - Hip openers: Liver/Gallbladder, Spleen/Stomach, and Kidney/Bladder are all used by
+    different schools.
+  - Standing/grounding poses: no stable TCM mapping. Tree pose is mapped to Small
+    Intestine by one teaching site and to root grounding by chakra-based sources.
+  - Inversions: Herrera groups plow with Urinary Bladder and Governing Vessel; no robust
+    general link to Conception Vessel.
+  - Arm and shoulder poses: inner arm channels (Lung, Heart, Pericardium) or outer arm
+    channels (Large Intestine, Small Intestine, Triple Burner), depending on rotation.
+- Herrera notes it is "nearly impossible to target single meridians through a yoga
+  practice," because each shape loads several regions and channels.
+
+The app therefore says "traditionally associated with" or "traditionally pictured as
+engaged," never "stimulates," "opens qi," "detoxifies," or "treats." The channel map on
+each pose is one common teaching choice, explicitly labelled Traditional / symbolic.
+
+Sources: Herrera, *Meridian Systems Yoga*; Yoga Journal, "Yin Yoga 101: 3 poses that
+build strong, healthy qi"; Yoga International, Yin sequences; YogaEasy, "Meridian theory
+and yin yoga"; Sivananda NYC, "Half Spinal Twist".
+
+## 7. Yoga and emotions: what research shows
+
+### 7.1 Mood, anxiety, and stress
+
+- **Anxiety:** Cramer et al. 2018, *Depression and Anxiety* (RCT meta-analysis):
+  yoga reduced anxiety versus no treatment (SMD −0.43, 95% CI −0.74 to −0.11) and versus
+  active comparators (SMD −0.86, wide CI). There was **no effect** in people with
+  diagnosed anxiety disorders. Few trials reported safety. doi:10.1002/da.22762
+- **Depression:** Moosburner et al. 2024, *Depression and Anxiety* (24 studies):
+  SMD −0.43 versus passive control (significant) but −0.22 versus active control (not
+  significant). GRADE moderate to very low.
+- **Perceived stress:** *Frontiers in Psychiatry* 2024 meta-analysis (13 RCTs, n=1,026):
+  short-term SMD −0.69 versus passive controls, low quality; no significant difference
+  versus active controls.
+- **Pattern:** effects are larger against waitlists/no treatment and shrink or vanish
+  against active controls (exercise, education, established therapy). Trials are mostly
+  unblinded and report few adverse events.
+
+### 7.2 Autonomic and physiological measures
+
+- **HRV:** meta-analyses link yoga with modest shifts in autonomic measures (for example
+  Tai Chi/Yoga meta-analysis 2018: normalised HF g = 0.37; LF/HF g = −0.58). Tyagi &
+  Cohen 2016 review yoga and HRV. "Vagal tone" is not a validated measure of emotional
+  regulation. Polyvagal theory is actively debated; Grossman 2023 argued its five basic
+  premises are untenable. The app should say "modest shifts in autonomic measures," not
+  "tones the vagus nerve and releases trauma."
+- **Cortisol / HPA axis:** Pascoe, Thompson & Ski 2017, *Psychoneuroendocrinology*
+  86:152–168 (meta-analysis): yoga reduced evening cortisol, waking cortisol, ambulatory
+  systolic blood pressure, and resting heart rate versus active controls; interventions
+  were heterogeneous. doi:10.1016/j.psyneuen.2017.08.008
+- **Blood pressure:** PLOS ONE 2025 (30 RCTs, n=2,983) found small reductions versus
+  waitlist (very low quality, I² ≈ 90%); versus active control, effects were small and
+  not significant. A 2014 *Am J Hypertens* review found no effect versus exercise.
+- **GABA:** small single-session studies (Streeter et al. 2007, 2010) reported mood
+  benefits and GABA correlations, but between-group GABA differences were not always
+  significant. Treat "yoga raises GABA" as a hypothesis, not established mechanism.
+- **Interoception:** self-reported body awareness often improves; objective accuracy
+  (heartbeat detection) results are mixed and often negative.
+
+### 7.3 "Emotions stored in the hips", "trauma release", "meridian opening"
+
+**Label: Not supported by current evidence.**
+
+- No study shows that emotions are stored in specific muscles, joints, hips, or fascia,
+  or that a specific asana releases a specific emotion.
+- Qualitative studies report that participants *describe* "releasing trapped emotion."
+  That is testimony about subjective experience, not a storage mechanism.
+- Reviews of trauma narratives find key claims of *The Body Keeps the Score* are not
+  supported by current research (BJPsych Bulletin 2026). Kotler et al. 2026, *Frontiers in
+  Systems Neuroscience* (doi:10.3389/fnsys.2026.1812957) argue that the body does not
+  store trauma; the brain re-enacts it through maladaptive inference, and somatic symptoms
+  are mis-calibrated feedback, not remnants frozen in muscle or fascia.
+- Trauma-sensitive yoga has some clinical support as an **adjunct**, with modest,
+  non-specific effects. Examples: van der Kolk et al. 2014, *J Clin Psychiatry*
+  (n=60; 52% vs 21% no longer met PTSD criteria; between-group symptom trajectory
+  d = −0.34); Kelly et al. 2023, *JAMA Network Open* (TCTSY equivalent to CPT within
+  bounds; large attrition); Cramer et al. 2018, *BMC Psychiatry* (SMD −1.10 vs no
+  treatment, low quality; SMD −0.31 vs attention control, not significant). A 2024
+  meta-analysis found no significant effect on clinician-rated PTSD.
+- "Meridian opening" is traditional TCM / yogic nadi language. It is not a physiological
+  process that has been measured.
+- Safety: strong feelings can arise during yoga. Teachers should allow choice, avoid
+  pressure, and refer to a clinician or therapist when needed. Do not promise "release."
+
+## 8. Pose-family evidence and safety
+
+| Family | Evidence | Label | Documented cautions |
+|---|---|---|---|
+| Inversions (legs up, plow, shoulder stand, downward dog, standing forward fold) | Eye pressure rises in head-down poses: about 2× in headstand (Baskaran et al. 2006) and 16–70% in four common head-down poses (Jasien et al. 2015, doi:10.1371/journal.pone.0144505) | **Well-documented risk** | Glaucoma, eye surgery, or eye disease: avoid inversions. Neck loading in shoulder stand and plow. High blood pressure: do not hold inversions long. |
+| Backbends (cobra, upward dog, bow, camel, wheel, fish) | No pose-specific RCTs for mood or emotion; spinal extension exercise is a standard low-back approach. Benefits for mood are inferred from whole-practice studies | Emotion claims **unsupported**; general flexibility **emerging** | Neck caution in camel/fish; avoid end-range extension with osteoporosis; wheel can aggravate wrist/shoulder issues. |
+| Twists (seated, supine, standing) | No evidence for "detox" or emotional release; rotational range of motion is generic flexibility | Emotion claims **unsupported** | Osteoporosis: avoid end-range twists. Avoid forcing with disc injury or recent abdominal surgery. |
+| Forward folds | No pose-specific emotion evidence | Emotion claims **unsupported** | Osteoporosis: avoid deep folds. Hamstring/lower-back strain with forcing. |
+| Hip openers (pigeon, bound angle, cow face) | No evidence for emotional release | Emotion claims **unsupported** | Knee and hip injury risk with forcing; osteoporosis guidance advises modifying deep hip rotation. |
+| Balances (tree, half moon, dancer, eagle) | Yoga improves balance in healthy adults in a 2024 systematic review, low certainty | **Emerging** | Fall risk in older or frail adults; support from a wall. |
+| Prone back extensions (locust, bow) | No pose-specific RCTs | Emotion claims **unsupported** | Osteoporosis end-range extension caution; neck strain when lifting the head too high. |
+| Restorative / supine (corpse, legs up, supine twist, child's pose) | Whole-practice yoga reduces stress measures modestly; slow breathing affects HRV | **Emerging** | Comfort first; modify with cushions; avoid inversions in glaucoma. |
+
+Broader safety: Cramer, Krucoff & Dobos 2013, *PLOS ONE* (doi:10.1371/journal.pone.0075515)
+reviewed yoga adverse events. Serious injuries are uncommon but can happen, mostly with
+headstand, shoulderstand, forceful pranayama, and in people with pre-existing
+vulnerabilities. McArthur et al. 2016 (*J Altern Complement Med*,
+doi:10.1089/acm.2014.0397) linked yoga-related vertebral compression fractures mostly to
+flexed postures in people with osteoporosis. Beginners should avoid headstand, lotus, and
+forceful breathing until taught well.
+
+## 9. Acupoints: traditional cautions
+
+- LI-4 Hegu, SP-6 Sanyinjiao, and CV-4 Guanyuan are traditionally cautioned against
+  needling in pregnancy. This app gives no needling or pressing instructions.
+- Acupoints near the chest (LU-1, CV-17, KI-27, LR-14) must never be needled except by a
+  trained practitioner; needling there carries risk of lung injury.
+- The app describes points for cultural and educational understanding only.
+
+## 10. Limitations and review status
+
+- This is a summary, not a systematic review. Search was targeted, not exhaustive.
+- Certainty labels simplify nuanced evidence. GRADE ratings vary by outcome.
+- Traditional pathways, acupoints, and emotion links vary by lineage and school. The app
+  shows one common teaching choice per pose and says so.
+- Some cited studies are small, short, unblinded, or use self-report outcomes.
+- Research on yoga and emotions changes over time. Re-check sources before using this app
+  for teaching or clinical decisions.
+- Human review still needed: a qualified yoga teacher for pose accuracy and photographs,
+  and a clinician or researcher for research wording.
+
+## References
+
+1. World Health Organization. *WHO International Standard Terminologies on Traditional Chinese Medicine*. Geneva: WHO; 2022. https://iris.who.int/handle/10665/352306
+2. WHO Regional Office for the Western Pacific. *WHO Standard Acupuncture Point Locations in the Western Pacific Region*. Manila: WHO; 2008. https://iris.who.int/items/f188654a-d8a7-4519-9979-8e2de713c060
+3. Chinese Medicine Hospital of Hong Kong. *Meridian Theory*; *The Five Zang Organs and Emotional-mental Activity*. https://www.cmhhk.org.hk/en/about_us/cmculturedisplays/meridians ; https://www.cmhhk.org.hk/en/about_us/cmculturedisplays/zangxiang_emotionsandzangfu
+4. Maciocia G. *The Eight Extraordinary Vessels*; online extracts, 2019. http://giovanni-maciocia.com/wp-content/uploads/2019/02/8-extraordinary-vessels-maciocia-online.pdf
+5. National Center for Complementary and Integrative Health (NCCIH). *Acupuncture: Effectiveness and Safety* (2022); *Traditional Chinese Medicine: What You Need To Know* (2019). https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety ; https://www.nccih.nih.gov/health/traditional-chinese-medicine-what-you-need-to-know
+6. Ahn AC, Colbert AP, Anderson BJ, et al. Electrical properties of acupuncture points and meridians: a systematic review. *Bioelectromagnetics*. 2008;29(4):245–256. doi:10.1002/bem.20403
+7. Langevin HM, Yandow JA. Relationship of acupuncture points and meridians to connective tissue planes. *Anat Rec*. 2002;269(6):257–265. doi:10.1002/ar.10185
+8. Maurer N, et al. A new examination of the anatomical correlates of acupuncture meridians. *Evid Based Complement Alternat Med*. 2019. doi:10.1155/2019/6976892
+9. Vickers AJ, Vertosick EA, Lewith G, et al. Acupuncture for chronic pain: update of an individual patient data meta-analysis. *J Pain*. 2018;19(5):455–474. doi:10.1016/j.jpain.2017.11.005
+10. Mu J, Furlan AD, Lam WY, Hsu MY, Ning Z, Lao L. Acupuncture for chronic nonspecific low back pain. *Cochrane Database Syst Rev*. 2020;12:CD013814. doi:10.1002/14651858.CD013814
+11. Lee A, Chan SKC, Fan LT. Stimulation of the wrist acupuncture point PC6 for preventing postoperative nausea and vomiting. *Cochrane Database Syst Rev*. 2015. doi:10.1002/14651858.CD003281.pub4
+12. Yan X, et al. Acupuncture for chemotherapy-induced nausea and vomiting. *Cancer Med*. 2023.
+13. Hong et al. 2023, *Front Psychol*; Lai et al. 2025, *Ann Gen Psychiatry* (acupuncture for anxiety meta-analyses).
+14. Herrera L. *Meridian Systems Yoga*.
+15. Yoga Journal. *Yin Yoga 101: 3 poses that build strong, healthy qi*. https://www.yogajournal.com/yoga-101/yin-yoga-101-3-poses-that-build-strong-healthy-qi
+16. YogaEasy. *Meridian theory and yin yoga*. https://www.ekhartyoga.com/articles/wellbeing/introduction-to-meridian-theory-and-yin-yoga
+17. Wallis C. *The Real Story on the Chakras*. https://hareesh.org/blog/2016/2/5/the-real-story-on-the-chakras
+18. Hatley S. "Cakras." In *Routledge* volume on Hindu tantric yoga.
+19. Woodroffe J. *The Serpent Power*. 1919; Leadbeater CW. *The Chakras*. 1927.
+20. Cleveland Clinic. *Chakras*. https://health.clevelandclinic.org/chakras
+21. Cramer H, Lauche R, Anheyer D, et al. Yoga for anxiety: a systematic review and meta-analysis of randomized controlled trials. *Depress Anxiety*. 2018. doi:10.1002/da.22762
+22. Moosburner A, et al. Yoga for depressive disorders: meta-analysis. *Depress Anxiety*. 2024. doi:10.1155/da/6071055
+23. Pascoe MC, Thompson DR, Ski CF. Yoga, mindfulness-based stress reduction and stress-related physiological measures: a meta-analysis. *Psychoneuroendocrinology*. 2017;86:152–168. doi:10.1016/j.psyneuen.2017.08.008
+24. Front Psychiatry. 2024;15:1437902 (yoga and perceived stress meta-analysis). https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2024.1437902/full
+25. Streeter CC, et al. 2007; Streeter CC, et al. 2010, *J Altern Complement Med*, doi:10.1089/acm.2010.0007.
+26. Grossman P. Fundamental challenges and likely refutations of the five basic premises of the polyvagal theory. *Biol Psychol*. 2023. https://www.sciencedirect.com/science/article/pii/S0301051123001060
+27. Kotler, Mannino, Fox & Friston. 2026, *Front Syst Neurosci*. doi:10.3389/fnsys.2026.1812957
+28. BJPsych Bulletin. 2026. Review of neurobiological and treatment claims in *The Body Keeps the Score*. https://www.cambridge.org/core/journals/bjpsych-bulletin/article/evaluating-evidence-behind-popular-trauma-narratives-neurobiological-and-treatment-claims-in-the-body-keeps-the-score/5DE000F0254747495B1CAFF4051C3B75
+29. van der Kolk BA, et al. Yoga as an adjunctive treatment for PTSD. *J Clin Psychiatry*. 2014;75(6):e559–e565. doi:10.4088/JCP.13m08561
+30. Kelly U, et al. Trauma-sensitive yoga vs cognitive processing therapy for women veterans. *JAMA Netw Open*. 2023. doi:10.1001/jamanetworkopen.2023.44862
+31. Cramer H, Anheyer D, Saha FJ, Dobos G. Yoga for posttraumatic stress disorder: a systematic review and meta-analysis. *BMC Psychiatry*. 2018. doi:10.1186/s12888-018-1650-x
+32. de Kamp MM, et al. Body- and movement-oriented interventions for PTSD. *J Trauma Stress*. 2023. doi:10.1002/jts.22968
+33. Cramer H, Krucoff C, Dobos G. Adverse events associated with yoga: a systematic review of published case reports and case series. *PLOS ONE*. 2013. doi:10.1371/journal.pone.0075515
+34. McArthur C, et al. Yoga and vertebral fractures. *J Altern Complement Med*. 2016. doi:10.1089/acm.2014.0397
+35. Baskaran M, Raman K, Ramani KK, Roy J, Vijaya L, Badrinath SS. Intraocular pressure changes and ocular biometry during Sirsasana (headstand posture) in yoga practitioners. *Ophthalmology*. 2006;113(8):1327–1332. doi:10.1016/j.ophtha.2006.02.063
+36. Jasien JV, Jonas JB, de Moraes CG, Ritch R. Intraocular pressure rise in subjects with and without glaucoma during four common yoga positions. *PLOS ONE*. 2015;10(12):e0144505. doi:10.1371/journal.pone.0144505
+37. Mooventhan & Nivethitha; Tyagi A, Cohen M. Yoga and heart rate variability: a meta-analysis. *Front Psychol*. 2016.
+38. Zaccaro A, et al. How breath-control can change your life. *Front Hum Neurosci*. 2018.

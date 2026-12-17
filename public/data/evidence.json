@@ -1,0 +1,10 @@
+{
+  "license": "CC-BY-4.0",
+  "evidenceLabels": {
+    "well-studied": "Repeated research support in published physiology studies.",
+    "emerging": "Some research, but still limited, debated, or model-based.",
+    "traditional": "Inherited tradition or energy framing. Not a measured finding.",
+    "unproven": "Not supported by current evidence, or not established as anatomy."
+  },
+  "note": "Labels match src/data/evidence.ts and the app legend."
+}

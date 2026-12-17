@@ -1,0 +1,214 @@
+// Shared types for the pose library. Mirrors DATA_MODEL.md.
+// Do not add fields here without updating DATA_MODEL.md.
+
+export type CenterId =
+  | "muladhara"
+  | "svadhisthana"
+  | "manipura"
+  | "anahata"
+  | "vishuddha"
+  | "ajna"
+  | "sahasrara";
+
+export interface CenterDef {
+  id: CenterId;
+  english: string;
+  sanskrit: string;
+  hue: number; // 0-360
+  spineAnchor: number; // 0 = base of spine, 1 = crown
+}
+
+export type Style = "hatha" | "vinyasa" | "yin" | "kundalini" | "restorative";
+
+export type Difficulty = "beginner" | "intermediate" | "advanced";
+
+export type SourceType = "traditional" | "research";
+
+export interface PoseNames {
+  english: string;
+  sanskrit: string;
+}
+
+export interface BreathCue {
+  pattern: string;
+  inhaleSeconds: number;
+  exhaleSeconds: number;
+  instruction: string;
+}
+
+export interface Skeleton {
+  rigStandard: "standard-human-v1";
+  jointAngles: {
+    hips: [number, number, number];
+    knees: [number, number, number];
+    shoulders: [number, number, number];
+    [joint: string]: [number, number, number];
+  };
+}
+
+export interface EnergyCenterScore {
+  center: CenterId;
+  activationScore: number;
+  sourceType: SourceType;
+  sourceRef: string;
+}
+
+export type EnergyFlowDirection =
+  | "rising"
+  | "grounding"
+  | "circulating"
+  | "expanding"
+  | "centering"
+  | "still";
+
+// How energy is pictured moving in a pose. Always traditional / symbolic.
+export interface EnergyFlow {
+  direction: EnergyFlowDirection;
+  name: string; // e.g. "Rising flow"
+  description: string; // plain sentence: how energy is pictured moving
+  sourceType: "traditional";
+  sourceRef: string;
+}
+
+export interface PhysiologyEffect {
+  metric: string;
+  direction: "increase" | "decrease" | "steady";
+  driver: string;
+  sourceType: SourceType;
+  sourceRef: string;
+}
+
+export type ImageLicense = "cc0" | "public-domain" | "cc-by" | "cc-by-sa" | "own";
+
+export interface SpineLine {
+  // Normalized image coordinates (0..1): crown = top of head, base = base of spine.
+  crown: [number, number];
+  base: [number, number];
+}
+
+export interface PoseImage {
+  src: string;
+  alt: string;
+  license: ImageLicense;
+  licenseUrl?: string;
+  creator: string;
+  sourceUrl?: string;
+  changes?: string;
+  view: "side" | "front";
+  spine?: SpineLine; // default: vertical line at x=0.5
+}
+
+export type ChannelId =
+  | "lung"
+  | "large-intestine"
+  | "stomach"
+  | "spleen"
+  | "heart"
+  | "small-intestine"
+  | "bladder"
+  | "kidney"
+  | "pericardium"
+  | "triple-burner"
+  | "gallbladder"
+  | "liver"
+  | "conception-vessel"
+  | "governing-vessel";
+
+export type ChannelElement = "Wood" | "Fire" | "Earth" | "Metal" | "Water" | "Extraordinary";
+
+// A traditional Chinese medicine channel (meridian). The SVG path is a
+// schematic on a 100 x 180 body outline. It is NOT an anatomical map.
+export interface ChannelDef {
+  id: ChannelId;
+  code: string;
+  name: string;
+  pinyin: string;
+  element: ChannelElement;
+  yinYang: "yin" | "yang" | "extraordinary";
+  pairedWith: ChannelId | null;
+  view: "front" | "back";
+  path: string;
+  hue: number;
+  summary: string;
+}
+
+export interface AcupointDef {
+  code: string;
+  channel: ChannelId;
+  name: string;
+  pinyin: string;
+  where: string;
+  traditionalUse: string;
+  caution?: string;
+}
+
+// Traditional channel association for one pose. Always symbolic.
+export interface MeridianOpening {
+  channel: ChannelId;
+  points: string[]; // acupoint codes from the registry, e.g. "BL-23"
+  note: string;
+  sourceType: "traditional";
+  sourceRef: string;
+}
+
+export interface TraditionalEmotion {
+  emotion: string;
+  framework: "tcm-five-emotions" | "chakra-theme";
+  channel?: ChannelId;
+  center?: CenterId;
+  note: string;
+  sourceType: "traditional";
+  sourceRef: string;
+}
+
+export interface EmotionResearchNote {
+  note: string;
+  sourceType: "research";
+  sourceRef: string;
+}
+
+export interface PoseEmotions {
+  traditional: TraditionalEmotion[];
+  research: EmotionResearchNote;
+}
+
+export type ChannelEvidenceLevel = "well-studied" | "emerging" | "traditional" | "unproven";
+
+export interface ChannelResearchItem {
+  id: string;
+  topic: string;
+  finding: string;
+  level: ChannelEvidenceLevel;
+  label: string;
+  citation: string;
+  url: string;
+}
+
+export interface PoseBase {
+  id: string;
+  names: PoseNames;
+  styles: Style[];
+  difficulty: Difficulty;
+  benefits: string[];
+  commonMistakes: string[];
+  modifications: string[];
+  breathCue: BreathCue;
+  energyFlow: EnergyFlow;
+  image: PoseImage; // licensed photo or project illustration; required
+  skeleton?: Skeleton;
+  energyCenters: EnergyCenterScore[];
+  physiologyEffects: PhysiologyEffect[];
+}
+
+export interface Pose extends PoseBase {
+  meridianOpenings: MeridianOpening[];
+  emotions: PoseEmotions;
+}
+
+export interface BreathPatternDef {
+  id: string;
+  name: string;
+  description: string;
+  physiologyNote?: string;
+  sourceRef?: string;
+}

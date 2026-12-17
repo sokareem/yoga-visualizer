@@ -1,0 +1,63 @@
+{
+  "license": "CC-BY-4.0",
+  "note": "Traditional chakra names and colors. Chakra framing is symbolic, not measured.",
+  "evidenceLabel": "traditional",
+  "centers": [
+    {
+      "id": "muladhara",
+      "english": "Root",
+      "sanskrit": "Muladhara",
+      "hue": 0,
+      "spineAnchor": 0.08,
+      "evidenceLabel": "Traditional / symbolic"
+    },
+    {
+      "id": "svadhisthana",
+      "english": "Sacral",
+      "sanskrit": "Svadhisthana",
+      "hue": 28,
+      "spineAnchor": 0.22,
+      "evidenceLabel": "Traditional / symbolic"
+    },
+    {
+      "id": "manipura",
+      "english": "Solar Plexus",
+      "sanskrit": "Manipura",
+      "hue": 48,
+      "spineAnchor": 0.36,
+      "evidenceLabel": "Traditional / symbolic"
+    },
+    {
+      "id": "anahata",
+      "english": "Heart",
+      "sanskrit": "Anahata",
+      "hue": 130,
+      "spineAnchor": 0.52,
+      "evidenceLabel": "Traditional / symbolic"
+    },
+    {
+      "id": "vishuddha",
+      "english": "Throat",
+      "sanskrit": "Vishuddha",
+      "hue": 200,
+      "spineAnchor": 0.68,
+      "evidenceLabel": "Traditional / symbolic"
+    },
+    {
+      "id": "ajna",
+      "english": "Third Eye",
+      "sanskrit": "Ajna",
+      "hue": 250,
+      "spineAnchor": 0.82,
+      "evidenceLabel": "Traditional / symbolic"
+    },
+    {
+      "id": "sahasrara",
+      "english": "Crown",
+      "sanskrit": "Sahasrara",
+      "hue": 285,
+      "spineAnchor": 0.95,
+      "evidenceLabel": "Traditional / symbolic"
+    }
+  ]
+}

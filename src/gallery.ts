@@ -1,0 +1,429 @@
+import "./styles.css";
+import { POSES } from "./data/poses";
+import { CENTERS } from "./data/centers";
+import { BREATH_PATTERNS } from "./data/breathPatterns";
+import { evidenceForCenter, evidenceForSourceRef } from "./data/evidence";
+import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
+import { meridianSvg, channelChips } from "./meridianDiagram";
+import type { CenterDef, Pose, PoseImage, SpineLine } from "./data/types";
+
+const centerById = new Map(CENTERS.map((c) => [c.id, c]));
+const patternById = new Map(BREATH_PATTERNS.map((p) => [p.id, p]));
+
+const esc = (s: string): string =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const centerColor = (id: string): string => `hsl(${centerById.get(id as CenterDef["id"])?.hue ?? 0} 75% 55%)`;
+
+const LICENSE_LABEL: Record<NonNullable<PoseImage["license"]>, string> = {
+  cc0: "CC0 (public domain dedication)",
+  "public-domain": "Public Domain Mark",
+  "cc-by": "CC BY",
+  "cc-by-sa": "CC BY-SA",
+  own: "Project illustration (own work)",
+};
+
+const DEFAULT_SPINE: SpineLine = { crown: [0.5, 0.14], base: [0.5, 0.78] };
+
+function renderCredit(pose: Pose): string {
+  const img = pose.image;
+  const label = img.license === "own" ? "Illustration" : "Photo";
+  const creator = img.sourceUrl
+    ? `<a href="${esc(img.sourceUrl)}" rel="noopener noreferrer">${esc(img.creator)}</a>`
+    : esc(img.creator);
+  const license = img.licenseUrl
+    ? `<a href="${esc(img.licenseUrl)}" rel="noopener noreferrer">${esc(LICENSE_LABEL[img.license])}</a>`
+    : esc(LICENSE_LABEL[img.license]);
+  const changes = img.changes ? ` · ${esc(img.changes)}` : "";
+  return `${label}: ${creator} · ${license}${changes}`;
+}
+
+function renderCenters(pose: Pose): string {
+  const rows = pose.energyCenters
+    .map((ec) => {
+      const def = centerById.get(ec.center);
+      const ev = evidenceForCenter(ec);
+      return `
+        <li class="center-row" title="${esc(ev.note)}">
+          <span class="swatch" style="background:${centerColor(ec.center)}" aria-hidden="true"></span>
+          <span class="center-name">${esc(def?.english ?? ec.center)} <em>(${esc(ec.center)})</em></span>
+          <span class="score">${ec.activationScore.toFixed(2)}</span>
+          <span class="badge badge-traditional">${esc(ev.label)}</span>
+        </li>`;
+    })
+    .join("");
+  const missing = CENTERS.filter((c) => !pose.energyCenters.some((ec) => ec.center === c.id));
+  const missingNote = missing.length
+    ? `<p class="muted small">Not active (score 0): ${missing.map((c) => esc(c.english)).join(", ")}</p>`
+    : "";
+  return `<ul class="centers">${rows}</ul>${missingNote}`;
+}
+
+function renderMeridianBox(pose: Pose): string {
+  const active = pose.meridianOpenings.map((m) => m.channel);
+  const rows = pose.meridianOpenings
+    .map((mo) => {
+      const ch = CHANNEL_BY_ID.get(mo.channel);
+      const pts = mo.points
+        .map((code) => {
+          const p = ACUPOINT_BY_CODE.get(code);
+          return p ? `<strong>${esc(code)}</strong> ${esc(p.name)}` : esc(code);
+        })
+        .join(", ");
+      return `<li><strong>${esc(ch?.code ?? "")} · ${esc(ch?.name ?? mo.channel)}</strong>: ${pts}
+        <div class="muted">${esc(mo.note)}</div></li>`;
+    })
+    .join("");
+  return `
+    <div class="meridian-box">
+      <h3>Channels &amp; acupoints <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+      <figure class="meridian-figure">
+        ${meridianSvg(active)}
+        <figcaption class="muted small">Schematic front and back map. Highlighted = traditionally linked channels. Not an anatomical map.</figcaption>
+      </figure>
+      <div class="channel-chips">${channelChips(active)}</div>
+      <ul class="plain opening-list">${rows}</ul>
+      <p class="muted small">Points are traditional Chinese medicine locations. This app gives no needling or acupressure instructions. <a href="/channels.html">How to read the channel map</a>.</p>
+    </div>`;
+}
+
+function renderEmotions(pose: Pose): string {
+  const ev = evidenceForSourceRef(pose.emotions.research.sourceRef, pose.emotions.research.sourceType);
+  const trad = pose.emotions.traditional
+    .map(
+      (te) => `<li><strong>${esc(te.emotion)}</strong> <span class="muted">· ${te.framework === "tcm-five-emotions" ? "TCM five emotions" : "modern chakra theme"}</span>
+        <div class="muted">${esc(te.note)}</div></li>`,
+    )
+    .join("");
+  return `
+    <div class="meridian-box">
+      <h3>Emotions that may come up <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+      <ul class="plain emotion-list">${trad}</ul>
+      <div class="research-note">
+        <strong>What research says</strong> <span class="badge badge-${ev.level}">${esc(ev.label)}</span>
+        <p class="small">${esc(pose.emotions.research.note)}</p>
+        <p class="muted small">Source: ${esc(pose.emotions.research.sourceRef)}</p>
+      </div>
+    </div>`;
+}
+
+function renderCard(pose: Pose): string {
+  const pat = patternById.get(pose.breathCue.pattern);
+  const visual = `<img class="pose-photo" src="${esc(pose.image.src)}" alt="${esc(pose.image.alt)}" />`;
+  const figureClass = "pose-visual";
+  const photoState = pose.image.license === "own" ? "Illustration" : "Photo: licensed";
+  return `
+    <article class="pose-card" id="pose-${esc(pose.id)}" data-pose="${esc(pose.id)}">
+      <figure class="pose-figure">
+        <div class="${figureClass}">
+          ${visual}
+          <svg class="overlay" role="img" aria-label="Energy center overlay for ${esc(pose.names.english)}"></svg>
+        </div>
+        <figcaption class="photo-credit">${renderCredit(pose)}</figcaption>
+      </figure>
+      <div class="pose-body">
+        <div class="pose-head">
+          <h2>${esc(pose.names.english)} <span class="sanskrit">${esc(pose.names.sanskrit)}</span></h2>
+          <div class="tags">
+            ${pose.styles.map((s) => `<span class="badge badge-style">${esc(s)}</span>`).join("")}
+            <span class="badge badge-diff">${esc(pose.difficulty)}</span>
+            <span class="badge badge-diff">${photoState}</span>
+          </div>
+        </div>
+        <h3>Active energy points (chakras) <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+        ${renderCenters(pose)}
+        <div class="flow-box">
+          <h3>Energy flow <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+          <p class="small"><strong>${esc(pose.energyFlow.name)}</strong> — ${esc(pose.energyFlow.description)}</p>
+        </div>
+        ${renderMeridianBox(pose)}
+        ${renderEmotions(pose)}
+        <p class="muted small">
+          Breath cue: ${esc(pat?.name ?? pose.breathCue.pattern)} · ${pose.breathCue.inhaleSeconds}s in / ${pose.breathCue.exhaleSeconds}s out.
+          ${esc(pose.breathCue.instruction)}
+        </p>
+        <p class="small"><a href="/#${esc(pose.id)}">Open full details in the pose table</a></p>
+      </div>
+    </article>`;
+}
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svgEl(tag: string, attrs: Record<string, string | number>): SVGElement {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  return el;
+}
+
+function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number, spine: SpineLine): void {
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  svg.replaceChildren();
+
+  const scoreByCenter = new Map(pose.energyCenters.map((ec) => [ec.center, ec.activationScore]));
+  const { crown, base } = spine;
+  const at = (t: number): [number, number] => [
+    (base[0] + (crown[0] - base[0]) * t) * W,
+    (base[1] + (crown[1] - base[1]) * t) * H,
+  ];
+  const unit = Math.min(W, H);
+
+  // Thin spine guide line.
+  svg.appendChild(
+    svgEl("line", {
+      x1: base[0] * W,
+      y1: base[1] * H,
+      x2: crown[0] * W,
+      y2: crown[1] * H,
+      stroke: "rgba(255,255,255,0.55)",
+      "stroke-width": Math.max(1, unit * 0.004),
+      "stroke-dasharray": `${unit * 0.012} ${unit * 0.012}`,
+    }),
+  );
+
+  const activeDesc: string[] = [];
+  const inactiveDesc: string[] = [];
+
+  for (const c of CENTERS) {
+    const score = scoreByCenter.get(c.id) ?? 0;
+    const [x, y] = at(c.spineAnchor);
+    const color = `hsl(${c.hue} 75% 55%)`;
+    const g = svgEl("g", {});
+    const title = svgEl("title", {});
+    title.textContent =
+      `${c.english} (${c.sanskrit}): ${score > 0 ? score.toFixed(2) + " activation" : "not active"} — traditional / symbolic`;
+    g.appendChild(title);
+
+    if (score > 0) {
+      activeDesc.push(`${c.english} ${score.toFixed(2)}`);
+      const coreR = unit * (0.014 + 0.03 * score);
+      // Soft halo: larger and stronger for higher activation scores.
+      g.appendChild(
+        svgEl("circle", {
+          cx: x, cy: y, r: coreR * (1.7 + 0.9 * score),
+          fill: color, opacity: 0.16 + 0.2 * score,
+        }),
+      );
+      // Core node with a light ring so it stays readable on any photo.
+      g.appendChild(
+        svgEl("circle", {
+          cx: x, cy: y, r: coreR,
+          fill: color, opacity: 0.95,
+          stroke: "rgba(255,255,255,0.9)",
+          "stroke-width": Math.max(1.2, unit * 0.003),
+        }),
+      );
+    } else {
+      inactiveDesc.push(c.english);
+      g.appendChild(
+        svgEl("circle", {
+          cx: x, cy: y, r: Math.max(3, unit * 0.008),
+          fill: "none", stroke: color, opacity: 0.55,
+          "stroke-width": Math.max(1.2, unit * 0.003),
+          "stroke-dasharray": `${unit * 0.008} ${unit * 0.008}`,
+        }),
+      );
+    }
+    svg.appendChild(g);
+  }
+
+  const label =
+    `Energy center overlay for ${pose.names.english}. ` +
+    `Active: ${activeDesc.join(", ") || "none"}. ` +
+    `Not active: ${inactiveDesc.join(", ") || "none"}. ` +
+    `Energy flow: ${pose.energyFlow.name}. ${pose.energyFlow.description}. ` +
+    `Energy scores and flow are traditional and symbolic, not measured.`;
+  svg.setAttribute("aria-label", label);
+}
+
+// ---------- Symbolic energy-flow animation (paced by the pose's breath cue) ----------
+
+interface FlowDot {
+  el: SVGCircleElement;
+  setPos: (t: number) => void;
+  pos: (phase: number, inhaleFraction: number) => number; // 0 = base of spine, 1 = crown
+}
+
+interface FlowState {
+  dots: FlowDot[];
+  cycleMs: number;
+  inhaleFraction: number;
+  rest: () => void;
+}
+
+const flowStates: FlowState[] = [];
+
+function setupFlow(svg: SVGSVGElement, pose: Pose, W: number, H: number, spine: SpineLine): void {
+  const dir = pose.energyFlow.direction;
+  if (dir === "still") return;
+
+  const { crown, base } = spine;
+  const at = (t: number): [number, number] => [
+    (base[0] + (crown[0] - base[0]) * t) * W,
+    (base[1] + (crown[1] - base[1]) * t) * H,
+  ];
+  const unit = Math.min(W, H);
+  const dotR = Math.max(4, unit * 0.014);
+
+  const dots: FlowDot[] = [];
+  const add = (fn: FlowDot["pos"]) => {
+    const el = svgEl("circle", {
+      r: dotR,
+      fill: "#ffd56b",
+      stroke: "rgba(255,255,255,0.95)",
+      "stroke-width": Math.max(1.2, unit * 0.003),
+      "pointer-events": "none",
+      "aria-hidden": "true",
+    }) as SVGCircleElement;
+    svg.appendChild(el);
+    const setPos = (t: number) => {
+      const [x, y] = at(t);
+      el.setAttribute("cx", String(x));
+      el.setAttribute("cy", String(y));
+    };
+    dots.push({ el, setPos, pos: fn });
+  };
+
+  if (dir === "rising") add((p) => p);
+  else if (dir === "grounding") add((p) => 1 - p);
+  else if (dir === "circulating") add((p, inh) => {
+    const t = inh > 0 ? p / inh : 0;
+    return t <= 1 ? t : Math.max(0, 1 - (t - 1));
+  });
+  else if (dir === "expanding") {
+    add((p) => 0.5 - 0.5 * p);
+    add((p) => 0.5 + 0.5 * p);
+  } else if (dir === "centering") {
+    add((p) => 0.5 * p);
+    add((p) => 1 - 0.5 * p);
+  }
+
+  const cycle = pose.breathCue.inhaleSeconds + pose.breathCue.exhaleSeconds;
+  const rest = () => {
+    for (const d of dots) {
+      d.setPos(0.5);
+      d.el.setAttribute("opacity", "0.85");
+    }
+  };
+  flowStates.push({
+    dots,
+    cycleMs: cycle * 1000,
+    inhaleFraction: pose.breathCue.inhaleSeconds / cycle,
+    rest,
+  });
+
+  // Reduced motion: show the dots at rest instead of moving them.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) rest();
+}
+
+function startFlowAnimation(): void {
+  const start = performance.now();
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) for (const s of flowStates) s.rest();
+  });
+  const frame = (now: number) => {
+    if (!reduced.matches) {
+      for (const s of flowStates) {
+        const p = ((now - start) % s.cycleMs) / s.cycleMs;
+        for (const d of s.dots) {
+          const t = Math.min(1, Math.max(0, d.pos(p, s.inhaleFraction)));
+          d.setPos(t);
+          // Fade in and out along the path so the loop restart is smooth.
+          d.el.setAttribute("opacity", String(0.2 + 0.75 * Math.sin(Math.PI * p)));
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+function initOverlays(): void {
+  document.querySelectorAll<HTMLElement>(".pose-card").forEach((card) => {
+    const pose = POSES.find((p) => p.id === card.dataset.pose);
+    const svg = card.querySelector<SVGSVGElement>("svg.overlay");
+    if (!pose || !svg) return;
+
+    const img = card.querySelector<HTMLImageElement>("img.pose-photo");
+    if (!img) return;
+    const spine = pose.image.spine ?? DEFAULT_SPINE;
+    const setup = () => {
+      if (img.naturalWidth > 0) {
+        drawOverlay(svg, pose, img.naturalWidth, img.naturalHeight, spine);
+        setupFlow(svg, pose, img.naturalWidth, img.naturalHeight, spine);
+      }
+    };
+    if (img.complete) setup();
+    else img.addEventListener("load", setup, { once: true });
+  });
+  startFlowAnimation();
+}
+
+function render(): void {
+  const withPhoto = POSES.filter((p) => p.image.license !== "own").length;
+  const withIllustration = POSES.length - withPhoto;
+  const illustrationNote = withIllustration
+    ? ` ${withIllustration} ${withIllustration === 1 ? "pose uses" : "poses use"} an original project illustration, captioned as project own work.`
+    : "";
+  const app = document.getElementById("app")!;
+  app.innerHTML = `
+    <a class="skip" href="#cards">Skip to pose cards</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="/">Pose table</a>
+      <a href="/poses.html" aria-current="page">Pose cards</a>
+      <a href="/journey.html">Energy journey</a>
+      <a href="/channels.html">Body &amp; channels</a>
+    </nav>
+    <header class="gallery-header">
+      <h1>Pose Cards — Photos, Energy Points, Channels, and Emotions</h1>
+      <p class="muted">
+        ${withPhoto} poses have a licensed real photo (CC0, public domain, or CC BY / CC BY-SA), with credit and source linked under each image.${illustrationNote}
+        Node size and glow show the traditional activation score for each energy point (chakra); node color is the center's fixed hue.
+        Each card also shows a schematic channel map with traditionally linked meridians and acupoints, traditional emotion themes, and a research note.
+        <a href="/">Pose table (full details)</a>
+        · <a href="/journey.html">Energy journey</a>
+        · <a href="/channels.html">Body &amp; channels guide and research notes</a>
+        · <a href="/quad.html">GLSL smoke test</a>
+      </p>
+      <p class="muted small">
+        The energy layer is traditional and symbolic, not measured. Each node uses the same
+        <code>energyCenters</code> score as the data. The photo can later be swapped for a skeleton without changing the overlay.
+      </p>
+    </header>
+    <section class="safety compact" role="note" aria-label="Safety notice">
+      <p><strong>Educational tool only — not medical advice.</strong> Stop if you feel pain, dizziness, chest pressure, or numbness.
+      Talk to a doctor first if you are pregnant or have a heart, breathing, or eye condition. Never force a breath hold or a fast breath.</p>
+    </section>
+    <section class="panel" aria-label="Overlay legend">
+      <div>
+        <h2>Reading the overlay</h2>
+        <ul class="plain keys">
+          <li><span class="legend-dot big"></span> Larger, brighter node = higher activation score (0.00–1.00).</li>
+          <li><span class="legend-dot small"></span> Small dashed ring = center not active in this pose (score 0).</li>
+          <li><span class="legend-swatch" style="background:hsl(130 75% 55%)"></span> Color = the center's fixed hue (e.g. Heart = green). Number in the card list = exact score.</li>
+          <li><span class="legend-dot flow"></span> Moving gold dot = symbolic energy flow, paced by the pose's breath cue. Rising goes up the spine; grounding goes down; circulating rises on inhale and returns on exhale; expanding moves out from the middle; centering gathers toward the middle. Poses that are still show no dot.</li>
+          <li><span class="badge badge-traditional">Traditional / symbolic</span> All energy-center scores and flows carry this label.</li>
+        </ul>
+        <p class="muted small">With reduced motion turned on, the gold dots rest still and the flow text stays readable.</p>
+      </div>
+      <div>
+        <h2>Image credits</h2>
+        <p class="muted small">Every photo below is CC0, public domain, or CC BY / CC BY-SA. Project-made illustrations are captioned as project own work. The credit, license, source link, and changes are shown under each image and stored in the pose data (including the exported <code>poses.json</code>).</p>
+      </div>
+    </section>
+    <h2 id="cards" class="section-title" tabindex="-1">Pose cards (${POSES.length})</h2>
+    <section class="pose-grid">${POSES.map(renderCard).join("")}</section>
+    <footer class="credits">
+      <h2>Credits and respect for the traditions</h2>
+      <p>
+        Yoga posture practice and the chakra system come from Indian traditions. Sanskrit names are kept beside the English names.
+        The energy layer is symbolic and credited to classical Hatha teaching. We do not claim to represent any lineage or teacher's authority.
+      </p>
+      <p class="muted small">Code: MIT license. Pose data: CC BY 4.0. Photos: CC0, public domain, or CC BY / CC BY-SA, as shown with each photo. Project illustrations: own work.</p>
+    </footer>
+  `;
+  initOverlays();
+}
+
+render();

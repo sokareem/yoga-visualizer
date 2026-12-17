@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.2.0",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Yoga Visualizer contributors, with respect to the traditions these practices come from.",
+  "credits": {
+    "traditions": "Yoga posture practice, the chakra system, and nadis come from Indian traditions. TCM channels and acupoints come from Chinese medicine. Sanskrit and pinyin names are kept beside English names.",
+    "energyLayer": "Energy-center scores, channel links, and emotion links are traditional / symbolic. Research notes are separate and labelled.",
+    "attribution": "Yoga Visualizer contributors, with respect to the traditions these practices come from.",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "evidenceLabels": {
+    "well-studied": "Repeated research support in published physiology studies.",
+    "emerging": "Some research, but still limited, debated, or model-based.",
+    "traditional": "Inherited tradition or energy framing. Not a measured finding.",
+    "unproven": "Not supported by current evidence, or not established as anatomy."
+  },
+  "counts": {
+    "poses": 50,
+    "centers": 7,
+    "breathPatterns": 4,
+    "channels": 14,
+    "acupoints": 33,
+    "channelResearchNotes": 10
+  },
+  "files": [
+    "poses.json",
+    "centers.json",
+    "breathPatterns.json",
+    "channels.json",
+    "evidence.json"
+  ]
+}

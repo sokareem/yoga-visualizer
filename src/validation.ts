@@ -1,0 +1,246 @@
+import type { CenterDef, BreathPatternDef, Pose, CenterId } from "./data/types";
+import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH } from "./data/channels";
+import { MERIDIAN_PROFILES } from "./data/meridianProfiles";
+
+const STYLES = new Set(["hatha", "vinyasa", "yin", "kundalini", "restorative"]);
+const DIFFICULTIES = new Set(["beginner", "intermediate", "advanced"]);
+const SOURCE_TYPES = new Set(["traditional", "research"]);
+const DIRECTIONS = new Set(["increase", "decrease", "steady"]);
+const LICENSES = new Set(["cc0", "public-domain", "cc-by", "cc-by-sa", "own"]);
+const VIEWS = new Set(["side", "front"]);
+const FLOW_DIRECTIONS = new Set(["rising", "grounding", "circulating", "expanding", "centering", "still"]);
+
+const EMOTION_FRAMEWORKS = new Set(["tcm-five-emotions", "chakra-theme"]);
+const CHANNEL_LEVELS = new Set(["well-studied", "emerging", "traditional", "unproven"]);
+
+function validateReferenceData(): string[] {
+  const errors: string[] = [];
+  const channelIds = new Set<string>();
+  for (const c of CHANNELS) {
+    if (!nonEmpty(c.id) || channelIds.has(c.id)) errors.push(`channel ${c.id || "(empty)"}: invalid or duplicate id`);
+    channelIds.add(c.id);
+    if (!nonEmpty(c.name) || !nonEmpty(c.summary) || !nonEmpty(c.path)) errors.push(`channel ${c.id}: missing name, summary, or path`);
+  }
+  for (const c of CHANNELS) {
+    if (c.pairedWith && !channelIds.has(c.pairedWith)) errors.push(`channel ${c.id}: unknown pairedWith "${c.pairedWith}"`);
+  }
+  const pointCodes = new Set<string>();
+  for (const p of ACUPOINTS) {
+    if (!nonEmpty(p.code) || pointCodes.has(p.code)) errors.push(`acupoint ${p.code || "(empty)"}: invalid or duplicate code`);
+    pointCodes.add(p.code);
+    if (!channelIds.has(p.channel)) errors.push(`acupoint ${p.code}: unknown channel "${p.channel}"`);
+    if (!nonEmpty(p.name) || !nonEmpty(p.where) || !nonEmpty(p.traditionalUse)) errors.push(`acupoint ${p.code}: missing name, where, or traditionalUse`);
+    if (!p.code.startsWith(`${CHANNELS.find((c) => c.id === p.channel)?.code ?? "?"}-`)) {
+      errors.push(`acupoint ${p.code}: code prefix does not match channel ${p.channel}`);
+    }
+  }
+  for (const r of CHANNEL_RESEARCH) {
+    if (!nonEmpty(r.id) || !nonEmpty(r.topic) || !nonEmpty(r.finding) || !nonEmpty(r.label)) errors.push(`channel research ${r.id || "(empty)"}: missing text`);
+    if (!CHANNEL_LEVELS.has(r.level)) errors.push(`channel research ${r.id}: invalid level "${r.level}"`);
+    if (!nonEmpty(r.citation)) errors.push(`channel research ${r.id}: citation is empty`);
+    if (!/^https?:\/\//.test(r.url ?? "")) errors.push(`channel research ${r.id}: url must be http(s)`);
+  }
+  return errors;
+}
+
+const isTriple = (v: unknown): boolean =>
+  Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === "number" && Number.isFinite(n));
+
+const nonEmpty = (v: unknown): boolean => typeof v === "string" && v.trim().length > 0;
+
+// Returns a list of human-readable problems. Empty list means the library passes.
+export function validatePoses(
+  poses: Pose[],
+  centers: CenterDef[],
+  patterns: BreathPatternDef[],
+): string[] {
+  const errors: string[] = validateReferenceData();
+  const centerIds = new Set<string>(centers.map((c) => c.id));
+  const patternIds = new Set<string>(patterns.map((p) => p.id));
+  const channelIds = new Set<string>(CHANNELS.map((c) => c.id));
+  const acupointByCode = new Map(ACUPOINTS.map((p) => [p.code, p]));
+  const seenIds = new Set<string>();
+  const seenNames = new Set<string>();
+
+  for (const pose of poses) {
+    const tag = pose.id || "(missing id)";
+
+    if (!nonEmpty(pose.id)) errors.push(`${tag}: id is empty`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(pose.id ?? "")) errors.push(`${tag}: id is not kebab-case`);
+    if (seenIds.has(pose.id)) errors.push(`${tag}: duplicate id`);
+    seenIds.add(pose.id);
+
+    const english = pose.names?.english ?? "";
+    if (!nonEmpty(english)) errors.push(`${tag}: names.english is empty`);
+    if (seenNames.has(english)) errors.push(`${tag}: duplicate names.english "${english}"`);
+    seenNames.add(english);
+    if (!nonEmpty(pose.names?.sanskrit)) errors.push(`${tag}: names.sanskrit is empty`);
+
+    if (!Array.isArray(pose.styles) || pose.styles.length === 0) {
+      errors.push(`${tag}: styles must be a non-empty array`);
+    } else {
+      for (const s of pose.styles) if (!STYLES.has(s)) errors.push(`${tag}: invalid style "${s}"`);
+    }
+
+    if (!DIFFICULTIES.has(pose.difficulty)) errors.push(`${tag}: invalid difficulty "${pose.difficulty}"`);
+
+    for (const key of ["benefits", "commonMistakes", "modifications"] as const) {
+      const list = pose[key];
+      if (!Array.isArray(list) || list.length === 0 || !list.every(nonEmpty)) {
+        errors.push(`${tag}: ${key} must be a non-empty string array`);
+      }
+    }
+
+    const cue = pose.breathCue;
+    if (!cue) {
+      errors.push(`${tag}: breathCue is missing`);
+    } else {
+      if (!patternIds.has(cue.pattern)) errors.push(`${tag}: unknown breath pattern "${cue.pattern}"`);
+      if (!(cue.inhaleSeconds > 0)) errors.push(`${tag}: breathCue.inhaleSeconds must be > 0`);
+      if (!(cue.exhaleSeconds > 0)) errors.push(`${tag}: breathCue.exhaleSeconds must be > 0`);
+      if (!nonEmpty(cue.instruction)) errors.push(`${tag}: breathCue.instruction is empty`);
+    }
+
+    const flow = pose.energyFlow;
+    if (!flow) {
+      errors.push(`${tag}: energyFlow is missing`);
+    } else {
+      if (!FLOW_DIRECTIONS.has(flow.direction)) errors.push(`${tag}: invalid energyFlow direction "${flow.direction}"`);
+      if (!nonEmpty(flow.name)) errors.push(`${tag}: energyFlow.name is empty`);
+      if (!nonEmpty(flow.description)) errors.push(`${tag}: energyFlow.description is empty`);
+      if (flow.sourceType !== "traditional") errors.push(`${tag}: energyFlow.sourceType must be "traditional" (symbolic)`);
+      if (!nonEmpty(flow.sourceRef)) errors.push(`${tag}: energyFlow.sourceRef is empty`);
+    }
+
+    if (!pose.image) {
+      errors.push(`${tag}: image is required (licensed photo or project illustration)`);
+    } else {
+      const img = pose.image;
+      if (!nonEmpty(img.src)) errors.push(`${tag}: image.src is empty`);
+      if (!LICENSES.has(img.license)) errors.push(`${tag}: invalid image license "${img.license}"`);
+      if (!nonEmpty(img.creator)) errors.push(`${tag}: image.creator is empty`);
+      if (img.license !== "own") {
+        if (!nonEmpty(img.licenseUrl) || !/^https?:\/\//.test(img.licenseUrl!)) errors.push(`${tag}: image.licenseUrl is required for sourced photos`);
+        if (!nonEmpty(img.sourceUrl) || !/^https?:\/\//.test(img.sourceUrl!)) errors.push(`${tag}: image.sourceUrl is required for sourced photos`);
+      }
+      if (!nonEmpty(img.alt)) errors.push(`${tag}: image.alt is empty`);
+      if (!VIEWS.has(img.view)) errors.push(`${tag}: invalid image view "${img.view}"`);
+      if (img.spine) {
+        for (const key of ["crown", "base"] as const) {
+          const pt = img.spine[key];
+          if (!Array.isArray(pt) || pt.length !== 2 || pt.some((n) => typeof n !== "number" || n < 0 || n > 1)) {
+            errors.push(`${tag}: image.spine.${key} must be [x,y] in [0,1]`);
+          }
+        }
+      }
+    }
+
+    if (pose.skeleton) {
+      const sk = pose.skeleton;
+      if (sk.rigStandard !== "standard-human-v1") errors.push(`${tag}: rigStandard must be "standard-human-v1"`);
+      for (const joint of ["hips", "knees", "shoulders"]) {
+        if (!isTriple(sk.jointAngles?.[joint])) errors.push(`${tag}: jointAngles.${joint} must be a 3-number array`);
+      }
+    }
+
+    if (!Array.isArray(pose.energyCenters)) {
+      errors.push(`${tag}: energyCenters must be an array`);
+    } else {
+      const seenCenters = new Set<string>();
+      let lastScore = Infinity;
+      for (const ec of pose.energyCenters) {
+        if (!centerIds.has(ec.center)) errors.push(`${tag}: invalid center "${ec.center}"`);
+        if (seenCenters.has(ec.center)) errors.push(`${tag}: duplicate center "${ec.center}"`);
+        seenCenters.add(ec.center);
+        if (typeof ec.activationScore !== "number" || ec.activationScore < 0 || ec.activationScore > 1) {
+          errors.push(`${tag}: ${ec.center} score must be in [0,1]`);
+        }
+        if (ec.activationScore > lastScore) errors.push(`${tag}: energyCenters not ordered strongest first`);
+        lastScore = ec.activationScore;
+        if (!SOURCE_TYPES.has(ec.sourceType)) errors.push(`${tag}: ${ec.center} invalid sourceType "${ec.sourceType}"`);
+        if (!nonEmpty(ec.sourceRef)) errors.push(`${tag}: ${ec.center} sourceRef is empty`);
+      }
+      if (pose.energyCenters.length === 0) errors.push(`${tag}: energyCenters is empty`);
+    }
+
+    if (!Array.isArray(pose.physiologyEffects)) {
+      errors.push(`${tag}: physiologyEffects must be an array`);
+    } else {
+      for (const pe of pose.physiologyEffects) {
+        if (!nonEmpty(pe.metric)) errors.push(`${tag}: physiologyEffects metric is empty`);
+        if (!nonEmpty(pe.driver)) errors.push(`${tag}: physiologyEffects driver is empty`);
+        if (!DIRECTIONS.has(pe.direction)) errors.push(`${tag}: invalid direction "${pe.direction}"`);
+        if (!SOURCE_TYPES.has(pe.sourceType)) errors.push(`${tag}: invalid sourceType "${pe.sourceType}"`);
+        if (!nonEmpty(pe.sourceRef)) errors.push(`${tag}: physiologyEffects sourceRef is empty`);
+        if (pe.sourceType === "research" && !nonEmpty(pe.sourceRef)) {
+          errors.push(`${tag}: research claim needs a sourceRef`);
+        }
+      }
+    }
+
+    // Traditional channel openings (meridian layer). Always symbolic.
+    if (!Array.isArray(pose.meridianOpenings) || pose.meridianOpenings.length === 0) {
+      errors.push(`${tag}: meridianOpenings must be a non-empty array`);
+    } else {
+      const seenChannels = new Set<string>();
+      for (const mo of pose.meridianOpenings) {
+        if (!channelIds.has(mo.channel)) errors.push(`${tag}: unknown channel "${mo.channel}"`);
+        if (seenChannels.has(mo.channel)) errors.push(`${tag}: duplicate channel "${mo.channel}"`);
+        seenChannels.add(mo.channel);
+        if (!Array.isArray(mo.points) || mo.points.length === 0) {
+          errors.push(`${tag}: ${mo.channel} needs at least one acupoint`);
+        } else {
+          const seenPoints = new Set<string>();
+          for (const code of mo.points) {
+            const pt = acupointByCode.get(code);
+            if (!pt) errors.push(`${tag}: unknown acupoint "${code}"`);
+            else if (pt.channel !== mo.channel) errors.push(`${tag}: acupoint ${code} does not belong to ${mo.channel}`);
+            if (seenPoints.has(code)) errors.push(`${tag}: duplicate acupoint "${code}"`);
+            seenPoints.add(code);
+          }
+        }
+        if (!nonEmpty(mo.note)) errors.push(`${tag}: ${mo.channel} note is empty`);
+        if (mo.sourceType !== "traditional") errors.push(`${tag}: ${mo.channel} sourceType must be "traditional" (symbolic)`);
+        if (!nonEmpty(mo.sourceRef)) errors.push(`${tag}: ${mo.channel} sourceRef is empty`);
+      }
+    }
+
+    // Traditional emotions plus one research context note.
+    const emo = pose.emotions;
+    if (!emo) {
+      errors.push(`${tag}: emotions is missing`);
+    } else {
+      if (!Array.isArray(emo.traditional) || emo.traditional.length === 0) {
+        errors.push(`${tag}: emotions.traditional must be a non-empty array`);
+      } else {
+        for (const te of emo.traditional) {
+          if (!nonEmpty(te.emotion)) errors.push(`${tag}: emotion is empty`);
+          if (!EMOTION_FRAMEWORKS.has(te.framework)) errors.push(`${tag}: invalid emotion framework "${te.framework}"`);
+          if (te.channel && !channelIds.has(te.channel)) errors.push(`${tag}: emotion has unknown channel "${te.channel}"`);
+          if (te.center && !centerIds.has(te.center)) errors.push(`${tag}: emotion has unknown center "${te.center}"`);
+          if (!nonEmpty(te.note)) errors.push(`${tag}: emotion note is empty`);
+          if (te.sourceType !== "traditional") errors.push(`${tag}: emotion sourceType must be "traditional"`);
+          if (!nonEmpty(te.sourceRef)) errors.push(`${tag}: emotion sourceRef is empty`);
+        }
+      }
+      const r = emo.research;
+      if (!r || r.sourceType !== "research" || !nonEmpty(r.note) || !nonEmpty(r.sourceRef)) {
+        errors.push(`${tag}: emotions.research must have sourceType "research", note, and sourceRef`);
+      }
+    }
+  }
+
+  for (const id of Object.keys(MERIDIAN_PROFILES)) {
+    if (!seenIds.has(id)) errors.push(`meridianProfiles: profile for unknown pose "${id}"`);
+  }
+
+  return errors;
+}
+
+export function countByCenter(poses: Pose[]): Record<CenterId, number> {
+  const out = {} as Record<CenterId, number>;
+  for (const p of poses) {
+    for (const ec of p.energyCenters) out[ec.center] = (out[ec.center] ?? 0) + 1;
+  }
+  return out;
+}
