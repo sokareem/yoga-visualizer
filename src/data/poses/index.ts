@@ -3,9 +3,10 @@ import { STANDING_POSES } from "./standing";
 import { FLOOR_POSES } from "./floor";
 import { SEATED_POSES } from "./seated";
 import { EXTENSION_POSES } from "./extension";
+import { EXPANSION_POSES } from "./expansion";
 import { MERIDIAN_PROFILES } from "../meridianProfiles";
 
-// The 50-pose library: standing, floor, and seated Hatha shapes.
+// The 75-pose library: standing, floor, seated, and expansion Hatha shapes.
 // Base pose files hold the measured/traditional fields. Traditional channel
 // and emotion links live in meridianProfiles.ts and are attached by pose id.
 const BASE_POSES: PoseBase[] = [
@@ -13,6 +14,7 @@ const BASE_POSES: PoseBase[] = [
   ...FLOOR_POSES,
   ...SEATED_POSES,
   ...EXTENSION_POSES,
+  ...EXPANSION_POSES,
 ];
 
 // Poses that are practiced on the left and right sides. All other poses are

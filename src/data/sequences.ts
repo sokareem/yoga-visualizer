@@ -19,7 +19,7 @@ export const STYLE_NOTES: Record<Style, string> = {
 };
 
 export const KUNDALINI_NOTE =
-  "Kundalini here means a breath-led practice sequence that uses shared shapes already in this 50-pose library with traditional pranayama breathing (4 in / 2 hold / 6 out). No pose in this library is sourced or tagged as a Kundalini posture, and this is not a lineage-specific Kundalini class or kriya. Move gently, keep holds short and optional, and skip anything that does not feel safe.";
+  "Kundalini here means a breath-led practice sequence that uses shared shapes already in this 75-pose library with traditional pranayama breathing (4 in / 2 hold / 6 out). No pose in this library is sourced or tagged as a Kundalini posture, and this is not a lineage-specific Kundalini class or kriya. Move gently, keep holds short and optional, and skip anything that does not feel safe.";
 
 const GENTLE_KUMBHAKA: SequenceBreathPattern = {
   id: "gentle-kumbhaka-4-2-6",
@@ -35,7 +35,7 @@ const GENTLE_KUMBHAKA: SequenceBreathPattern = {
   sourceRef: "Traditional pranayama (antar kumbhaka); guided in the Breathwork guide and RESEARCH.md section 9",
 };
 
-// Curated flows built only from pose ids in the 50-pose library. They use each
+// Curated flows built only from pose ids in the 75-pose library. They use each
 // pose's own breath cue and difficulty; they are not a teacher-training course.
 export const PRACTICE_SEQUENCES: PracticeSequence[] = [
   {

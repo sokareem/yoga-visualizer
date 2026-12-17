@@ -17,7 +17,7 @@
     "unproven": "Not supported by current evidence, or not established as anatomy."
   },
   "counts": {
-    "poses": 50,
+    "poses": 75,
     "centers": 7,
     "breathPatterns": 4,
     "channels": 14,

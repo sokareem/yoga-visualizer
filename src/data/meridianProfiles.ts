@@ -779,4 +779,356 @@ export const MERIDIAN_PROFILES: Record<string, MeridianProfile> = {
       research: RESEARCH_HIP,
     },
   },
+
+  // ---------- Expansion (75-pose library) ----------
+  "pincha-mayurasana": {
+    meridianOpenings: [
+      O("governing-vessel", ["GV-14", "GV-20"], "The inverted, upright spine and lifted legs are symbolically linked with the Governing Vessel on the back midline."),
+      O("large-intestine", ["LI-11", "LI-4"], "The strong arms and pressed hands are traditionally linked with the Large Intestine channel on the outer arm."),
+      O("lung", ["LU-1"], "The lifted chest and open shoulders are traditionally linked with the Lung channel across the chest."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Focus and confidence", "ajna", "Contemporary Third Eye theme: steady focus upside down."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  mayurasana: {
+    meridianOpenings: [
+      O("conception-vessel", ["CV-4", "CV-17"], "The pressed belly and lifted chest are symbolically linked with the Conception Vessel on the front midline."),
+      O("large-intestine", ["LI-11", "LI-4"], "The straight arms and planted hands are traditionally linked with the Large Intestine channel."),
+      O("governing-vessel", ["GV-4"], "The lifted legs and long back line are traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Confidence and will", "manipura", "Contemporary Solar Plexus theme: core strength and steadiness."),
+        tcm("Worry / overthinking", "spleen", `In TCM, worry is linked with the Spleen system (Earth). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  "padma-mayurasana": {
+    meridianOpenings: [
+      O("conception-vessel", ["CV-4", "CV-17"], "The pressed belly and lifted chest are symbolically linked with the Conception Vessel."),
+      O("liver", ["LR-3"], "The folded inner groins and crossed legs are traditionally linked with the Liver channel."),
+      O("large-intestine", ["LI-11"], "The straight supporting arms are traditionally linked with the Large Intestine channel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Focus and confidence", "manipura", "Contemporary Solar Plexus theme: strength and concentration."),
+        tcm("Anger", "gallbladder", `In TCM, anger is linked with the Liver system and its paired Gallbladder channel (Wood). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  bhujapidasana: {
+    meridianOpenings: [
+      O("large-intestine", ["LI-4", "LI-11"], "The planted hands and strong arms are traditionally linked with the Large Intestine channel."),
+      O("spleen", ["SP-6"], "The lifted, bent legs and inner thighs are traditionally linked with the Spleen channel."),
+      O("governing-vessel", ["GV-14"], "The strengthened upper back is traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Focus and confidence", "manipura", "Contemporary Solar Plexus theme: balance and inner strength."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  parsvottanasana: {
+    meridianOpenings: [
+      O("bladder", ["BL-40", "BL-60"], "The long hamstrings and back of the legs are traditionally linked with the Bladder channel."),
+      O("kidney", ["KI-1"], "The grounded feet are traditionally linked with the Kidney channel on the sole."),
+      O("governing-vessel", ["GV-20"], "The long forward-folding spine is traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Groundedness and balance", "muladhara", "Contemporary Root chakra theme: steady feet and a folding spine."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  "utthita-hasta-padangusthasana": {
+    meridianOpenings: [
+      O("kidney", ["KI-1"], "Balancing on one foot is traditionally linked with the Kidney channel on the sole."),
+      O("bladder", ["BL-40", "BL-60"], "The lifted straight leg and hamstring are traditionally linked with the Bladder channel."),
+      O("liver", ["LR-3"], "The raised inner thigh and hip are traditionally linked with the Liver channel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Steadiness and confidence", "manipura", "Contemporary Solar Plexus theme: balance and will."),
+        tcm("Anger", "gallbladder", `In TCM, anger is linked with the Liver system and its paired Gallbladder channel (Wood). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  "ubhaya-padangusthasana": {
+    meridianOpenings: [
+      O("kidney", ["KI-1"], "Holding the big toes is traditionally linked with the Kidney channel starting on the sole."),
+      O("bladder", ["BL-40"], "The lifted straight legs stretch the hamstrings, traditionally linked with the Bladder channel."),
+      O("governing-vessel", ["GV-4"], "The balanced spine on the sitting bones is traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Focus and confidence", "manipura", "Contemporary Solar Plexus theme: core balance and focus."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  virasana: {
+    meridianOpenings: [
+      O("stomach", ["ST-36", "ST-25"], "The folded knees and front thighs are traditionally linked with the Stomach channel."),
+      O("spleen", ["SP-6"], "The folded inner legs are traditionally linked with the Spleen channel."),
+      O("governing-vessel", ["GV-20"], "The tall, easy spine is traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Safety and steadiness", "muladhara", "Contemporary Root chakra theme: a grounded seat."),
+        tcm("Worry / overthinking", "spleen", `In TCM, worry is linked with the Spleen system (Earth). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_CALM,
+    },
+  },
+  "supta-virasana": {
+    meridianOpenings: [
+      O("stomach", ["ST-36"], "The stretched front thighs and hip flexors are traditionally linked with the Stomach channel."),
+      O("spleen", ["SP-6"], "The folded inner legs are traditionally linked with the Spleen channel."),
+      O("conception-vessel", ["CV-17"], "The opening chest is symbolically linked with the Conception Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Openness and compassion", "anahata", "Contemporary Heart chakra theme: opening the front body."),
+        tcm("Worry / overthinking", "spleen", `In TCM, worry is linked with the Spleen system (Earth). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_HIP,
+    },
+  },
+  bharadvajasana: {
+    meridianOpenings: [
+      O("governing-vessel", ["GV-4", "GV-14"], "The rotated spine is traditionally linked with the Governing Vessel on the back midline."),
+      O("gallbladder", ["GB-30", "GB-34"], "The folded legs and outer hip are traditionally linked with the Gallbladder channel."),
+      O("large-intestine", ["LI-11"], "The turning shoulder and bent elbow are traditionally linked with the Large Intestine channel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Ease and release of tension", "manipura", "Contemporary Solar Plexus theme: releasing tension through a gentle twist."),
+        tcm("Anger", "gallbladder", `In TCM, anger is linked with the Liver system and its paired Gallbladder channel (Wood). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_CALM,
+    },
+  },
+  "akarna-dhanurasana": {
+    meridianOpenings: [
+      O("bladder", ["BL-40", "BL-60"], "The long straight leg and hamstring are traditionally linked with the Bladder channel."),
+      O("liver", ["LR-3"], "The folded inner groin and lifted leg are traditionally linked with the Liver channel."),
+      O("lung", ["LU-1"], "The reaching arm and open chest are traditionally linked with the Lung channel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Focus and confidence", "manipura", "Contemporary Solar Plexus theme: aim and controlled effort."),
+        tcm("Anger", "liver", `In TCM, anger is linked with the Liver system (Wood). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_HIP,
+    },
+  },
+  koundinyasana: {
+    meridianOpenings: [
+      O("gallbladder", ["GB-34", "GB-30"], "The twisted torso and extended side leg are traditionally linked with the Gallbladder channel."),
+      O("large-intestine", ["LI-11", "LI-4"], "The strong supporting arms and hands are traditionally linked with the Large Intestine channel."),
+      O("governing-vessel", ["GV-14"], "The twisted upper back is traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Focus and confidence", "manipura", "Contemporary Solar Plexus theme: courage in a strong balance."),
+        tcm("Anger", "gallbladder", `In TCM, anger is linked with the Liver system and its paired Gallbladder channel (Wood). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  astavakrasana: {
+    meridianOpenings: [
+      O("large-intestine", ["LI-11", "LI-4"], "The planted hands and strong arms are traditionally linked with the Large Intestine channel."),
+      O("bladder", ["BL-23", "BL-40"], "The long back line and stretched hamstrings are traditionally linked with the Bladder channel."),
+      O("liver", ["LR-3"], "The hooked inner groin and twisted side are traditionally linked with the Liver channel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Focus and confidence", "manipura", "Contemporary Solar Plexus theme: playful strength and focus."),
+        tcm("Anger", "liver", `In TCM, anger is linked with the Liver system (Wood). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  kukkutasana: {
+    meridianOpenings: [
+      O("large-intestine", ["LI-4", "LI-11"], "The pressing hands and straight arms are traditionally linked with the Large Intestine channel."),
+      O("spleen", ["SP-6"], "The folded Lotus legs and inner thighs are traditionally linked with the Spleen channel."),
+      O("conception-vessel", ["CV-4"], "The lifted base of the body is symbolically linked with the Conception Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Focus and confidence", "manipura", "Contemporary Solar Plexus theme: balance and core power."),
+        tcm("Worry / overthinking", "spleen", `In TCM, worry is linked with the Spleen system (Earth). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  lolasana: {
+    meridianOpenings: [
+      O("large-intestine", ["LI-4", "LI-11"], "The pressing hands and straight arms are traditionally linked with the Large Intestine channel."),
+      O("governing-vessel", ["GV-14"], "The rounded upper back is traditionally linked with the Governing Vessel."),
+      O("conception-vessel", ["CV-4"], "The tucked belly and lifted knees are symbolically linked with the Conception Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Focus and confidence", "manipura", "Contemporary Solar Plexus theme: core strength and lift."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  tolasana: {
+    meridianOpenings: [
+      O("large-intestine", ["LI-4", "LI-11"], "The pressing hands and straight arms are traditionally linked with the Large Intestine channel."),
+      O("spleen", ["SP-6"], "The folded Lotus legs and inner thighs are traditionally linked with the Spleen channel."),
+      O("governing-vessel", ["GV-20"], "The tall, lifted spine is traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Focus and confidence", "manipura", "Contemporary Solar Plexus theme: lightness and balance."),
+        tcm("Worry / overthinking", "spleen", `In TCM, worry is linked with the Spleen system (Earth). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  garbhasana: {
+    meridianOpenings: [
+      O("spleen", ["SP-6"], "The deeply folded inner legs are traditionally linked with the Spleen channel."),
+      O("lung", ["LU-1"], "The rounded chest and bound shoulders are traditionally linked with the Lung channel."),
+      O("governing-vessel", ["GV-14"], "The rounded back is traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Insight and turning inward", "ajna", "Contemporary Third Eye theme: turning attention inward."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_HIP,
+    },
+  },
+  yoganidrasana: {
+    meridianOpenings: [
+      O("liver", ["LR-3"], "The deeply folded inner groins and hips are traditionally linked with the Liver channel."),
+      O("bladder", ["BL-23", "BL-40"], "The rounded back and stretched back of the legs are traditionally linked with the Bladder channel."),
+      O("governing-vessel", ["GV-4", "GV-14"], "The rounded spine in the deep fold is traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Peace and rest", "sahasrara", "Contemporary Crown theme: deep rest and inward quiet."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_CALM,
+    },
+  },
+  makarasana: {
+    meridianOpenings: [
+      O("conception-vessel", ["CV-4", "CV-17"], "The belly resting on the floor and the calm chest are symbolically linked with the Conception Vessel."),
+      O("kidney", ["KI-1"], "The relaxed legs and resting feet are traditionally linked with the Kidney channel."),
+      O("governing-vessel", ["GV-4"], "The resting lower back is traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Safety and rest", "muladhara", "Contemporary Root chakra theme: supported rest on the earth."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_CALM,
+    },
+  },
+  "ardha-salabhasana": {
+    meridianOpenings: [
+      O("bladder", ["BL-23", "BL-13"], "The lifted back beside the spine is traditionally linked with the Bladder channel."),
+      O("governing-vessel", ["GV-4", "GV-14"], "The lifted spine on the back midline is traditionally linked with the Governing Vessel."),
+      O("stomach", ["ST-36"], "The lifted leg and front thigh are traditionally linked with the Stomach channel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Will and confidence", "manipura", "Contemporary Solar Plexus theme: steady effort and back strength."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  hanumanasana: {
+    meridianOpenings: [
+      O("bladder", ["BL-40", "BL-60"], "The long front hamstring is traditionally linked with the Bladder channel."),
+      O("stomach", ["ST-36"], "The stretched back hip and thigh are traditionally linked with the Stomach channel."),
+      O("liver", ["LR-3"], "The lengthened inner groin is traditionally linked with the Liver channel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Courage and confidence", "manipura", "Contemporary Solar Plexus theme: courage and devotion, like Hanuman's leap."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_HIP,
+    },
+  },
+  kurmasana: {
+    meridianOpenings: [
+      O("bladder", ["BL-40", "BL-23"], "The folded back and stretched hamstrings are traditionally linked with the Bladder channel."),
+      O("lung", ["LU-1"], "The arms sliding under the knees and open chest are traditionally linked with the Lung channel."),
+      O("spleen", ["SP-6"], "The wide inner legs are traditionally linked with the Spleen channel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Insight and turning inward", "ajna", "Contemporary Third Eye theme: withdrawing the senses like a tortoise."),
+        tcm("Fear", "kidney", `In TCM, fear is linked with the Kidney system (Water). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_CALM,
+    },
+  },
+  "parivrtta-janu-sirsasana": {
+    meridianOpenings: [
+      O("liver", ["LR-14", "LR-3"], "The side stretch along the ribs and inner leg is traditionally linked with the Liver channel."),
+      O("gallbladder", ["GB-34", "GB-20"], "The turning torso and side body are traditionally linked with the Gallbladder channel."),
+      O("bladder", ["BL-40"], "The extended leg and hamstring are traditionally linked with the Bladder channel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Ease and release of tension", "anahata", "Contemporary Heart chakra theme: opening the side ribs and chest."),
+        tcm("Anger", "liver", `In TCM, anger is linked with the Liver system (Wood). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_HIP,
+    },
+  },
+  vasisthasana: {
+    meridianOpenings: [
+      O("lung", ["LU-1"], "The lifted top arm and open side chest are traditionally linked with the Lung channel."),
+      O("large-intestine", ["LI-11", "LI-4"], "The supporting arm and planted hand are traditionally linked with the Large Intestine channel."),
+      O("gallbladder", ["GB-30", "GB-34"], "The outer hip and long side leg line are traditionally linked with the Gallbladder channel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Will and confidence", "manipura", "Contemporary Solar Plexus theme: side strength and steadiness."),
+        tcm("Anger", "gallbladder", `In TCM, anger is linked with the Liver system and its paired Gallbladder channel (Wood). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
+  pasasana: {
+    meridianOpenings: [
+      O("gallbladder", ["GB-30", "GB-34"], "The twisted squat and outer hips are traditionally linked with the Gallbladder channel."),
+      O("large-intestine", ["LI-11"], "The bound arms and turning shoulder are traditionally linked with the Large Intestine channel."),
+      O("governing-vessel", ["GV-14"], "The twisted upper back is traditionally linked with the Governing Vessel."),
+    ],
+    emotions: {
+      traditional: [
+        chakra("Steadiness and confidence", "manipura", "Contemporary Solar Plexus theme: contained strength in a deep twist."),
+        tcm("Anger", "gallbladder", `In TCM, anger is linked with the Liver system and its paired Gallbladder channel (Wood). ${TCM_ORG_NOTE}`),
+      ],
+      research: RESEARCH_MOVE,
+    },
+  },
 };

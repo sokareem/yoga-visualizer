@@ -361,7 +361,7 @@ The body layer is drawn first (pose photo in v1, skeleton later). Nodes are draw
 
 ---
 
-## 9. Traditional channels and emotions layer (50-pose expansion)
+## 9. Traditional channels and emotions layer (75-pose library)
 
 `src/data/channels.ts` defines 14 TCM channels (`TCM_CHANNELS`), 33 representative acupoints (`ACUPOINTS`), and 10 research items (`CHANNEL_RESEARCH`). `src/data/meridianProfiles.ts` attaches 1–3 `meridianOpenings` and 1–2 `traditional` emotions plus one `research` note to every pose. `src/data/poses/index.ts` merges the base pose arrays with these profiles and throws if any profile is missing.
 

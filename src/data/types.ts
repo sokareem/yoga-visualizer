@@ -246,5 +246,5 @@ export interface PracticeSequence {
   summary: string;
   suggestedBreaths: number; // suggested slow breaths per pose, if comfortable
   breathPattern?: SequenceBreathPattern; // optional override for every pose in this sequence
-  poses: string[]; // pose ids from the 50-pose library
+  poses: string[]; // pose ids from the 75-pose library
 }

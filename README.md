@@ -1,6 +1,6 @@
 # Yoga Visualizer
 
-An open, non-commercial educational tool. It shows how yoga poses and breath patterns relate to the body, the breath, and the traditional energy centers (chakras). It now has 50 poses, traditional channel (meridian) and emotion notes, schematic body maps, and a research page with critical notes.
+An open, non-commercial educational tool. It shows how yoga poses and breath patterns relate to the body, the breath, and the traditional energy centers (chakras). It now has 75 poses, traditional channel (meridian) and emotion notes, schematic body maps, and a research page with critical notes.
 
 **Mission:** bridge the gap between biological data and felt experience. Help people see and understand, clearly and intuitively, how energy is pictured moving in the body during spiritual practice, and make breathwork easy to follow with simple visual guides. Keep the human element.
 
@@ -82,12 +82,12 @@ npm run build     # typecheck + production build
 
 - **Pages:** `/poses.html` shows one card per pose: the body image, an SVG overlay with seven center nodes, the active-center list, a schematic channel map with acupoints, traditional emotion themes, a research note, and the image credit. `/` is the full table. `/channels.html` explains the two traditional maps (TCM channels and yogic nadis/chakras) with diagrams and critical research notes.
 - **Overlay:** node size and glow come from each pose's `energyCenters` score. Color is the center's fixed hue. Centers not listed get a small dashed ring. The overlay reads only the pose data, so the image can later be swapped for a skeleton without changing the overlay.
-- **Image status:** all 50 poses have a real image. 49 poses use a sourced, openly licensed photo (4 CC0, 6 public domain, 25 CC BY, and 14 CC BY-SA). 1 pose, Supine Twist (`supta-matsyendrasana`), uses an original flat illustration made for this project (license `own`), captioned "Illustration" in the app. No placeholder remains.
+- **Image status:** all 75 poses have a real image. 74 poses use a sourced, openly licensed photo (5 CC0, 6 public domain, 37 CC BY, and 26 CC BY-SA). 1 pose, Supine Twist (`supta-matsyendrasana`), uses an original flat illustration made for this project (license `own`), captioned "Illustration" in the app. No placeholder remains. The 25 expansion poses use sourced photos from Wikimedia Commons and Flickr; each was checked against the named pose before use.
 - **Why one illustration:** the only openly licensed supine-twist photo found (Wikimedia Commons, "Waist Rotating Pose") shows a two-knee variation (Jathara Parivartanasana), not the one-knee Supta Matsyendrasana described in the pose data. No openly licensed photo of that specific pose was found on Wikimedia Commons or Openverse, so the pose uses an accurate project illustration.
 - **Licensing:** each record stores `creator`, `license`, `alt`, `changes`, and the spine line used by the overlay. Sourced photos also store `licenseUrl` and `sourceUrl`; the validator requires them for every photo. Credits and source links appear under each image and in the exported `poses.json`.
 - **Framing:** every photo was chosen after checking that it shows the named pose. Photos come from Wikimedia Commons or Flickr; each file page was checked for its license and creator before use. Files are stored locally in `public/poses/` (no hotlinking) and resized to fit within 900 px.
 
-Image credits (first 25 poses):
+Image credits (base 50 poses):
 
 | Pose | Creator | License | Source |
 |---|---|---|---|
@@ -142,6 +142,36 @@ Image credits (first 25 poses):
 | Cow Face Pose (`gomukhasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Gomukhasana_Yoga-Asana_Nina-Mel.jpg) |
 | Headstand (`sirsasana`) | Mohan Yoga India | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sirsasana_2.jpg) |
 
+Image credits (25 expansion poses, poses 51-75):
+
+| Pose | Creator | License | Source |
+|---|---|---|---|
+| Forearm Stand (`pincha-mayurasana`) | David Yglesias | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pincha_Mayurasana_Peacock_Pose_Yoga_Yajnavalkya.jpg) |
+| Peacock Pose (`mayurasana`) | DayakSibiriak | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mayurasana_by_Dr_Igor_Popov.jpg) |
+| Lotus Peacock Pose (`padma-mayurasana`) | Yogini Asha | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Padma_May%C5%ABr%C4%81sana.jpg) |
+| Shoulder-Pressing Pose (`bhujapidasana`) | Yogini Asha | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bhujapidasana..jpg) |
+| Pyramid Pose (`parsvottanasana`) | Joseph RENGER | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Parshvottanasana.jpg) |
+| Extended Hand-to-Big-Toe Pose (`utthita-hasta-padangusthasana`) | lululemon athletica | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Utthita_Hasta_Padangusthasana_-_Standing_Big_Toe_Hold.jpg) |
+| Both Big Toe Pose (`ubhaya-padangusthasana`) | Eli Christman | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Project_Yoga_Richmond_1_Ubhaya_Padangusthasana.jpg) |
+| Hero Pose (`virasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Virasana_Yoga-Asana_Nina-Mel.jpg) |
+| Reclining Hero Pose (`supta-virasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Supta-Virasana_Yoga-Asana_Nina-Mel.jpg) |
+| Bharadvaja's Twist (`bharadvajasana`) | Iveto | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bharadvajasana1.JPG) |
+| Archer Pose (`akarna-dhanurasana`) | LYUvivekkarangiya | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Vivek_Akarna_dhanurasana.jpg) |
+| Koundinya's Pose (`koundinyasana`) | lululemon athletica | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Pose_Dedicated_to_the_Sage_aka_Eka_Pada_Koundiyanasana_I.jpg) |
+| Eight-Angle Pose (`astavakrasana`) | Jemasty | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Astavakrasana.jpg) |
+| Rooster Pose (`kukkutasana`) | Kennguru | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kukkutasana_Yoga-Asana_Nina-Mel.jpg) |
+| Pendant Pose (`lolasana`) | Yogini Asha | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Lolasana.jpg) |
+| Scale Pose (`tolasana`) | Jemasty | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Tulasana_yoga_pose.JPG) |
+| Fetus Pose (`garbhasana`) | Nicholas A. Tonelli | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Flickr_-_Nicholas_T_-_Pretzel.jpg) |
+| Yogic Sleep Pose (`yoganidrasana`) | Mr. Yoga | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Mr-yoga-yogic-sleep-pose.jpg) |
+| Crocodile Pose (`makarasana`) | Satheesan.vn | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Crocodile_pose.JPG) |
+| Half Locust Pose (`ardha-salabhasana`) | Satheesan.vn | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Half-locust_pose.jpg) |
+| Monkey Pose (`hanumanasana`) | lululemon athletica | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hanumanasana_-_Monkey_Pose_-_Side_view.jpg) |
+| Tortoise Pose (`kurmasana`) | Koddem | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kurmasana.jpg) |
+| Revolved Head-to-Knee Pose (`parivrtta-janu-sirsasana`) | ejmc | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/31821378@N00/10980920183) |
+| Side Plank Pose (`vasisthasana`) | Evan-Lovely | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/70797980@N00/2470550220) |
+| Noose Pose (`pasasana`) | gbSk | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/72236921@N00/5010699829) |
+
 ## Body & energy channels (traditional layer + research)
 
 - **`/channels.html`** explains Chinese medicine channels (14 main channels, acupoints) and the yogic subtle body (ida, pingala, sushumna; seven chakras) as two different traditional maps. They are **not** presented as measured anatomy.
@@ -156,14 +186,14 @@ Image credits (first 25 poses):
 `/practice.html` (linked in the main nav on every page) lets users choose a practice style and run a curated sequence with auto-advancing pose slides and a breath timer kept in view on the side.
 
 - **Styles:** Hatha (3 sequences), Vinyasa (2 sequences), Kundalini (1 sequence), Yin (1 sequence), and Restorative (1 sequence). Sequences are curated from existing pose IDs in `src/data/sequences.ts`, and the validator checks every ID, duplicate, and required field.
-- **Kundalini:** no pose in this 50-pose library is sourced or tagged as a Kundalini posture. The Kundalini sequence is an honest breath-led sequence that pairs shared library shapes with a traditional gentle hold (4 in / 2 hold / 6 out). It says plainly that it is not a lineage-specific Kundalini class or kriya, and no pose is relabeled as Kundalini.
+- **Kundalini:** no pose in this 75-pose library is sourced or tagged as a Kundalini posture. The Kundalini sequence is an honest breath-led sequence that pairs shared library shapes with a traditional gentle hold (4 in / 2 hold / 6 out). It says plainly that it is not a lineage-specific Kundalini class or kriya, and no pose is relabeled as Kundalini.
 - **Auto-advance slideshow:** pressing Start runs the breath timer and advances the pose slides by themselves after the selected breaths per pose (default: the sequence's suggested count). Users can set the get-into-pose time (0-15 s), change breaths per pose, or turn auto-advance off. A status line tracks breaths and time left in the current pose and sequence. Pause stops both the timer and auto-advance; Resume continues where it stopped; Previous/Next, dots, swipe, drag, and arrow keys jump manually and reset the timer to the new pose's inhale without losing the running or paused state; Exit practice stops the timer, clears the run, and returns to the picker.
 - **Swipe slides:** each pose is a slide in a horizontal carousel. Users can swipe or drag on touch and mouse, use the Previous/Next buttons, click a dot, or use the left and right arrow keys. Offscreen slides are `inert` and `aria-hidden`, a progress bar shows the current position, and a live region announces pose changes.
 - **Pose content:** every slide reuses that pose's photo or illustration, the energy-center overlay on the photo, a schematic meridian-line diagram with the traditionally linked channels highlighted, the channel chips and acupoint list, the active energy-center list with scores (plus centers scored 0), energy flow, credit, breath cue, suggested stay, modifications, common mistakes, and a link to the full pose card. The meridian diagram and block repeat "Meridians are a traditional model, not a measured anatomical structure" beside the research status and a link to full citations. Energy and channel labels stay **Traditional / symbolic**.
 - **Side breath timer:** the timer follows each slide's own `breathCue` (inhale and exhale seconds), or the sequence's optional `breathPattern` when one is set. Sequence holds are honored: the timer shows a "Hold gently" phase with a steady orb and count and keeps the same hold safety note. The circular orb stays still under reduced motion while the words and count still guide the breath. It offers a link to `/breath.html?in=..&out=..` (with hold params when present). On narrow screens (980 px and below), the compact timer sits above the pose slide in normal flow, so it stays reachable and never covers the slide.
 - **Breath pattern labels:** a sequence-level breath pattern carries **Traditional practice** or **Modern technique** beside its counts. The Kundalini sequence's gentle hold is labeled **Traditional practice**.
 - **Sound cues:** synthesized crystal singing-bowl chimes (Web Audio API, no audio files) mark each breath phase so users can follow when facing away from the screen: a bright bowl for inhale, a soft short bowl for a hold, and a low, long bowl for exhale. A double bell marks a new pose, a two-note chime panned left or right marks a side change, and three rising bowls mark completion. A Sound cues switch and Test chime button sit in the breath timer panel; audio starts only after a user gesture and keeps playing through auto-advance. The switch setting is saved in the browser and persists across pages and reloads. The same cues and controls are on `/breath.html` and `/journey.html`.
-- **Side alternation:** one-sided poses carry `sides: 2` in the pose data (17 poses). The practice player runs the left side first, then sounds the side-change chime and resets the timer for the right side before moving to the next pose. A side indicator on the slide and in the timer panel shows the active side, and a Switch side button changes sides by hand. Centered poses have `sides: 1`.
+- **Side alternation:** one-sided poses carry `sides: 2` in the pose data (28 poses). The practice player runs the left side first, then sounds the side-change chime and resets the timer for the right side before moving to the next pose. A side indicator on the slide and in the timer panel shows the active side, and a Switch side button changes sides by hand. Centered poses have `sides: 1`.
 - **Honesty:** these are educational sequences assembled from the library's own poses. They are not a teacher training, a lineage transmission, or medical treatment. The page repeats the safety notice, mission line, and meridian tradition line.
 - **Open data:** `public/data/sequences.json` exports the sequences, style metadata, optional sequence breath patterns, and the Kundalini note. Pose records include `sides`. The manifest schema version is `1.5.0`.
 
@@ -223,7 +253,7 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - `PLAN.md` — build plan and phases
 - `DATA_MODEL.md` — data contract and rules
 - `RESEARCH.md` — critical research notes, certainty labels, and citations
-- `src/data/` — centers, breath patterns, 50 pose records (`poses/`), channel and acupoint registry (`channels.ts`), traditional pose profiles (`meridianProfiles.ts`), source strings, evidence labels
+- `src/data/` — centers, breath patterns, 75 pose records (`poses/`), channel and acupoint registry (`channels.ts`), traditional pose profiles (`meridianProfiles.ts`), source strings, evidence labels
 - `src/data/researchNotes.md` — citation notes and review rules
 - `src/mission.ts` — shared mission and tradition wording
 - `src/audio.ts` — synthesized crystal singing-bowl sound cues (Web Audio API)
