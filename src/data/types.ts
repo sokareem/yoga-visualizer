@@ -212,3 +212,17 @@ export interface BreathPatternDef {
   physiologyNote?: string;
   sourceRef?: string;
 }
+
+export type SequenceLevel = "beginner" | "mixed" | "intermediate";
+
+// A curated order of existing poses for a guided practice. Sequences use the
+// poses' own breath cues and labels; they are not a new tradition or lineage.
+export interface PracticeSequence {
+  id: string;
+  style: Style;
+  title: string;
+  level: SequenceLevel;
+  summary: string;
+  suggestedBreaths: number; // suggested slow breaths per pose, if comfortable
+  poses: string[]; // pose ids from the 50-pose library
+}

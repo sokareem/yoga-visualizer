@@ -374,6 +374,7 @@ function render(): void {
     <nav class="main-nav" aria-label="Main">
       <a href="/">Pose table</a>
       <a href="/poses.html">Pose cards</a>
+      <a href="/practice.html">Guided practice</a>
       <a href="/journey.html" aria-current="page">Energy journey</a>
       <a href="/breath.html">Breathwork</a>
       <a href="/channels.html">Body &amp; channels</a>

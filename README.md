@@ -67,6 +67,7 @@ cd yoga-visualizer
 npm install
 npm run dev       # http://127.0.0.1:5173/  (table page)
                   # /poses.html (pose cards: photo, energy points, channels, emotions)
+                  # /practice.html (guided practice: sequences, swipe slides, side breath timer)
                   # /journey.html (energy journey)
                   # /breath.html (breathwork visual guide)
                   # /channels.html (body & energy channels: traditions + research)
@@ -149,6 +150,18 @@ Image credits (first 25 poses):
 - **Critical research:** `RESEARCH.md` summarises the evidence and limits: no established anatomy for meridians/nadis/chakras; modest, mostly non-specific acupuncture effects; TCM five emotions as traditional doctrine; yoga's small average effects on anxiety/stress; no evidence for "emotions stored in the hips"; and documented safety cautions (eye pressure in inversions, neck loading, osteoporosis). The channels page has *How to read the labels* with a fourth label: **Not established / unsupported**.
 - **Open data:** `channels.json` exports the 14 channels, acupoints, and research notes; `poses.json` includes the new fields with evidence labels.
 
+## Guided practice sequences
+
+`/practice.html` (linked in the main nav on every page) lets users choose a practice style and follow a curated sequence with a breath timer kept in view.
+
+- **Styles:** Hatha (3 sequences), Vinyasa (2 sequences), Yin (1 sequence), and Restorative (1 sequence). Sequences are curated from existing pose IDs in `src/data/sequences.ts`, and the validator checks every ID, duplicate, and required field.
+- **Kundalini:** no Kundalini-tagged poses exist in this 50-pose library, so the Kundalini tab shows an honest notice and links to the pose cards and Breathwork guide. No pose is relabeled as Kundalini.
+- **Swipe slides:** each pose is a slide in a horizontal carousel. Users can swipe or drag on touch and mouse, use the Previous/Next buttons, click a dot, or use the left and right arrow keys. Offscreen slides are `inert` and `aria-hidden`, a progress bar shows the current position, and a live region announces pose changes.
+- **Pose content:** every slide reuses that pose's photo or illustration, energy center overlay, credit, energy flow, breath cue, suggested hold, active energy points, modifications, common mistakes, and a link to the full pose card. Energy labels stay **Traditional / symbolic**.
+- **Side breath timer:** the timer follows each slide's own `breathCue` (inhale and exhale seconds). It starts again on an inhale when the pose changes, keeps its Start/Pause/Resume and Reset controls, offers a link to `/breath.html?in=..&out=..`, and leaves the circle still under reduced motion while the words and count still guide the breath.
+- **Honesty:** these are educational sequences assembled from the library's own poses. They are not a teacher training, a lineage transmission, or medical treatment. The page repeats the safety notice, mission line, and meridian tradition line.
+- **Open data:** `public/data/sequences.json` exports the sequences, style metadata, and Kundalini notice. The manifest schema version is `1.3.0`.
+
 ## Energy movement (symbolic layer)
 
 Each pose carries an `energyFlow` record: a direction, a short name, and one plain sentence that describes how energy is pictured moving. This supports the app's purpose: helping users understand how energy moves in the body during practice.
@@ -194,8 +207,9 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - `src/meridianDiagram.ts` — schematic body and chakra diagrams (SVG)
 - `src/channels.ts` — Body & channels page (map, nadis/chakras, research cards)
 - `breath.html`, `src/breath.ts` — Breathwork visual guide (pacer, countdown, energy-flow dot, research notes)
+- `practice.html`, `src/practice.ts`, `src/data/sequences.ts` — Guided practice (style tabs, sequences, swipe slides, side breath timer)
 - `src/validation.ts` — schema validator (also checks channel/point rules and image files)
-- `src/export.ts` — open-data JSON export
+- `src/export.ts` — open-data JSON export (poses, channels, sequences, manifest)
 - `src/main.ts` — plain table page
 - `src/gallery.ts` — pose cards page with overlay, channel map, emotions
 - `src/journey.ts` — Energy Journey page (diagram, directions, stages)

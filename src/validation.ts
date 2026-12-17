@@ -1,4 +1,4 @@
-import type { CenterDef, BreathPatternDef, Pose, CenterId } from "./data/types";
+import type { CenterDef, BreathPatternDef, Pose, PracticeSequence, CenterId } from "./data/types";
 import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH } from "./data/channels";
 import { MERIDIAN_PROFILES } from "./data/meridianProfiles";
 
@@ -234,6 +234,40 @@ export function validatePoses(
     if (!seenIds.has(id)) errors.push(`meridianProfiles: profile for unknown pose "${id}"`);
   }
 
+  return errors;
+}
+
+const SEQUENCE_LEVELS = new Set(["beginner", "mixed", "intermediate"]);
+
+// Curated practice sequences must only reference real poses, with no repeats.
+export function validateSequences(poses: Pose[], sequences: PracticeSequence[]): string[] {
+  const errors: string[] = [];
+  const poseIds = new Set(poses.map((p) => p.id));
+  const seen = new Set<string>();
+  for (const seq of sequences) {
+    const tag = seq.id || "(missing id)";
+    if (!nonEmpty(seq.id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(seq.id ?? "")) {
+      errors.push(`sequence ${tag}: id is missing or not kebab-case`);
+    }
+    if (seen.has(seq.id)) errors.push(`sequence ${tag}: duplicate id`);
+    seen.add(seq.id);
+    if (!STYLES.has(seq.style)) errors.push(`sequence ${tag}: invalid style "${seq.style}"`);
+    if (!SEQUENCE_LEVELS.has(seq.level)) errors.push(`sequence ${tag}: invalid level "${seq.level}"`);
+    if (!nonEmpty(seq.title) || !nonEmpty(seq.summary)) errors.push(`sequence ${tag}: missing title or summary`);
+    if (!Number.isInteger(seq.suggestedBreaths) || seq.suggestedBreaths < 1 || seq.suggestedBreaths > 20) {
+      errors.push(`sequence ${tag}: suggestedBreaths must be a whole number from 1 to 20`);
+    }
+    if (!Array.isArray(seq.poses) || seq.poses.length < 2) {
+      errors.push(`sequence ${tag}: needs at least 2 poses`);
+    } else {
+      const seenPoses = new Set<string>();
+      for (const id of seq.poses) {
+        if (!poseIds.has(id)) errors.push(`sequence ${tag}: unknown pose "${id}"`);
+        if (seenPoses.has(id)) errors.push(`sequence ${tag}: duplicate pose "${id}"`);
+        seenPoses.add(id);
+      }
+    }
+  }
   return errors;
 }
 

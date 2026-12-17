@@ -9,6 +9,7 @@ export default defineConfig({
         poses: resolve(__dirname, "poses.html"),
         journey: resolve(__dirname, "journey.html"),
         breath: resolve(__dirname, "breath.html"),
+        practice: resolve(__dirname, "practice.html"),
         channels: resolve(__dirname, "channels.html"),
         quad: resolve(__dirname, "quad.html"),
       },

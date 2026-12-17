@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.2.0",
+  "schemaVersion": "1.3.0",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Yoga Visualizer contributors, with respect to the traditions these practices come from.",
@@ -22,13 +22,15 @@
     "breathPatterns": 4,
     "channels": 14,
     "acupoints": 33,
-    "channelResearchNotes": 10
+    "channelResearchNotes": 10,
+    "sequences": 7
   },
   "files": [
     "poses.json",
     "centers.json",
     "breathPatterns.json",
     "channels.json",
+    "sequences.json",
     "evidence.json"
   ]
 }

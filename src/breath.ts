@@ -273,6 +273,7 @@ function render(): void {
     <nav class="main-nav" aria-label="Main">
       <a href="/">Pose table</a>
       <a href="/poses.html">Pose cards</a>
+      <a href="/practice.html">Guided practice</a>
       <a href="/journey.html">Energy journey</a>
       <a href="/breath.html" aria-current="page">Breathwork</a>
       <a href="/channels.html">Body &amp; channels</a>
@@ -339,6 +340,7 @@ function render(): void {
         </ul>
         <p class="small">
           <a href="/poses.html">Pose cards</a> · <a href="/">Pose table</a> ·
+          <a href="/practice.html">Guided practice</a> ·
           <a href="/journey.html">Energy journey</a> · <a href="/channels.html">Body &amp; channels</a>
         </p>
       </div>

@@ -370,6 +370,36 @@ Rules enforced by `src/validation.ts`:
 - Every opening and traditional emotion has `sourceType: "traditional"` and a non-empty `sourceRef`.
 - `emotions.research` must have a non-empty `text` and `sourceRef`. No pose claims that a study shows it releases a specific emotion.
 - Research items have a certainty label (`well-studied`, `emerging`, `traditional`, `unproven`) and a URL or citation.
-- These fields are exported in `public/data/poses.json`; channels, acupoints, and research items are exported in `public/data/channels.json`. Manifest schema version is `1.2.0`.
+- These fields are exported in `public/data/poses.json`; channels, acupoints, and research items are exported in `public/data/channels.json`. Manifest schema version is `1.3.0`.
 
 Labels: channel and acupoint links are always shown as **Traditional / symbolic**. The app does not claim meridians, nadis, chakras, or emotion release are measured or proven. See `RESEARCH.md` for the critical evidence review and sources.
+
+---
+
+## 10. Practice sequences (guided practice)
+
+`src/data/sequences.ts` defines curated sequences for `/practice.html` and style metadata. Sequences refer to poses by `id` only; slide content always comes from the pose record.
+
+```ts
+export type SequenceLevel = "beginner" | "mixed" | "intermediate";
+
+export interface PracticeSequence {
+  id: string;              // kebab-case, unique
+  style: Style;            // hatha | vinyasa | yin | kundalini | restorative
+  title: string;
+  level: SequenceLevel;
+  summary: string;         // one plain sentence
+  suggestedBreaths: number; // slow breaths per pose (positive integer)
+  poses: string[];         // pose ids, at least 2, no duplicates
+}
+```
+
+Rules enforced by `validateSequences` in `src/validation.ts`:
+- `id` is unique kebab-case; `style` is a valid `Style`; `title`, `summary`, and `level` are valid and non-empty.
+- `suggestedBreaths` is a positive integer; no breath holds or fast breathing are prescribed.
+- `poses` has at least 2 entries, all pose ids exist in the library, and no id repeats within a sequence.
+- Shared rest poses (for example `balasana`, `savasana`) may appear in any style's sequence even when the rest pose does not carry that style tag.
+- Kundalini currently has no tagged poses in the library, so it has no sequences. `STYLE_NOTES.kundalini` and `KUNDALINI_UNAVAILABLE_NOTE` state this plainly on the page.
+- Sequences and style metadata are exported in `public/data/sequences.json`; the manifest lists `sequences.json`, `counts.sequences`, and schema version `1.3.0`.
+
+Labels: sequences are educational flows assembled from the library's own poses. Energy framing on sequence slides stays **Traditional / symbolic**.

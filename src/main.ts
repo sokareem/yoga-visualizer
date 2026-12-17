@@ -242,6 +242,7 @@ function render(): void {
     <nav class="main-nav" aria-label="Main">
       <a href="/" aria-current="page">Pose table</a>
       <a href="/poses.html">Pose cards</a>
+      <a href="/practice.html">Guided practice</a>
       <a href="/journey.html">Energy journey</a>
       <a href="/breath.html">Breathwork</a>
       <a href="/channels.html">Body &amp; channels</a>
@@ -253,6 +254,7 @@ function render(): void {
         ${POSES.length} Hatha poses. Energy points, channel links, and emotions are traditional / symbolic maps, not measurements.
         Physiology effects and research notes are labelled by evidence strength. This page is the plain content table.
         <a href="/poses.html">Pose cards (photo, energy points, channel map, emotions)</a>
+        · <a href="/practice.html">Guided practice sequences</a>
         · <a href="/breath.html">Breathwork visual guide</a>
         · <a href="/channels.html">Body &amp; channels guide</a>
         · <a href="/quad.html">GLSL smoke test</a>

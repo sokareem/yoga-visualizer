@@ -374,6 +374,7 @@ function render(): void {
     <nav class="main-nav" aria-label="Main">
       <a href="/">Pose table</a>
       <a href="/poses.html" aria-current="page">Pose cards</a>
+      <a href="/practice.html">Guided practice</a>
       <a href="/journey.html">Energy journey</a>
       <a href="/breath.html">Breathwork</a>
       <a href="/channels.html">Body &amp; channels</a>
@@ -386,6 +387,7 @@ function render(): void {
         Node size and glow show the traditional activation score for each energy point (chakra); node color is the center's fixed hue.
         Each card also shows a schematic channel map with traditionally linked meridians and acupoints, traditional emotion themes, and a research note.
         <a href="/">Pose table (full details)</a>
+        · <a href="/practice.html">Guided practice sequences</a>
         · <a href="/journey.html">Energy journey</a>
         · <a href="/breath.html">Breathwork visual guide</a>
         · <a href="/channels.html">Body &amp; channels guide and research notes</a>

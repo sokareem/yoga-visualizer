@@ -8,10 +8,11 @@ import { POSES } from "./data/poses";
 import { CENTERS } from "./data/centers";
 import { BREATH_PATTERNS } from "./data/breathPatterns";
 import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH } from "./data/channels";
-import { validatePoses } from "./validation";
+import { PRACTICE_SEQUENCES, KUNDALINI_UNAVAILABLE_NOTE } from "./data/sequences";
+import { validatePoses, validateSequences } from "./validation";
 import { evidenceForCenter, evidenceForEffect, evidenceForSourceRef } from "./data/evidence";
 
-const errors = validatePoses(POSES, CENTERS, BREATH_PATTERNS);
+const errors = [...validatePoses(POSES, CENTERS, BREATH_PATTERNS), ...validateSequences(POSES, PRACTICE_SEQUENCES)];
 if (errors.length > 0) {
   console.error("Export blocked: the pose library does not pass validation.");
   for (const e of errors) console.error(`  - ${e}`);
@@ -77,6 +78,13 @@ writeJson("channels.json", {
   research: CHANNEL_RESEARCH,
 });
 
+writeJson("sequences.json", {
+  license: "CC-BY-4.0",
+  note: "Curated practice sequences made from existing pose ids. They use each pose's breath cue and labels and are not a teacher-training course or a new lineage. No Kundalini sequence is included because no pose is tagged or sourced as Kundalini.",
+  unavailableStyles: { kundalini: KUNDALINI_UNAVAILABLE_NOTE },
+  sequences: PRACTICE_SEQUENCES,
+});
+
 writeJson("poses.json", {
   license: "CC-BY-4.0",
   note: "Energy-center scores, channel links, and traditional emotions are traditional / symbolic. The emotions.research note and physiology effects are research notes. Check sources before reuse.",
@@ -109,7 +117,7 @@ writeJson("poses.json", {
 });
 
 writeJson("manifest.json", {
-  schemaVersion: "1.2.0",
+  schemaVersion: "1.3.0",
   license: "CC-BY-4.0",
   licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
   attribution: credits.attribution,
@@ -122,6 +130,7 @@ writeJson("manifest.json", {
     channels: CHANNELS.length,
     acupoints: ACUPOINTS.length,
     channelResearchNotes: CHANNEL_RESEARCH.length,
+    sequences: PRACTICE_SEQUENCES.length,
   },
-  files: ["poses.json", "centers.json", "breathPatterns.json", "channels.json", "evidence.json"],
+  files: ["poses.json", "centers.json", "breathPatterns.json", "channels.json", "sequences.json", "evidence.json"],
 });
