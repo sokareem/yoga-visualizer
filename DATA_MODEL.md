@@ -420,4 +420,4 @@ Rules enforced by `validateSequences` in `src/validation.ts`:
 - The practice player auto-advances in step with the breath timer, honors sequence holds, allows get-into-pose time and breaths-per-pose settings, and supports pause/resume, previous/next, manual swipe, reset, and exit without desyncing.
 - Sequences, style metadata, optional breath patterns, and the Kundalini note are exported in `public/data/sequences.json`; the manifest lists `sequences.json`, `counts.sequences`, and schema version `1.4.0`.
 
-Labels: sequences are educational flows assembled from the library's own poses. Energy framing on sequence slides stays **Traditional / symbolic**.
+Labels: sequences are educational flows assembled from the library's own poses. Energy framing on sequence slides stays **Traditional / symbolic**. Every practice slide also renders the pose's energy-center overlay on the photo, the schematic meridian-line diagram (`meridianSvg`), channel chips, the acupoint opening list, the active energy-center scores, and the meridian tradition line beside the research status, drawn from the same pose data as the pose cards.

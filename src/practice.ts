@@ -10,6 +10,8 @@ import {
   KUNDALINI_NOTE,
 } from "./data/sequences";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
+import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
+import { meridianSvg, channelChips } from "./meridianDiagram";
 import type {
   BreathPhaseKind,
   CenterId,
@@ -248,9 +250,34 @@ function holdText(phases: PracticePhase[], breaths: number, seq: PracticeSequenc
   return `${breaths} slow breath${breaths === 1 ? "" : "s"} (about ${formatSeconds(totalSec)} with ${source})`;
 }
 
+function renderSlideMeridian(pose: Pose): string {
+  const active = pose.meridianOpenings.map((m) => m.channel);
+  const rows = pose.meridianOpenings
+    .map((mo) => {
+      const ch = CHANNEL_BY_ID.get(mo.channel);
+      const pts = mo.points
+        .map((code) => {
+          const p = ACUPOINT_BY_CODE.get(code);
+          return p ? `<strong>${esc(code)}</strong> ${esc(p.name)}` : esc(code);
+        })
+        .join(", ");
+      return `<li><strong>${esc(ch?.code ?? "")} · ${esc(ch?.name ?? mo.channel)}</strong>: ${pts}
+        <div class="muted">${esc(mo.note)}</div></li>`;
+    })
+    .join("");
+  return `
+    <div class="meridian-box slide-meridian-box">
+      <h3>Meridian lines &amp; acupoints <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+      <div class="channel-chips">${channelChips(active)}</div>
+      <ul class="plain small opening-list">${rows}</ul>
+      <p class="muted small">${esc(MERIDIAN_SHORT_LINE)} Meridian and acupoint links are traditional Chinese medicine maps, not measurements. Research status: no high-quality study shows meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019). This app gives no needling or acupressure instructions. <a href="/channels.html#research-findings">Read the channel map and cited research</a>.</p>
+    </div>`;
+}
+
 function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequence): string {
   const pat = patternById.get(pose.breathCue.pattern);
   const effPhases = phasesForPose(pose);
+  const activeChannels = pose.meridianOpenings.map((m) => m.channel);
   const seqLine = seq.breathPattern
     ? `<p class="small"><strong>Sequence breath pattern:</strong> ${esc(seq.breathPattern.name)} · ${summaryFromPhases(seq.breathPattern.phases)} ${breathLabelBadge(seq.breathPattern.label)}. ${esc(seq.breathPattern.description)}</p>`
     : "";
@@ -264,17 +291,29 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
       </li>`;
     })
     .join("");
+  const missingCenters = CENTERS.filter((c) => !pose.energyCenters.some((ec) => ec.center === c.id));
+  const missingNote = missingCenters.length
+    ? `<p class="muted small">Not active (score 0): ${missingCenters.map((c) => esc(c.english)).join(", ")}</p>`
+    : "";
 
   return `
     <article class="pose-slide" data-index="${index}" aria-roledescription="slide" aria-label="${index + 1} of ${total}: ${esc(pose.names.english)}">
       <div class="slide-grid">
-        <figure class="slide-figure">
-          <div class="pose-visual">
-            <img class="pose-photo" src="${esc(pose.image.src)}" alt="${esc(pose.image.alt)}" draggable="false" />
-            <svg class="overlay" role="img" aria-label="Energy center overlay for ${esc(pose.names.english)}"></svg>
-          </div>
-          <figcaption class="photo-credit">${renderCredit(pose)}</figcaption>
-        </figure>
+        <div class="slide-visuals">
+          <figure class="slide-figure">
+            <div class="pose-visual">
+              <img class="pose-photo" src="${esc(pose.image.src)}" alt="${esc(pose.image.alt)}" draggable="false" />
+              <svg class="overlay" role="img" aria-label="Energy center overlay for ${esc(pose.names.english)}"></svg>
+            </div>
+            <figcaption class="photo-credit">${renderCredit(pose)}</figcaption>
+            <p class="muted small slide-diagram-caption"><strong>Energy centers on the pose</strong> <span class="badge badge-traditional">Traditional / symbolic</span> Node size and color show each center's traditional activation score; dashed rings are centers scored 0.</p>
+          </figure>
+          <figure class="slide-meridian-figure">
+            <p class="slide-figure-title"><strong>Meridian lines</strong> <span class="badge badge-traditional">Traditional / symbolic</span></p>
+            ${meridianSvg(activeChannels)}
+            <figcaption class="muted small">Schematic front and back map. Highlighted lines are channels traditionally linked with this pose. ${esc(MERIDIAN_SHORT_LINE)}</figcaption>
+          </figure>
+        </div>
         <div class="slide-body">
           <div class="pose-head">
             <h2>${esc(pose.names.english)} <span class="sanskrit">${esc(pose.names.sanskrit)}</span></h2>
@@ -290,8 +329,10 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
           <p class="small"><strong>Breath cue:</strong> ${esc(pat?.name ?? pose.breathCue.pattern)} · ${pose.breathCue.inhaleSeconds}s in / ${pose.breathCue.exhaleSeconds}s out. ${esc(pose.breathCue.instruction)}</p>
           ${seqLine}
           <p class="small"><strong>Suggested stay:</strong> ${esc(holdText(effPhases, seq.suggestedBreaths, seq))}, if comfortable. Press Start to let the pose advance with the breath, or swipe or press Next at any time.</p>
-          <h3>Active energy points <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+          <h3>Energy centers <span class="badge badge-traditional">Traditional / symbolic</span></h3>
           <ul class="centers">${centers}</ul>
+          ${missingNote}
+          ${renderSlideMeridian(pose)}
           <h3>Modifications</h3>
           <ul class="plain small modifications-list">${pose.modifications.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
           <details class="small slide-details">
