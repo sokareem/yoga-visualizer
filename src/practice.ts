@@ -1312,6 +1312,7 @@ function render(): void {
       <a href="/">Pose table</a>
       <a href="/poses.html">Pose cards</a>
       <a href="/practice.html" aria-current="page">Guided practice</a>
+      <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
       <a href="/breath.html">Breathwork</a>
       <a href="/channels.html">Body &amp; channels</a>
@@ -1323,8 +1324,9 @@ function render(): void {
         Pick a practice style and a sequence, then press Start. The breath timer stays on the side and
         follows each pose's breath cue, or the sequence breath pattern when one is set. Pose cards advance
         on their own after the breath count; you can set the get-into-pose time and breaths per pose, pause
-        or resume at any time, or swipe and use Previous/Next by hand. Crystal bowl chimes mark each breath
+        or resume at any time, or swipe and use Previous/Next by hand.         Crystal bowl chimes mark each breath
         phase, pose change, and side change. One-sided poses alternate left and right so you cover both sides.
+        For a seated session with no poses, open <a href="/meditation.html">Guided meditation</a>.
         Breathe at your own pace.
       </p>
     </header>

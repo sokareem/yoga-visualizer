@@ -432,6 +432,9 @@ button:disabled { opacity: 0.6; cursor: default; }
 .preset-counts { font-size: 11px; opacity: .82; font-variant-numeric: tabular-nums; }
 .pattern-row button[aria-pressed="true"] { background: #e9e4fb; border-color: #6b5fc9; font-weight: 700; }
 .pattern-note { min-height: 2.8em; margin: 4px 0 8px; max-width: 52ch; }
+.meditation-duration { margin: 6px 0 2px; }
+.meditation-progress { width: min(360px, 100%); margin: 8px auto 2px; }
+.meditation-stats { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .pacer-orb.is-hold {
   background: radial-gradient(circle at 32% 28%, #f1eefb, #c7bde6 62%, #9b8fc9);
   border-color: #6b5fc9;

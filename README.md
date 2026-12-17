@@ -68,6 +68,7 @@ npm install
 npm run dev       # http://127.0.0.1:5173/  (table page)
                   # /poses.html (pose cards: photo, energy points, channels, emotions)
                   # /practice.html (guided practice: sequences, swipe slides, side breath timer)
+                  # /meditation.html (guided meditation: seated breath timer, no poses)
                   # /journey.html (energy journey)
                   # /breath.html (breathwork and pranayama visual guide)
                   # /channels.html (body & energy channels: traditions + research)
@@ -166,6 +167,15 @@ Image credits (first 25 poses):
 - **Honesty:** these are educational sequences assembled from the library's own poses. They are not a teacher training, a lineage transmission, or medical treatment. The page repeats the safety notice, mission line, and meridian tradition line.
 - **Open data:** `public/data/sequences.json` exports the sequences, style metadata, optional sequence breath patterns, and the Kundalini note. Pose records include `sides`. The manifest schema version is `1.5.0`.
 
+## Guided meditation
+
+`/meditation.html` (linked in the main nav on every page) is a short seated session with no poses. Users sit or lie down and follow the breath timer and crystal bowl cues.
+
+- **Session:** choose 1, 3, or 5 minutes. The default is a 3-minute session (15 breaths) with a gentle traditional rhythm of 4 in / 2 hold / 6 out. Users can also open it with `?minutes=1`, `?minutes=3`, or `?minutes=5`.
+- **Timer and cues:** the circle grows on the inhale, holds steady, and softens on the exhale, with phase words, a countdown, breaths completed, and time left. Crystal bowl cues mark inhale, hold, and exhale, and three rising bowls mark completion. A Sound cues switch and Test chime button use the same saved preference as the other pages.
+- **Controls and safety:** Start, Pause, Resume, Restart, and Reset. The session repeats the safety notice, says holds are optional, and tells users to breathe at their own pace. Reduced motion keeps the circle still while words, count, and chimes still guide.
+- **Tradition and research:** the page shows the mission line, the symbolic energy-and-breath note with **Traditional / symbolic** label, the verbatim meridian line with the research finding beside it and a link to cited sources, and the slow-breathing research panel.
+
 ## Energy movement (symbolic layer)
 
 Each pose carries an `energyFlow` record: a direction, a short name, and one plain sentence that describes how energy is pictured moving. This supports the app's purpose: helping users understand how energy moves in the body during practice.
@@ -218,6 +228,7 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - `src/meridianDiagram.ts` — schematic body and chakra diagrams (SVG)
 - `src/channels.ts` — Body & channels page (map, nadis/chakras, research cards)
 - `breath.html`, `src/breath.ts` — Breathwork and pranayama visual guide (pacer with gentle holds, pranayama presets and guide cards, countdown, energy-flow dot, research notes)
+- `meditation.html`, `src/meditation.ts` — Guided meditation (seated breath timer, no poses, bowl cues, session progress, research notes)
 - `practice.html`, `src/practice.ts`, `src/data/sequences.ts` — Guided practice (style tabs, sequences, swipe slides, side breath timer)
 - `src/validation.ts` — schema validator (also checks channel/point rules and image files)
 - `src/export.ts` — open-data JSON export (poses, channels, sequences, manifest)

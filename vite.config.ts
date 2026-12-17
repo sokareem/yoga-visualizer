@@ -10,6 +10,7 @@ export default defineConfig({
         journey: resolve(__dirname, "journey.html"),
         breath: resolve(__dirname, "breath.html"),
         practice: resolve(__dirname, "practice.html"),
+        meditation: resolve(__dirname, "meditation.html"),
         channels: resolve(__dirname, "channels.html"),
         quad: resolve(__dirname, "quad.html"),
       },
