@@ -397,6 +397,11 @@ function render(): void {
         The energy layer is traditional and symbolic, not measured. Each node uses the same
         <code>energyCenters</code> score as the data. The photo can later be swapped for a skeleton without changing the overlay.
       </p>
+      <p class="muted small">
+        <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Current evidence: no high-quality study shows meridians or
+        acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019).
+        <a href="/channels.html#research-findings">Read the cited research notes</a>.
+      </p>
     </header>
     <section class="safety compact" role="note" aria-label="Safety notice">
       <p><strong>Educational tool only — not medical advice.</strong> Stop if you feel pain, dizziness, chest pressure, or numbness.

@@ -1,7 +1,7 @@
 import "./styles.css";
 import { POSES } from "./data/poses";
 import { CENTERS } from "./data/centers";
-import { MISSION } from "./mission";
+import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import type { EnergyFlowDirection, Pose } from "./data/types";
 
 const esc = (s: string): string =>
@@ -399,6 +399,19 @@ function render(): void {
         from the base (Root) to the crown (Crown). Traditional maps describe energy moving along this channel in
         different ways: grounding down, rising up, expanding out, centering in, circulating with the breath, and resting still.
         These are inherited symbols from Indian yogic traditions. They are not measurements of the body.
+      </p>
+    </section>
+
+    <section class="panel channel-panel" aria-label="Meridian tradition and research">
+      <h2>Meridians: tradition and research <span class="badge badge-traditional">Traditional / symbolic</span></h2>
+      <p>
+        <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> They come from Chinese medicine. We show them as symbolic maps
+        and place current research findings beside them.
+      </p>
+      <p class="muted small">
+        Current evidence: no high-quality study shows meridians or acupoints as discrete anatomical structures
+        (Ahn et al. 2008; NCCIH 2019).
+        <a href="/channels.html#research-findings">Read the cited research notes in the Body &amp; channels guide</a>.
       </p>
     </section>
 

@@ -171,7 +171,7 @@ function renderLegend(): string {
     <section class="panel" aria-label="Legend">
       <div>
         <h2>Seven energy points (chakras)</h2>
-        <p class="muted small">Traditional and symbolic. Not measured. Scores come from classical Hatha teaching. Channel links and emotions are also traditional maps. <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> <a href="/channels.html">Read the channel and research guide</a>.</p>
+        <p class="muted small">Traditional and symbolic. Not measured. Scores come from classical Hatha teaching. Channel links and emotions are also traditional maps. <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Current evidence: no high-quality study shows meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019). <a href="/channels.html#research-findings">Read the cited research notes</a>.</p>
         <ul class="plain legend-list">${centers}</ul>
       </div>
       <div>
