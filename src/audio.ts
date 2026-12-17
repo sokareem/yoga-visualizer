@@ -16,8 +16,22 @@ export type BowlCue =
   | "complete"
   | "test";
 
+const STORAGE_KEY = "yoga-visualizer:sound-cues";
+
+function loadSoundPreference(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "off") return false;
+    if (stored === "on") return true;
+  } catch {
+    // Storage can be blocked; default to sound on.
+  }
+  return true;
+}
+
 let ctx: AudioContext | null = null;
-let soundOn = true;
+let soundOn = loadSoundPreference();
 
 function getCtx(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -39,6 +53,12 @@ export function unlockAudio(): void {
 
 export function setSoundEnabled(on: boolean): void {
   soundOn = on;
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, on ? "on" : "off");
+  } catch {
+    // Storage can be blocked; the switch still works for this page.
+  }
 }
 
 export function isSoundEnabled(): boolean {

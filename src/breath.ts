@@ -2,7 +2,7 @@ import "./styles.css";
 import { CENTERS } from "./data/centers";
 import { SLOW_BREATHING_AUTONOMIC, SLOW_BREATHING_PHYSIOLOGY } from "./data/sources";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
-import { playCue, setSoundEnabled, unlockAudio } from "./audio";
+import { isSoundEnabled, playCue, setSoundEnabled, unlockAudio } from "./audio";
 
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -322,7 +322,7 @@ let playing = false;
 let elapsedMs = 0;
 let lastNow = performance.now();
 let lastLive = "";
-let soundOn = true;
+let soundOn = isSoundEnabled();
 let lastAudioKey = "";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -650,7 +650,7 @@ function render(): void {
           <button type="button" id="breath-reset">Reset</button>
         </div>
         <div class="sound-row">
-          <label class="sound-toggle"><input type="checkbox" id="breath-sound-toggle" checked /> <span>Sound cues</span></label>
+          <label class="sound-toggle"><input type="checkbox" id="breath-sound-toggle"${soundOn ? " checked" : ""} /> <span>Sound cues</span></label>
           <button type="button" id="breath-sound-test" class="small-btn">Test chime</button>
         </div>
         <p class="muted small sound-legend">Crystal bowl chimes: Breathe in = bright bowl · Hold = soft short bowl · Breathe out = low, long bowl. Turn Sound cues off to mute.</p>

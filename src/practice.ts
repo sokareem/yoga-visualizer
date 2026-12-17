@@ -12,7 +12,7 @@ import {
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { meridianSvg, channelChips } from "./meridianDiagram";
-import { playCue, setSoundEnabled, unlockAudio } from "./audio";
+import { isSoundEnabled, playCue, setSoundEnabled, unlockAudio } from "./audio";
 import type {
   BreathPhaseKind,
   CenterId,
@@ -364,7 +364,7 @@ let activeSequence: PracticeSequence | null = null;
 let slidePoses: Pose[] = [];
 let slideIndex = 0;
 let currentSide: "left" | "right" = "left";
-let soundOn = true;
+let soundOn = isSoundEnabled();
 let lastPhaseKey = "";
 
 // Auto-advance slideshow settings.

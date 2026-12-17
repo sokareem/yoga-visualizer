@@ -2,6 +2,7 @@ import "./styles.css";
 import { POSES } from "./data/poses";
 import { CENTERS } from "./data/centers";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
+import { isSoundEnabled, playCue, setSoundEnabled, unlockAudio } from "./audio";
 import type { EnergyFlowDirection, Pose } from "./data/types";
 
 const esc = (s: string): string =>
@@ -175,8 +176,23 @@ let playing = true;
 let elapsedMs = 0;
 let lastNow = performance.now();
 let flowDots: SVGCircleElement[] = [];
+let soundOn = isSoundEnabled();
+let lastAudioKey = "";
+let audioReady = false;
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function journeyPhaseKey(): string {
+  const cycle = (inhaleSec + exhaleSec) * 1000;
+  const p = cycle > 0 ? elapsedMs % cycle : 0;
+  return `${p < inhaleSec * 1000 ? "inhale" : "exhale"}|${inhaleSec}|${exhaleSec}`;
+}
+
+function unlockJourneyAudio(): void {
+  unlockAudio();
+  audioReady = true;
+  lastAudioKey = "";
+}
 
 function dotsForDirection(dir: EnergyFlowDirection): number {
   return dir === "expanding" || dir === "centering" ? 2 : 1;
@@ -236,6 +252,14 @@ function frame(elapsed: number): void {
   const phaseEl = document.getElementById("phase");
   if (phaseEl && phaseEl.textContent !== phaseText) phaseEl.textContent = phaseText;
 
+  if (playing && audioReady && soundOn && !reduced.matches) {
+    const key = `${isInhale ? "inhale" : "exhale"}|${inhaleSec}|${exhaleSec}`;
+    if (key !== lastAudioKey) {
+      lastAudioKey = key;
+      playCue(isInhale ? "inhale" : "exhale");
+    }
+  }
+
   const dir = currentDir;
   const d = flowDots;
   if (d.length === 0) return;
@@ -284,7 +308,10 @@ function updateReducedUi(): void {
   const phaseEl = document.getElementById("phase");
   if (phaseEl && reduced.matches) phaseEl.textContent = "Static view";
   updatePlayUi();
-  if (reduced.matches) applyStaticFrame(currentDir);
+  if (reduced.matches) {
+    lastAudioKey = "";
+    applyStaticFrame(currentDir);
+  }
 }
 
 function updateDirectionUi(): void {
@@ -322,6 +349,7 @@ function updatePaceUi(): void {
 function selectDirection(dir: EnergyFlowDirection): void {
   currentDir = dir;
   elapsedMs = 0;
+  lastAudioKey = "";
   rebuildDots(dir);
   updateDirectionUi();
   updatePaceUi();
@@ -430,6 +458,11 @@ function render(): void {
             <button type="button" data-pace="4-4" aria-pressed="false">Even: 4 in / 4 out</button>
           </div>
         </div>
+        <div class="sound-row">
+          <label class="sound-toggle"><input type="checkbox" id="journey-sound-toggle"${soundOn ? " checked" : ""} /> <span>Sound cues</span></label>
+          <button type="button" id="journey-sound-test" class="small-btn">Test chime</button>
+        </div>
+        <p class="muted small sound-legend">Crystal bowl chimes: Breathe in = bright bowl · Breathe out = low, long bowl. Turn Sound cues off to mute.</p>
         <p class="muted small" id="reduced-note" hidden>
           Static view: reduced motion is on. The gold dots rest in place and the text below explains each movement.
         </p>
@@ -468,7 +501,10 @@ function render(): void {
   buildDiagramBase(svg);
 
   document.querySelectorAll<HTMLButtonElement>("[data-direction]").forEach((b) => {
-    b.addEventListener("click", () => selectDirection(b.dataset.direction as EnergyFlowDirection));
+    b.addEventListener("click", () => {
+      if (playing && soundOn && !reduced.matches) unlockJourneyAudio();
+      selectDirection(b.dataset.direction as EnergyFlowDirection);
+    });
   });
   document.querySelectorAll<HTMLButtonElement>("[data-pace]").forEach((b) => {
     b.addEventListener("click", () => {
@@ -476,6 +512,8 @@ function render(): void {
       inhaleSec = i;
       exhaleSec = e;
       elapsedMs = 0;
+      lastAudioKey = "";
+      if (playing && soundOn && !reduced.matches) unlockJourneyAudio();
       updatePaceUi();
       if (reduced.matches) applyStaticFrame(currentDir);
     });
@@ -483,16 +521,49 @@ function render(): void {
   const playBtn = document.getElementById("toggle-play") as HTMLButtonElement;
   playBtn.addEventListener("click", () => {
     playing = !playing;
+    if (playing) {
+      lastNow = performance.now();
+      if (soundOn && !reduced.matches) unlockJourneyAudio();
+    } else {
+      lastAudioKey = "";
+    }
     updatePlayUi();
   });
-  document.getElementById("prev-stage")!.addEventListener("click", () => setActiveStage(activeStage - 1));
-  document.getElementById("next-stage")!.addEventListener("click", () => setActiveStage(activeStage + 1));
+  document.getElementById("prev-stage")!.addEventListener("click", () => {
+    if (playing && soundOn && !reduced.matches) unlockJourneyAudio();
+    setActiveStage(activeStage - 1);
+  });
+  document.getElementById("next-stage")!.addEventListener("click", () => {
+    if (playing && soundOn && !reduced.matches) unlockJourneyAudio();
+    setActiveStage(activeStage + 1);
+  });
   document.querySelectorAll<HTMLElement>(".stage-card").forEach((el, i) => {
     el.addEventListener("click", (ev) => {
       // Let pose links work normally.
       if ((ev.target as HTMLElement).closest("a")) return;
+      if (playing && soundOn && !reduced.matches) unlockJourneyAudio();
       setActiveStage(i);
     });
+  });
+
+  const soundToggle = document.getElementById("journey-sound-toggle") as HTMLInputElement | null;
+  if (soundToggle) {
+    soundToggle.checked = soundOn;
+    soundToggle.addEventListener("change", () => {
+      soundOn = soundToggle.checked;
+      setSoundEnabled(soundOn);
+      if (soundOn) {
+        unlockJourneyAudio();
+      } else {
+        lastAudioKey = "";
+      }
+    });
+  }
+  document.getElementById("journey-sound-test")?.addEventListener("click", () => {
+    if (!soundOn) return;
+    unlockJourneyAudio();
+    playCue("test");
+    lastAudioKey = journeyPhaseKey();
   });
 
   reduced.addEventListener("change", () => {
