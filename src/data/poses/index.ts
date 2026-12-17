@@ -15,10 +15,33 @@ const BASE_POSES: PoseBase[] = [
   ...EXTENSION_POSES,
 ];
 
+// Poses that are practiced on the left and right sides. All other poses are
+// centered shapes (sides = 1). The practice player alternates sides for these.
+const TWO_SIDED_POSES = new Set([
+  "virabhadrasana-i",
+  "virabhadrasana-ii",
+  "vrksasana",
+  "trikonasana",
+  "virabhadrasana-iii",
+  "anjaneyasana",
+  "garudasana",
+  "supta-matsyendrasana",
+  "ardha-matsyendrasana",
+  "ardha-chandrasana",
+  "parivrtta-trikonasana",
+  "parsvakonasana",
+  "natarajasana",
+  "parivrtta-baddha-parsvakonasana",
+  "eka-pada-rajakapotasana",
+  "janu-sirsasana",
+  "gomukhasana",
+]);
+
 const attach = (pose: PoseBase): Pose => {
   const profile = MERIDIAN_PROFILES[pose.id];
   if (!profile) throw new Error(`Missing meridian profile for pose "${pose.id}"`);
-  return { ...pose, ...profile };
+  const sides = pose.sides ?? (TWO_SIDED_POSES.has(pose.id) ? 2 : 1);
+  return { ...pose, sides, ...profile };
 };
 
 export const POSES: Pose[] = BASE_POSES.map(attach);

@@ -189,6 +189,8 @@ export interface PoseBase {
   names: PoseNames;
   styles: Style[];
   difficulty: Difficulty;
+  /** 2 = practice on the left and right sides (default 1 = one centered shape). */
+  sides?: 1 | 2;
   benefits: string[];
   commonMistakes: string[];
   modifications: string[];

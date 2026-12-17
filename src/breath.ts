@@ -2,6 +2,7 @@ import "./styles.css";
 import { CENTERS } from "./data/centers";
 import { SLOW_BREATHING_AUTONOMIC, SLOW_BREATHING_PHYSIOLOGY } from "./data/sources";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
+import { playCue, setSoundEnabled, unlockAudio } from "./audio";
 
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -321,6 +322,8 @@ let playing = false;
 let elapsedMs = 0;
 let lastNow = performance.now();
 let lastLive = "";
+let soundOn = true;
+let lastAudioKey = "";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -420,6 +423,7 @@ interface PhaseInfo {
   elapsedMs: number;
   durationMs: number;
   progress: number;
+  index: number;
 }
 
 function cycleMs(): number {
@@ -430,10 +434,17 @@ function phaseInfo(): PhaseInfo {
   const total = cycleMs();
   const p = total > 0 ? elapsedMs % total : 0;
   let acc = 0;
-  for (const phase of current.phases) {
+  for (let i = 0; i < current.phases.length; i++) {
+    const phase = current.phases[i];
     const dur = phase.seconds * 1000;
     if (p < acc + dur) {
-      return { phase, elapsedMs: p - acc, durationMs: dur, progress: dur > 0 ? (p - acc) / dur : 1 };
+      return {
+        phase,
+        elapsedMs: p - acc,
+        durationMs: dur,
+        progress: dur > 0 ? (p - acc) / dur : 1,
+        index: i,
+      };
     }
     acc += dur;
   }
@@ -443,7 +454,21 @@ function phaseInfo(): PhaseInfo {
     elapsedMs: last.seconds * 1000,
     durationMs: last.seconds * 1000,
     progress: 1,
+    index: current.phases.length - 1,
   };
+}
+
+function breathAudioKey(info: PhaseInfo): string {
+  return `${current.id}|${info.index}|${info.phase.kind}|${info.phase.label}`;
+}
+
+function maybePlayBreathCue(): void {
+  if (!playing) return;
+  const info = phaseInfo();
+  const key = breathAudioKey(info);
+  if (key === lastAudioKey) return;
+  lastAudioKey = key;
+  playCue(info.phase.kind);
 }
 
 function setText(id: string, text: string): void {
@@ -532,6 +557,7 @@ function resetGuide(): void {
   elapsedMs = 0;
   lastNow = performance.now();
   lastLive = "";
+  lastAudioKey = "";
   updatePlayUi();
   updateFrame();
 }
@@ -592,8 +618,8 @@ function render(): void {
       <p class="muted">
         Follow the circle: it grows as you breathe in, holds steady during a gentle hold, and softens as you
         breathe out. The words and the count guide you, so you can match only as much as feels comfortable.
-        The slow paces use no holds. The pranayama practices add short, optional holds and traditional techniques.
-        No fast breathing.
+        Crystal bowl chimes mark each phase, so you can follow with your eyes closed. The slow paces use no
+        holds. The pranayama practices add short, optional holds and traditional techniques. No fast breathing.
       </p>
     </header>
 
@@ -623,6 +649,11 @@ function render(): void {
           <button type="button" id="breath-toggle">Start</button>
           <button type="button" id="breath-reset">Reset</button>
         </div>
+        <div class="sound-row">
+          <label class="sound-toggle"><input type="checkbox" id="breath-sound-toggle" checked /> <span>Sound cues</span></label>
+          <button type="button" id="breath-sound-test" class="small-btn">Test chime</button>
+        </div>
+        <p class="muted small sound-legend">Crystal bowl chimes: Breathe in = bright bowl · Hold = soft short bowl · Breathe out = low, long bowl. Turn Sound cues off to mute.</p>
         <p id="breath-hint" class="breath-hint">Press Start when you are ready. Breathe at your own pace.</p>
         <p id="breath-live" class="sr-only" aria-live="polite"></p>
         <p id="reduced-note" class="muted small" hidden>
@@ -647,6 +678,7 @@ function render(): void {
         <ul class="plain small">
           <li>Breathe at your own pace. Matching the circle is optional.</li>
           <li>Follow only the words or the count if the moving circle distracts you.</li>
+          <li>Listen for the chimes: bright bowl for breathe in, soft short bowl for a hold, low long bowl for breathe out.</li>
           <li>Choose a shorter no-hold pace (Gentle 3 in / 5 out) if holds feel hard.</li>
           <li>Holds are optional. Breathe out or in sooner, or choose a no-hold pace, if you feel strain or discomfort. Never force a breath.</li>
           <li>Press Pause at any time and return to normal breathing if you feel uncomfortable.</li>
@@ -747,12 +779,41 @@ function render(): void {
       elapsedMs = 0;
     }
     playing = !playing;
-    if (playing) lastNow = performance.now();
+    if (playing) {
+      lastNow = performance.now();
+      lastAudioKey = "";
+      if (soundOn) {
+        unlockAudio();
+        const info = phaseInfo();
+        playCue(info.phase.kind);
+        lastAudioKey = breathAudioKey(info);
+      }
+    } else {
+      lastAudioKey = "";
+    }
     updatePlayUi();
     updateFrame();
   });
 
   document.getElementById("breath-reset")!.addEventListener("click", resetGuide);
+
+  const soundToggle = document.getElementById("breath-sound-toggle") as HTMLInputElement | null;
+  if (soundToggle) {
+    soundToggle.checked = soundOn;
+    soundToggle.addEventListener("change", () => {
+      soundOn = soundToggle.checked;
+      setSoundEnabled(soundOn);
+      if (soundOn) {
+        unlockAudio();
+        lastAudioKey = "";
+      }
+    });
+  }
+  document.getElementById("breath-sound-test")?.addEventListener("click", () => {
+    if (!soundOn) return;
+    unlockAudio();
+    playCue("test");
+  });
 
   reduced.addEventListener("change", () => {
     updateReducedNote();
@@ -766,6 +827,7 @@ function render(): void {
     const dt = Math.min(now - lastNow, 100);
     lastNow = now;
     if (playing) elapsedMs += dt;
+    maybePlayBreathCue();
     updateFrame();
     requestAnimationFrame(loop);
   });

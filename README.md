@@ -17,7 +17,7 @@ An open, non-commercial educational tool. It shows how yoga poses and breath pat
 - **Different bodies and levels.** Every pose has modifications, including seated, supported, and lower-effort options. The original 25 starter poses are beginner level. The 25 added poses include beginner, intermediate, and advanced shapes, each with modifications.
 - **Open data.** The pose library exports to plain JSON under `public/data/` with `npm run export`. Any researcher can reuse it under **CC BY 4.0** (credit required). Code is MIT licensed. See `LICENSE`.
 
-Reduced motion is supported on every page. Planned for later: a high-contrast option and audio cues for guided breath.
+Reduced motion is supported on every page. Crystal bowl sound cues are available for guided breath and practice. Planned for later: a high-contrast option.
 
 ### 2. Clear safety stance
 
@@ -161,8 +161,10 @@ Image credits (first 25 poses):
 - **Pose content:** every slide reuses that pose's photo or illustration, the energy-center overlay on the photo, a schematic meridian-line diagram with the traditionally linked channels highlighted, the channel chips and acupoint list, the active energy-center list with scores (plus centers scored 0), energy flow, credit, breath cue, suggested stay, modifications, common mistakes, and a link to the full pose card. The meridian diagram and block repeat "Meridians are a traditional model, not a measured anatomical structure" beside the research status and a link to full citations. Energy and channel labels stay **Traditional / symbolic**.
 - **Side breath timer:** the timer follows each slide's own `breathCue` (inhale and exhale seconds), or the sequence's optional `breathPattern` when one is set. Sequence holds are honored: the timer shows a "Hold gently" phase with a steady orb and count and keeps the same hold safety note. The circular orb stays still under reduced motion while the words and count still guide the breath. It offers a link to `/breath.html?in=..&out=..` (with hold params when present). On narrow screens (980 px and below), the compact timer sits above the pose slide in normal flow, so it stays reachable and never covers the slide.
 - **Breath pattern labels:** a sequence-level breath pattern carries **Traditional practice** or **Modern technique** beside its counts. The Kundalini sequence's gentle hold is labeled **Traditional practice**.
+- **Sound cues:** synthesized crystal singing-bowl chimes (Web Audio API, no audio files) mark each breath phase so users can follow when facing away from the screen: a bright bowl for inhale, a soft short bowl for a hold, and a low, long bowl for exhale. A double bell marks a new pose, a two-note chime panned left or right marks a side change, and three rising bowls mark completion. A Sound cues switch and Test chime button sit in the breath timer panel; audio starts only after a user gesture. The same cues and controls are on `/breath.html`.
+- **Side alternation:** one-sided poses carry `sides: 2` in the pose data (17 poses). The practice player runs the left side first, then sounds the side-change chime and resets the timer for the right side before moving to the next pose. A side indicator on the slide and in the timer panel shows the active side, and a Switch side button changes sides by hand. Centered poses have `sides: 1`.
 - **Honesty:** these are educational sequences assembled from the library's own poses. They are not a teacher training, a lineage transmission, or medical treatment. The page repeats the safety notice, mission line, and meridian tradition line.
-- **Open data:** `public/data/sequences.json` exports the sequences, style metadata, optional sequence breath patterns, and the Kundalini note. The manifest schema version is `1.4.0`.
+- **Open data:** `public/data/sequences.json` exports the sequences, style metadata, optional sequence breath patterns, and the Kundalini note. Pose records include `sides`. The manifest schema version is `1.5.0`.
 
 ## Energy movement (symbolic layer)
 
@@ -194,6 +196,7 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - **Paces:** four no-hold paces - Calm 4 in / 6 out (about 6 breaths a minute), Gentle 3 in / 5 out, Even 4 in / 4 out, and Long exhale 4 in / 8 out. Pose cards and the pose table link to the guide with that pose's own counts, for example `/breath.html?in=4&out=6`.
 - **Pranayama practices:** Nadi Shodhana (alternate nostril, 4 in / 2 hold / 6 out each side), Ujjayi (ocean breath), Dirga (three-part breath), Bhramari (humming), a gentle 2-second hold after the inhale (antar kumbhaka), and modern Box breathing (4-4-4-4). Traditional practices carry the **Traditional practice** label; Box breathing is labelled **Modern technique** because it is not classical pranayama.
 - **Breath holds:** holds are optional, short (2-4 seconds), and never forced. The timer shows a pause phase with words and a count, keeps the circle steady, and rests the symbolic energy dot. A hold safety note says to skip holds and choose a no-hold pace if holds feel uncomfortable, and lists who should talk to a doctor first.
+- **Sound cues:** synthesized crystal singing-bowl chimes mark each phase (bright bowl for inhale, soft short bowl for hold, low long bowl for exhale), with a Sound cues switch and Test chime button. Audio starts only after a user gesture.
 - **Control and safety:** Start, Pause, Resume, and Reset buttons. No fast breathing. The guide states that matching is optional, that holds are optional, and to stop and return to normal breathing if uncomfortable.
 - **Energy next to the breath:** a small schematic body with seven centers shows a gold dot rising on the inhale, resting at the crown during a hold, and settling on the exhale. It carries the **Traditional / symbolic** label and says it is not a measured finding.
 - **Reduced motion:** the circle and dot rest still, with a visible note. The words and count still guide each phase.
@@ -210,6 +213,7 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - `src/data/` — centers, breath patterns, 50 pose records (`poses/`), channel and acupoint registry (`channels.ts`), traditional pose profiles (`meridianProfiles.ts`), source strings, evidence labels
 - `src/data/researchNotes.md` — citation notes and review rules
 - `src/mission.ts` — shared mission and tradition wording
+- `src/audio.ts` — synthesized crystal singing-bowl sound cues (Web Audio API)
 - `src/meridianDiagram.ts` — schematic body and chakra diagrams (SVG)
 - `src/channels.ts` — Body & channels page (map, nadis/chakras, research cards)
 - `breath.html`, `src/breath.ts` — Breathwork and pranayama visual guide (pacer with gentle holds, pranayama presets and guide cards, countdown, energy-flow dot, research notes)

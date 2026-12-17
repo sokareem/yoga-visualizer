@@ -83,6 +83,9 @@ export function validatePoses(
     }
 
     if (!DIFFICULTIES.has(pose.difficulty)) errors.push(`${tag}: invalid difficulty "${pose.difficulty}"`);
+    if (pose.sides !== undefined && pose.sides !== 1 && pose.sides !== 2) {
+      errors.push(`${tag}: sides must be 1 or 2`);
+    }
 
     for (const key of ["benefits", "commonMistakes", "modifications"] as const) {
       const list = pose[key];

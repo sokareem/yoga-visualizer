@@ -117,7 +117,7 @@ writeJson("poses.json", {
 });
 
 writeJson("manifest.json", {
-  schemaVersion: "1.4.0",
+  schemaVersion: "1.5.0",
   license: "CC-BY-4.0",
   licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
   attribution: credits.attribution,

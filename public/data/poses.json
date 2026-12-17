@@ -139,6 +139,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "governing-vessel",
@@ -324,6 +325,7 @@
           "evidenceNote": "Heart rate rises with muscle work. Standard exercise science. Yoga load is usually light."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "stomach",
@@ -517,6 +519,7 @@
           "evidenceNote": "Heart rate rises with muscle work. Standard exercise science. Yoga load is usually light."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "stomach",
@@ -709,6 +712,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "kidney",
@@ -894,6 +898,7 @@
           "evidenceNote": "Heart rate rises with muscle work. Standard exercise science. Yoga load is usually light."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "stomach",
@@ -1086,6 +1091,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "gallbladder",
@@ -1272,6 +1278,7 @@
           "evidenceNote": "Heart rate rises with muscle work. Standard exercise science. Yoga load is usually light."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "governing-vessel",
@@ -1458,6 +1465,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "stomach",
@@ -1642,6 +1650,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "lung",
@@ -1852,6 +1861,7 @@
           "evidenceNote": "Baroreflex sensitivity changes seen in studies, but details and size of effect vary."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "bladder",
@@ -2046,6 +2056,7 @@
           "evidenceNote": "Heart rate rises with muscle work. Standard exercise science. Yoga load is usually light."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "bladder",
@@ -2241,6 +2252,7 @@
           "evidenceNote": "Baroreflex sensitivity changes seen in studies, but details and size of effect vary."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "bladder",
@@ -2426,6 +2438,7 @@
           "evidenceNote": "Heart rate rises with muscle work. Standard exercise science. Yoga load is usually light."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "stomach",
@@ -2623,6 +2636,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "conception-vessel",
@@ -2813,6 +2827,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "governing-vessel",
@@ -3016,6 +3031,7 @@
           "evidenceNote": "A proposed model of how slow breathing affects vagal pathways. Active research area."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "governing-vessel",
@@ -3211,6 +3227,7 @@
           "evidenceNote": "Reviews link yoga with higher HRV; study quality and methods vary."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "kidney",
@@ -3395,6 +3412,7 @@
           "evidenceNote": "Heart rate rises with muscle work. Standard exercise science. Yoga load is usually light."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "bladder",
@@ -3586,6 +3604,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "gallbladder",
@@ -3782,6 +3801,7 @@
           "evidenceNote": "A proposed model of how slow breathing affects vagal pathways. Active research area."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "bladder",
@@ -3978,6 +3998,7 @@
           "evidenceNote": "Slow breathing and longer exhale: repeated research on HRV and calm-down response."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "spleen",
@@ -4162,6 +4183,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "governing-vessel",
@@ -4347,6 +4369,7 @@
           "evidenceNote": "Heart rate rises with muscle work. Standard exercise science. Yoga load is usually light."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "stomach",
@@ -4544,6 +4567,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "gallbladder",
@@ -4732,6 +4756,7 @@
           "evidenceNote": "Slow breathing and longer exhale: repeated research on HRV and calm-down response."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "liver",
@@ -4897,6 +4922,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "gallbladder",
@@ -5063,6 +5089,7 @@
           "evidenceNote": "Slow breathing and HRV: many lab studies and reviews. Effect size varies by person."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "gallbladder",
@@ -5230,6 +5257,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "bladder",
@@ -5396,6 +5424,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "gallbladder",
@@ -5562,6 +5591,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "stomach",
@@ -5728,6 +5758,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "stomach",
@@ -5893,6 +5924,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "lung",
@@ -6058,6 +6090,7 @@
           "evidenceNote": "Slow breathing and longer exhale: repeated research on HRV and calm-down response."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "gallbladder",
@@ -6225,6 +6258,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "lung",
@@ -6381,6 +6415,7 @@
           "evidenceNote": "Heart rate rises with muscle work. Standard exercise science. Yoga load is usually light."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "lung",
@@ -6546,6 +6581,7 @@
           "evidenceNote": "Slow breathing and longer exhale: repeated research on HRV and calm-down response."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "lung",
@@ -6711,6 +6747,7 @@
           "evidenceNote": "Slow breathing and longer exhale: repeated research on HRV and calm-down response."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "lung",
@@ -6876,6 +6913,7 @@
           "evidenceNote": "Serious yoga injuries are uncommon but can happen, mostly with headstand, shoulderstand, and forceful practice."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "lung",
@@ -7040,6 +7078,7 @@
           "evidenceNote": "Serious yoga injuries are uncommon but can happen, mostly with headstand, shoulderstand, and forceful practice."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "lung",
@@ -7205,6 +7244,7 @@
           "evidenceNote": "Serious yoga injuries are uncommon but can happen, mostly with headstand, shoulderstand, and forceful practice."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "bladder",
@@ -7361,6 +7401,7 @@
           "evidenceNote": "Serious yoga injuries are uncommon but can happen, mostly with headstand, shoulderstand, and forceful practice."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "governing-vessel",
@@ -7526,6 +7567,7 @@
           "evidenceNote": "Serious yoga injuries are uncommon but can happen, mostly with headstand, shoulderstand, and forceful practice."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "lung",
@@ -7692,6 +7734,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "liver",
@@ -7858,6 +7901,7 @@
           "evidenceNote": "Serious yoga injuries are uncommon but can happen, mostly with headstand, shoulderstand, and forceful practice."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "gallbladder",
@@ -8024,6 +8068,7 @@
           "evidenceNote": "Serious yoga injuries are uncommon but can happen, mostly with headstand, shoulderstand, and forceful practice."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "governing-vessel",
@@ -8191,6 +8236,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "bladder",
@@ -8357,6 +8403,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "liver",
@@ -8521,6 +8568,7 @@
           "evidenceNote": "Serious yoga injuries are uncommon but can happen, mostly with headstand, shoulderstand, and forceful practice."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "spleen",
@@ -8685,6 +8733,7 @@
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
       ],
+      "sides": 1,
       "meridianOpenings": [
         {
           "channel": "stomach",
@@ -8851,6 +8900,7 @@
           "evidenceNote": "Serious yoga injuries are uncommon but can happen, mostly with headstand, shoulderstand, and forceful practice."
         }
       ],
+      "sides": 2,
       "meridianOpenings": [
         {
           "channel": "gallbladder",
