@@ -63,7 +63,11 @@ for channel research items: `unproven` (**Not established / unsupported**).
   breathing is a modern pacing method and is labelled modern. Holds are never forced,
   fast breathing is not included, the page carries hold safety notes, and reduced
   motion replaces the moving circle with words and a count. Evidence for specific
-  pranayama techniques and holds is limited (see RESEARCH.md section 9).
+  pranayama techniques and holds is limited (see RESEARCH.md section 9). The guide
+  cards separate practical instructions, common traditional aims, what each practice
+  builds, symbolic chakra/energy framing (**Traditional / symbolic**), and a research
+  note with limits. Clarity, focus, and emotional balance are framed as traditional
+  aims or general slow-breathing findings, never as guaranteed outcomes.
 - **Meridians line:** "Meridians are a traditional model, not a measured anatomical
   structure." appears on the channels page, pose cards, breath page, and guided practice,
   with the research findings shown beside it.

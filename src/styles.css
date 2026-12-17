@@ -442,21 +442,51 @@ button:disabled { opacity: 0.6; cursor: default; }
 }
 .pranayama-panel { display: block; margin: 16px 0; }
 .pranayama-head p { margin: 6px 0; }
-.pranayama-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+.pranayama-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+  margin: 10px 0 14px;
+}
+.pranayama-summary > div {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfbfd;
+}
+.pranayama-summary h3 { margin: 0 0 4px; font-size: 14px; }
+.pranayama-summary p { margin: 0; }
+.pranayama-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
 .pranayama-card {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #fbfbfd;
 }
 .pranayama-card h3 { margin: 0; font-size: 15px; }
 .pranayama-card h3 .muted { font-weight: 400; font-size: 12px; }
+.pranayama-card h4 { margin: 8px 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
 .pranayama-card p { margin: 2px 0; }
+.pranayama-card ul { margin: 2px 0 0; padding-left: 18px; }
+.pranayama-card ul li { margin-bottom: 2px; }
 .pranayama-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-.pranayama-card button { align-self: flex-start; margin-top: 4px; font-weight: 600; }
+.pranayama-card button { align-self: flex-start; margin-top: 6px; font-weight: 600; }
+.pranayama-energy {
+  margin: 8px 0 2px;
+  padding: 8px 10px;
+  border: 1px solid #e2d9c8;
+  border-radius: 8px;
+  background: #fdfaf3;
+}
+.pranayama-energy h4 { margin-top: 0; color: var(--trad); }
 .holds-note { margin: 10px 0; }
 .pacer-stage {
   position: relative;

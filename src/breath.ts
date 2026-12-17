@@ -255,6 +255,11 @@ interface PranayamaCard {
   labelClass: string;
   counts: string;
   body: string;
+  how: string[];
+  helps: string[];
+  builds: string[];
+  energy: string;
+  research: string;
 }
 
 const PRANAYAMA_GUIDE: PranayamaCard[] = [
@@ -265,7 +270,26 @@ const PRANAYAMA_GUIDE: PranayamaCard[] = [
     label: "Traditional practice",
     labelClass: "badge-traditional",
     counts: "4 in / 2 hold / 6 out, each side",
-    body: "A traditional pranayama that breathes through one nostril at a time. Close one nostril gently with a finger or thumb. Breathe in through the open nostril, pause softly, then breathe out through the other side. The timer repeats both sides.",
+    body: "A traditional pranayama that breathes through one nostril at a time. The timer repeats both sides.",
+    how: [
+      "Sit comfortably. Use a finger or thumb to close one nostril gently.",
+      "Breathe in through the open nostril for 4 seconds, hold softly for 2, then breathe out through the other nostril for 6.",
+      "Change sides and repeat. Keep the breath quiet and easy. If the nose is blocked, breathe normally and skip this practice.",
+    ],
+    helps: [
+      "Traditional aim: clearer thinking, steadier attention, and emotional balance before meditation or study.",
+      "Commonly used when the mind feels scattered or pulled in two directions.",
+      "The gentle count gives attention one simple task. Keep the breath soft and never force it.",
+    ],
+    builds: [
+      "Attention and a steady count",
+      "Emotional balance and patience",
+      "Nostril awareness and a quiet breath",
+    ],
+    energy:
+      "In yogic tradition, the two nostrils are linked with ida (cool, lunar) and pingala (warm, solar) nadis. Alternating sides is pictured as balancing these currents and settling prana along the central sushumna channel. This is a traditional symbolic map, not a measured energy system.",
+    research:
+      "Slow breathing near 6 breaths a minute is linked with higher heart rate variability and parasympathetic activity in lab studies. Small studies of alternate nostril breathing report modest effects on attention and blood pressure, but specific evidence is limited and mixed.",
   },
   {
     presetId: "ujjayi",
@@ -274,7 +298,26 @@ const PRANAYAMA_GUIDE: PranayamaCard[] = [
     label: "Traditional practice",
     labelClass: "badge-traditional",
     counts: "4 in / 6 out, no hold",
-    body: "A soft, slightly narrowed throat breath with a quiet whisper. It is often used in Hatha and Vinyasa classes. Keep the sound gentle.",
+    body: "A soft, slightly narrowed throat breath with a quiet whisper. It is often used in Hatha and Vinyasa classes.",
+    how: [
+      "Breathe through the nose. Softly narrow the back of the throat, as if fogging a mirror.",
+      "Keep a quiet ocean-like whisper on the inhale and exhale. The timer uses 4 in / 6 out and no hold.",
+      "Keep the sound soft. Stop if the throat feels dry or strained.",
+    ],
+    helps: [
+      "Traditional aim: steady focus and an even rhythm through a Hatha or Vinyasa practice.",
+      "Commonly used to pace movement and keep attention on the breath.",
+      "The soft sound gives the mind a simple point to return to.",
+    ],
+    builds: [
+      "Breath rhythm and control",
+      "Focus and stamina",
+      "A calm, steady sound",
+    ],
+    energy:
+      "In yogic tradition, the soft throat whisper is linked with vishuddha, the throat center, and with steadying prana through the upper body. It is pictured as gathering the breath and attention inward. Traditional / symbolic, not measured.",
+    research:
+      "Slow breathing with a longer exhale is linked with higher heart rate variability in lab studies. Evidence for Ujjayi specifically is limited. Keep the throat relaxed and never force the sound.",
   },
   {
     presetId: "dirga",
@@ -284,6 +327,25 @@ const PRANAYAMA_GUIDE: PranayamaCard[] = [
     labelClass: "badge-traditional",
     counts: "4 in / 6 out, no hold",
     body: "A slow breath that fills the belly, then the ribs, then the chest, and softens in reverse on the exhale.",
+    how: [
+      "Breathe in slowly through the nose in three parts: belly, then ribs, then chest.",
+      "Breathe out softly in reverse: chest, ribs, then belly. The timer uses 4 in / 6 out and no hold.",
+      "Follow only as much as feels comfortable. The count is a guide, not a target.",
+    ],
+    helps: [
+      "Traditional aim: a fuller, calmer breath and steady body awareness.",
+      "Commonly used to slow down and reconnect with the body before meditation.",
+      "Good for learning to notice where the breath moves.",
+    ],
+    builds: [
+      "Body awareness",
+      "A fuller, slower breath",
+      "Concentration and calm",
+    ],
+    energy:
+      "In yogic tradition, filling belly, ribs, and chest is pictured as drawing prana through the whole torso and grounding the lower centers while opening the heart center. Traditional / symbolic, not measured.",
+    research:
+      "Slow breathing near 6 breaths a minute is linked with higher heart rate variability and parasympathetic activity in lab studies. Evidence for three-part breath specifically is limited.",
   },
   {
     presetId: "bhramari",
@@ -293,6 +355,25 @@ const PRANAYAMA_GUIDE: PranayamaCard[] = [
     labelClass: "badge-traditional",
     counts: "4 in / 6 out with a soft hum",
     body: "A soft humming sound on the exhale. Keep the hum gentle and stop if it feels straining.",
+    how: [
+      "Breathe in softly through the nose. Keep the jaw and face easy.",
+      "Breathe out with a soft humming sound, like a bee. Keep the hum gentle and steady for 6 seconds.",
+      "The timer uses 4 in / 6 out hum and no hold. Stop if the hum feels straining.",
+    ],
+    helps: [
+      "Traditional aim: calm, inward focus, and release of tension before rest or meditation.",
+      "Commonly used when the mind is busy or the body feels tight.",
+      "The hum gives the exhale a clear, steady shape.",
+    ],
+    builds: [
+      "Calm and inward focus",
+      "Emotional balance",
+      "A long, steady exhale",
+    ],
+    energy:
+      "In yogic tradition, the humming bee sound is linked with the crown and third-eye centers. It is used to draw attention inward and quiet the mind. Traditional / symbolic, not measured.",
+    research:
+      "Humming may support calm and heart-rate variability in small studies, but evidence for Bhramari specifically is limited. Slow exhalation is the clearest general finding. Keep the hum soft and stop if it feels straining.",
   },
   {
     presetId: "kumbhaka",
@@ -301,7 +382,26 @@ const PRANAYAMA_GUIDE: PranayamaCard[] = [
     label: "Traditional practice",
     labelClass: "badge-traditional",
     counts: "4 in / 2 hold / 6 out",
-    body: "Kumbhaka means breath retention. Here it is a short 2-second pause after the inhale only. Holds are optional and never forced. Breathe out sooner at any time.",
+    body: "Kumbhaka means breath retention. Here it is a short 2-second pause after the inhale only. Holds are optional and never forced.",
+    how: [
+      "Breathe in through the nose for 4 seconds. Pause softly at the top for 2 seconds. Breathe out for 6 seconds.",
+      "The hold is short and optional. Never force it or squeeze the breath in.",
+      "Breathe out sooner if you feel any strain, dizziness, or anxiety.",
+    ],
+    helps: [
+      "Traditional aim: steadiness, focus, and a sense of containment.",
+      "Commonly used as a gentle pause to steady attention after the inhale.",
+      "Not for everyone. Skip holds if you are pregnant or have a heart, breathing, eye, or seizure condition, or a history of fainting or panic.",
+    ],
+    builds: [
+      "Steadiness and focus",
+      "Comfort with stillness",
+      "Awareness of breath pauses",
+    ],
+    energy:
+      "In classical Hatha teaching, kumbhaka is pictured as holding prana and steadying the central channel. The hold here is a short traditional practice, not a medical treatment. Traditional / symbolic, not measured.",
+    research:
+      "Evidence for breath holds is limited. Holds can cause dizziness, lightheadedness, or fainting and are not safe for everyone. The hold is optional and short; breathe normally if you skip it.",
   },
   {
     presetId: "box",
@@ -310,7 +410,26 @@ const PRANAYAMA_GUIDE: PranayamaCard[] = [
     label: "Modern technique",
     labelClass: "badge-diff",
     counts: "4 in / 4 hold / 4 out / 4 hold",
-    body: "Equal counts with a pause after the inhale and after the exhale. It is a modern pacing method, not classical pranayama. Keep the pauses soft and skip them if they feel uncomfortable.",
+    body: "Equal counts with a pause after the inhale and after the exhale. It is a modern pacing method, not classical pranayama.",
+    how: [
+      "Breathe in for 4 seconds, hold softly for 4, breathe out for 4, and hold softly for 4.",
+      "Keep the counts even and the pauses easy. The timer follows 4-4-4-4.",
+      "This is a modern pacing method, not classical pranayama. Skip the pauses if they feel uncomfortable.",
+    ],
+    helps: [
+      "Modern aim: steady focus under stress and a simple count to anchor attention.",
+      "Commonly used when you want a clear, even rhythm for focus or a pause before a task.",
+      "Keep it gentle. It is not a test and not a treatment.",
+    ],
+    builds: [
+      "Focus under stress",
+      "Rhythm and self-regulation",
+      "A steady count",
+    ],
+    energy:
+      "Box breathing is a modern pacing method. It has no classical chakra or nadi map. Any energy framing is symbolic, not a measured finding.",
+    research:
+      "Box breathing has less direct research than slow breathing generally. Slow paced breathing is linked with higher heart rate variability in lab studies, but evidence for this specific 4-4-4-4 pattern is limited.",
   },
 ];
 
@@ -589,6 +708,7 @@ function render(): void {
     </div>`;
   }).join("");
 
+  const list = (items: string[]): string => `<ul class="plain small">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
   const pranayamaCards = PRANAYAMA_GUIDE.map(
     (card) => `
       <article class="pranayama-card">
@@ -598,6 +718,17 @@ function render(): void {
         </div>
         <p class="small"><strong>Counts:</strong> ${esc(card.counts)}</p>
         <p class="small">${esc(card.body)}</p>
+        <h4>How it works</h4>
+        ${list(card.how)}
+        <h4>What it may help with</h4>
+        ${list(card.helps)}
+        <h4>What it builds</h4>
+        ${list(card.builds)}
+        <div class="pranayama-energy">
+          <h4>Chakra and energy alignment <span class="badge badge-traditional">Traditional / symbolic</span></h4>
+          <p class="small">${esc(card.energy)}</p>
+        </div>
+        <p class="muted small"><strong>Research note:</strong> ${esc(card.research)}</p>
         <button type="button" data-preset-jump="${esc(card.presetId)}">Use this timer</button>
       </article>`,
   ).join("");
@@ -701,6 +832,24 @@ function render(): void {
           texts describe kumbhaka (breath retention) as part of the practice. The versions here use simple
           counts and are educational only. They are not a teacher training and do not replace a qualified teacher.
         </p>
+      </div>
+      <div class="pranayama-summary">
+        <div>
+          <h3>How breath practices work</h3>
+          <p class="small">Pranayama guides the breath through slow counts, nasal breathing, soft holds, sound, or alternate nostrils. Slow breathing near 6 breaths a minute is linked with higher heart rate variability and a shift toward parasympathetic ("rest and digest") activity in lab studies. Specific techniques and holds have less research.</p>
+        </div>
+        <div>
+          <h3>Clarity and focus</h3>
+          <p class="small">A steady count and a simple sound give attention one place to rest. Traditional practices use alternate nostrils, an ocean whisper, or even counts to train attention and steady the mind.</p>
+        </div>
+        <div>
+          <h3>Emotional balance</h3>
+          <p class="small">A slower breath with a longer exhale is linked with calmer arousal in lab studies. Pairing the breath with soft shoulders and an easy pace may help you settle. It is a practice aid, not a treatment.</p>
+        </div>
+        <div>
+          <h3>Chakra and energy alignment <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+          <p class="small">In yogic tradition, breath is pictured moving prana through the nadis and chakras. Each technique has a symbolic focus: balancing ida and pingala, steadying the throat, filling the torso, drawing inward, or resting in the central channel. This is a traditional map, not a measured finding. Meridians are a traditional model, not a measured anatomical structure; research is shown beside them below.</p>
+        </div>
       </div>
       <div class="pranayama-grid">${pranayamaCards}</div>
       <section class="safety compact holds-note" role="note" aria-label="Breath hold safety">
