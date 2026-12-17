@@ -433,6 +433,131 @@ const PRANAYAMA_GUIDE: PranayamaCard[] = [
   },
 ];
 
+interface BandhaCard {
+  title: string;
+  english: string;
+  label: string;
+  labelClass: string;
+  form: string;
+  body: string;
+  how: string[];
+  helps: string[];
+  builds: string[];
+  energy: string;
+  research: string;
+}
+
+const BANDHAS_GUIDE: BandhaCard[] = [
+  {
+    title: "Mula Bandha",
+    english: "Root Lock",
+    label: "Traditional practice",
+    labelClass: "badge-traditional",
+    form: "A soft lift, held for a few easy breaths",
+    body: "A gentle lift of the pelvic floor, like stopping the flow of urine, but softer. It is the most widely taught lock.",
+    how: [
+      "Sit or stand comfortably. Breathe normally at first.",
+      "Gently lift the pelvic floor, as if you were stopping urine, but softer. Keep the belly, thighs, and jaw easy.",
+      "Hold the soft lift for a few easy breaths, then release. Do not squeeze hard. Stop if you feel strain.",
+    ],
+    helps: [
+      "Traditional aim: steadiness, grounding, and gathering attention at the base of the body.",
+      "Commonly paired with seated breathing, standing poses, and gentle holds.",
+      "The muscle action is close to a pelvic floor lift. Pelvic floor training has evidence for bladder control and pelvic support, but that research is about the muscle, not about bandhas as a spiritual practice.",
+    ],
+    builds: [
+      "Pelvic floor awareness",
+      "Grounded, steady attention",
+      "Body awareness at the base of the torso",
+    ],
+    energy:
+      "In yogic tradition, Mula Bandha is linked with muladhara (the Root center) and with apana, the downward-moving air. The lock is pictured as turning apana upward to join prana, steadying the base of the central channel. Traditional / symbolic, not measured.",
+    research:
+      "No good studies show that bandhas move energy or treat disease. The gentle lift is close to pelvic floor training, which has evidence for incontinence and pelvic support. Learn the lift from a qualified teacher or pelvic floor physiotherapist if you are unsure. Do not squeeze hard, and talk to a doctor first if you are pregnant.",
+  },
+  {
+    title: "Uddiyana Bandha",
+    english: "Upward Lock",
+    label: "Traditional practice",
+    labelClass: "badge-traditional",
+    form: "Brief hold on an empty exhale (advanced)",
+    body: "A lock made after a breath out, with the breath held out. You draw the belly in and up under the ribs. This is an advanced practice.",
+    how: [
+      "Do this lock only after breathing out, with the breath held out. Never do it on an inhale or on a full breath.",
+      "Empty the lungs softly. Hold the breath out gently. Draw the navel in and up toward the ribs, then soften.",
+      "Release the belly first, then breathe in. Keep the hold brief. Do not push or strain. Learn it in person from a qualified teacher first.",
+    ],
+    helps: [
+      "Traditional aim: kindling the digestive fire, strengthening the core, and lifting energy upward.",
+      "Commonly used to build control of the abdominal muscles and to prepare for longer breath holds.",
+      "The app does not time this lock. It raises pressure in the belly and chest, so beginners should not push it.",
+    ],
+    builds: [
+      "Abdominal awareness and control",
+      "Steadiness with breath holds (advanced)",
+      "Gentle core strength",
+    ],
+    energy:
+      "In yogic tradition, Uddiyana means to fly up. It is shown as lifting prana upward through the torso, linked with manipura (the solar plexus center) and the fire of digestion. Traditional / symbolic, not measured.",
+    research:
+      "There is little research on Uddiyana Bandha itself. Breath holds and raised abdominal pressure can raise blood pressure and cause dizziness or fainting. Skip it if you are pregnant, have high blood pressure, heart problems, a hernia, an eye condition, or recent abdominal surgery. Learn it in person from a qualified teacher.",
+  },
+  {
+    title: "Jalandhara Bandha",
+    english: "Throat Lock",
+    label: "Traditional practice",
+    labelClass: "badge-traditional",
+    form: "Light chin drop during a gentle hold",
+    body: "A gentle chin drop toward the chest during a breath hold, with the shoulders soft.",
+    how: [
+      "Sit comfortably with a tall spine. Breathe in or out gently.",
+      "During the gentle hold, lower the chin toward the notch at the base of the throat, without pulling the head down hard. Keep the shoulders soft.",
+      "Lift the chin before you breathe normally again. Do not force the neck.",
+    ],
+    helps: [
+      "Traditional aim: sealing the throat, calming the mind, and steadying the breath.",
+      "Commonly used during gentle breath holds and to keep attention from scattering upward.",
+      "Done softly, the chin drop slows the breath and relaxes the jaw and neck.",
+    ],
+    builds: [
+      "Neck and jaw awareness",
+      "Focus and steadiness during holds",
+      "A calm, still posture",
+    ],
+    energy:
+      "In yogic tradition, Jalandhara Bandha is linked with vishuddha (the throat center). It is pictured as locking the upper opening so prana does not escape upward, and as steadying the head and neck. Traditional / symbolic, not measured.",
+    research:
+      "Little direct research exists on Jalandhara Bandha. The chin drop and breath hold raise pressure in the head and neck a little. Skip it if you have high blood pressure, glaucoma, a heart condition, or a neck injury, unless a doctor or qualified teacher says it is safe. Keep the chin drop light.",
+  },
+  {
+    title: "Maha Bandha",
+    english: "Great Lock",
+    label: "Traditional practice",
+    labelClass: "badge-traditional",
+    form: "All three locks, on a held-out breath (advanced)",
+    body: "The great lock combines Mula, Uddiyana, and Jalandhara on one gentle breath out. It is an advanced practice.",
+    how: [
+      "Breathe out softly. Hold the breath out.",
+      "Apply Jalandhara (chin drop) and Mula (pelvic lift), then Uddiyana (belly lifts in and up). Keep each one light.",
+      "Release in reverse: belly, pelvic floor, chin. Breathe in normally. The full practice needs a teacher. The app does not time it.",
+    ],
+    helps: [
+      "Traditional aim: combining the three locks to gather and steady prana in one practice.",
+      "Traditionally said to build focus, steadiness, and control of the breath.",
+      "It is an advanced practice. It is not for beginners, during pregnancy or illness, or without a teacher.",
+    ],
+    builds: [
+      "Advanced breath and lock control",
+      "Focus and steadiness (traditional aim)",
+      "Skill in the three separate locks first",
+    ],
+    energy:
+      "In yogic tradition, Maha Bandha is shown as uniting apana and prana and drawing them into the central sushumna channel. It is called the great seal of Hatha yoga. Traditional / symbolic, not measured.",
+    research:
+      "No good research shows the benefit of Maha Bandha as a combined lock. It includes breath holds and raised pressure in the belly, chest, and head. Learn it in person from a qualified teacher. Skip it if you are pregnant or have high blood pressure, a heart, eye, hernia, or breathing condition.",
+  },
+];
+
 const PRANAYAMA_IDS = new Set(PRANAYAMA_PRESETS.map((p) => p.id));
 
 let current: BreathPreset = PRESETS[0];
@@ -733,6 +858,29 @@ function render(): void {
       </article>`,
   ).join("");
 
+  const bandhaCards = BANDHAS_GUIDE.map(
+    (card) => `
+      <article class="pranayama-card">
+        <div class="pranayama-card-head">
+          <h3>${esc(card.title)} <span class="muted">(${esc(card.english)})</span></h3>
+          <span class="badge ${card.labelClass}">${esc(card.label)}</span>
+        </div>
+        <p class="small"><strong>Form:</strong> ${esc(card.form)}</p>
+        <p class="small">${esc(card.body)}</p>
+        <h4>How it works</h4>
+        ${list(card.how)}
+        <h4>What tradition says it helps with</h4>
+        ${list(card.helps)}
+        <h4>What it may build</h4>
+        ${list(card.builds)}
+        <div class="pranayama-energy">
+          <h4>Chakra and energy alignment <span class="badge badge-traditional">Traditional / symbolic</span></h4>
+          <p class="small">${esc(card.energy)}</p>
+        </div>
+        <p class="muted small"><strong>Research note:</strong> ${esc(card.research)}</p>
+      </article>`,
+  ).join("");
+
   app.innerHTML = `
     <a class="skip" href="#breath-guide">Skip to breath guide</a>
     <nav class="main-nav" aria-label="Main">
@@ -848,7 +996,7 @@ function render(): void {
         </div>
         <div>
           <h3>Chakra and energy alignment <span class="badge badge-traditional">Traditional / symbolic</span></h3>
-          <p class="small">In yogic tradition, breath is pictured moving prana through the nadis and chakras. Each technique has a symbolic focus: balancing ida and pingala, steadying the throat, filling the torso, drawing inward, or resting in the central channel. This is a traditional map, not a measured finding. Meridians are a traditional model, not a measured anatomical structure; research is shown beside them below.</p>
+          <p class="small">In yogic tradition, breath is pictured moving prana through the nadis and chakras. Each technique has a symbolic focus: balancing ida and pingala, steadying the throat, filling the torso, drawing inward, or resting in the central channel. This is a traditional map, not a measured finding. Meridians are a traditional model, not a measured anatomical structure. Research is shown beside them below.</p>
         </div>
       </div>
       <div class="pranayama-grid">${pranayamaCards}</div>
@@ -863,6 +1011,48 @@ function render(): void {
         variability and shifting toward parasympathetic ("rest and digest") activity in lab studies. Evidence for
         specific pranayama techniques and for breath holds is more limited and varies by person. These practices
         are a practice aid, not a treatment.
+      </p>
+    </section>
+
+    <section class="panel pranayama-panel bandhas-panel" aria-label="Bandhas guide">
+      <div class="pranayama-head">
+        <h2>Bandhas — traditional locks <span class="badge badge-traditional">Traditional practice</span></h2>
+        <p>
+          Bandhas are the yogic locks, from Indian Hatha traditions. They pair a gentle muscle hold with a breath
+          hold. The app does not time these locks. This guide explains them so you can learn safely with a
+          qualified teacher. It is educational only and not a teacher training.
+        </p>
+      </div>
+      <div class="pranayama-summary">
+        <div>
+          <h3>How locks work</h3>
+          <p class="small">A bandha (lock) pairs a gentle muscle hold with a breath hold. Classical Hatha texts (for example the Hatha Yoga Pradipika and Gheranda Samhita) describe locks as ways to gather breath and energy. In modern terms, they are muscle actions done with the breath, and the breath holds change pressure in the body.</p>
+        </div>
+        <div>
+          <h3>Clarity, focus, and emotional balance</h3>
+          <p class="small">Tradition says locks steady attention, build focus, and calm the mind, especially when paired with slow breathing. The app does not promise these results. The clearest modern evidence is for pelvic floor training (close to Mula Bandha) for bladder control and pelvic support. Breath holds have real effects on heart rate and blood pressure, which is also why they can be risky.</p>
+        </div>
+        <div>
+          <h3>The wider family of locks</h3>
+          <p class="small">The Gheranda Samhita names four practices: Maha Mudra, Maha Bandha, Maha Vedha, and Uddiyana. Later traditions name more locks and give them claims such as stopping poison, moving elemental energies, or reversing blood flow. These are traditional or symbolic claims. No measured evidence supports them. Do not try to reverse blood flow or force a lock.</p>
+        </div>
+        <div>
+          <h3>Chakra and energy alignment <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+          <p class="small">In yogic tradition, locks are pictured as directing prana through the nadis and chakras. Mula Bandha is linked with the Root center, Uddiyana with the solar plexus, Jalandhara with the throat, and Maha Bandha with the central sushumna channel. This is a traditional map, not a measured finding. Meridians are a traditional model, not a measured anatomical structure. Research is shown beside them below.</p>
+        </div>
+      </div>
+      <div class="pranayama-grid">${bandhaCards}</div>
+      <section class="safety compact holds-note" role="note" aria-label="Bandha safety">
+        <p><strong>About bandhas and safety:</strong> Locks are advanced practices for most people. Learn them in
+        person from a qualified teacher. Never force a hold or squeeze hard. Skip bandhas if you are pregnant or
+        have high or low blood pressure, a heart, breathing, eye, or seizure condition, a hernia, recent surgery,
+        or a history of fainting or panic. Talk to a doctor first if you are unsure.</p>
+      </section>
+      <p class="small muted">
+        Research note: no high-quality study shows that bandhas move energy, reverse blood flow, or cure disease.
+        Pelvic floor training (close to Mula Bandha) has evidence for bladder control and pelvic support. Breath
+        holds have real effects on heart rate and blood pressure, and can cause dizziness or fainting. These
+        practices are a practice aid, not a treatment. <a href="/channels.html#research-findings">Read the cited research notes</a>.
       </p>
     </section>
 

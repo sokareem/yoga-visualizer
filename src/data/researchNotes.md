@@ -68,6 +68,14 @@ for channel research items: `unproven` (**Not established / unsupported**).
   builds, symbolic chakra/energy framing (**Traditional / symbolic**), and a research
   note with limits. Clarity, focus, and emotional balance are framed as traditional
   aims or general slow-breathing findings, never as guaranteed outcomes.
+- **Bandhas guide:** the breath page also has a Bandhas guide in the same card format
+  (Mula, Uddiyana, Jalandhara, Maha Bandha), labelled **Traditional practice** with
+  **Traditional / symbolic** energy views. The app does not time locks. The guide says
+  no good research shows bandhas move energy, reverse blood flow, or treat disease; the
+  pelvic floor lift of Mula Bandha is close to pelvic floor training (evidence for
+  bladder control and pelvic support); breath holds raise pressure and can cause
+  dizziness or fainting. The "other seven" or wider family claims are marked as
+  tradition or lore, and safety cautions are shown beside the cards.
 - **Meridians line:** "Meridians are a traditional model, not a measured anatomical
   structure." appears on the channels page, pose cards, breath page, and guided practice,
   with the research findings shown beside it.

@@ -294,7 +294,7 @@ Do not start a phase until the prior phase's check passes.
 - 50 Hatha poses in the spec schema; validator passes.
 - Every pose has traditional channel openings (with acupoints), traditional emotion themes, and a research note; all are labeled Traditional / symbolic.
 - `/channels.html` explains both traditional maps, gives diagrams, and states the evidence limits beside the traditional framing.
-- `/breath.html` gives an easy visual breath guide with pause/reset, pose-linked timings, optional gentle pranayama holds, pranayama practices, reduced-motion fallback, safety notes, and slow-breathing research.
+- `/breath.html` gives an easy visual breath guide with pause/reset, pose-linked timings, optional gentle pranayama holds, pranayama practices, a Bandhas guide (Mula, Uddiyana, Jalandhara, Maha Bandha; guide only, not timed), reduced-motion fallback, safety notes, and slow-breathing research.
 - `/practice.html` lets a user pick a style and sequence (Hatha, Vinyasa, Kundalini, Yin, Restorative), run it with pose slides that auto-advance in step with the breath timer, follow the timer on the side including any gentle sequence holds, and use pause/resume, previous/next, manual swipe, reset, and exit with reduced-motion support. The Kundalini sequence carries an honest note that no pose is tagged as a Kundalini posture and it is not a lineage class.
 - Every page links to the Breathwork guide and shows the mission line.
 - Every pose has a real image with a recorded credit: a sourced, openly licensed photo or a captioned project illustration.
