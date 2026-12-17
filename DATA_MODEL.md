@@ -396,7 +396,7 @@ export interface PracticeSequence {
 
 Rules enforced by `validateSequences` in `src/validation.ts`:
 - `id` is unique kebab-case; `style` is a valid `Style`; `title`, `summary`, and `level` are valid and non-empty.
-- `suggestedBreaths` is a positive integer; no breath holds or fast breathing are prescribed.
+- `suggestedBreaths` is a positive integer; sequences prescribe no breath holds or fast breathing. Optional gentle pranayama holds live only in the Breathwork guide.
 - `poses` has at least 2 entries, all pose ids exist in the library, and no id repeats within a sequence.
 - Shared rest poses (for example `balasana`, `savasana`) may appear in any style's sequence even when the rest pose does not carry that style tag.
 - Kundalini currently has no tagged poses in the library, so it has no sequences. `STYLE_NOTES.kundalini` and `KUNDALINI_UNAVAILABLE_NOTE` state this plainly on the page.

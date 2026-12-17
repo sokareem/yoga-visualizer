@@ -57,9 +57,13 @@ for channel research items: `unproven` (**Not established / unsupported**).
   higher HRV and parasympathetic activity in lab studies. Effects vary by person.
   This is a practice aid, not a treatment. The breath page shows these sources next
   to the guide and uses the `Well-studied` label.
-- **No breath holds or fast breathing:** the guide's presets use only gentle inhale
-  and exhale counts. Users can pause or reset at any time, and reduced motion replaces
-  the moving circle with words and a count.
+- **Breath holds and pranayama:** the slow paces use only inhale and exhale counts.
+  The pranayama presets add optional, short (2-4 second) holds and traditional
+  techniques (Nadi Shodhana, Ujjayi, Dirga, Bhramari, gentle antar kumbhaka). Box
+  breathing is a modern pacing method and is labelled modern. Holds are never forced,
+  fast breathing is not included, the page carries hold safety notes, and reduced
+  motion replaces the moving circle with words and a count. Evidence for specific
+  pranayama techniques and holds is limited (see RESEARCH.md section 9).
 - **Meridians line:** "Meridians are a traditional model, not a measured anatomical
   structure." appears on the channels page, pose cards, and breath page, with the
   research findings shown beside it.

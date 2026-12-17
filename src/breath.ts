@@ -6,44 +6,206 @@ import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+type PhaseKind = "inhale" | "hold-in" | "exhale" | "hold-out";
+
+interface BreathPhase {
+  kind: PhaseKind;
+  seconds: number;
+  label: string;
+  hint: string;
+  announce: string;
+}
+
 interface BreathPreset {
   id: string;
   name: string;
-  inhale: number;
-  exhale: number;
+  counts: string;
+  group: "pose" | "slow" | "pranayama";
   note: string;
+  phases: BreathPhase[];
 }
 
-const BASE_PRESETS: BreathPreset[] = [
+const inPhase = (
+  seconds: number,
+  label = "Breathe in",
+  hint = "Let the breath come in softly through the nose.",
+  announce = `Breathe in for ${seconds} seconds.`,
+): BreathPhase => ({ kind: "inhale", seconds, label, hint, announce });
+
+const outPhase = (
+  seconds: number,
+  label = "Breathe out",
+  hint = "Let the breath leave slowly and softly.",
+  announce = `Breathe out for ${seconds} seconds.`,
+): BreathPhase => ({ kind: "exhale", seconds, label, hint, announce });
+
+const holdInPhase = (
+  seconds: number,
+  label = "Hold gently",
+  hint = "Stay soft at the top. Keep the hold short and easy. Breathe out sooner if you need to.",
+  announce = `Hold gently for ${seconds} seconds. Breathe out sooner if you need to.`,
+): BreathPhase => ({ kind: "hold-in", seconds, label, hint, announce });
+
+const holdOutPhase = (
+  seconds: number,
+  label = "Hold out gently",
+  hint = "Stay soft and still. Breathe in sooner if you need to.",
+  announce = `Hold gently for ${seconds} seconds. Breathe in sooner if you need to.`,
+): BreathPhase => ({ kind: "hold-out", seconds, label, hint, announce });
+
+const SLOW_PRESETS: BreathPreset[] = [
   {
     id: "calm",
-    name: "Calm 4 in / 6 out",
-    inhale: 4,
-    exhale: 6,
-    note: "A soft inhale and a longer, easy exhale. About 6 breaths a minute. No breath holds.",
+    name: "Calm",
+    counts: "4 in / 6 out",
+    group: "slow",
+    note: "Calm: 4 in / 6 out. A soft inhale and a longer, easy exhale. About 6 breaths a minute. No holds.",
+    phases: [inPhase(4), outPhase(6)],
   },
   {
     id: "gentle",
-    name: "Gentle 3 in / 5 out",
-    inhale: 3,
-    exhale: 5,
-    note: "Shorter counts, if 4 in and 6 out feel too long. No breath holds.",
+    name: "Gentle",
+    counts: "3 in / 5 out",
+    group: "slow",
+    note: "Gentle: 3 in / 5 out. Shorter counts, if 4 in and 6 out feel too long. No holds.",
+    phases: [inPhase(3), outPhase(5)],
   },
   {
     id: "even",
-    name: "Even 4 in / 4 out",
-    inhale: 4,
-    exhale: 4,
-    note: "Equal, steady counts in and out. No breath holds.",
+    name: "Even",
+    counts: "4 in / 4 out",
+    group: "slow",
+    note: "Even: 4 in / 4 out. Equal, steady counts in and out. No holds.",
+    phases: [inPhase(4), outPhase(4)],
   },
   {
     id: "long",
-    name: "Long exhale 4 in / 8 out",
-    inhale: 4,
-    exhale: 8,
-    note: "A slower exhale. Use it only if it feels comfortable. No breath holds.",
+    name: "Long exhale",
+    counts: "4 in / 8 out",
+    group: "slow",
+    note: "Long exhale: 4 in / 8 out. A slower exhale. Use it only if it feels comfortable. No holds.",
+    phases: [inPhase(4), outPhase(8)],
   },
 ];
+
+const PRANAYAMA_PRESETS: BreathPreset[] = [
+  {
+    id: "nadi-shodhana",
+    name: "Nadi Shodhana",
+    counts: "4 in / 2 hold / 6 out, each side",
+    group: "pranayama",
+    note: "Alternate nostril breathing (Nadi Shodhana), a traditional pranayama. Breathe in through one nostril, pause for a short, gentle hold, then breathe out through the other. Repeat on the other side. Keep the breath quiet and easy.",
+    phases: [
+      inPhase(
+        4,
+        "Breathe in (left)",
+        "Close the right nostril gently with a finger or thumb. Breathe in softly through the left nostril.",
+        "Breathe in through the left nostril for 4 seconds.",
+      ),
+      holdInPhase(2),
+      outPhase(
+        6,
+        "Breathe out (right)",
+        "Close the left nostril. Breathe out slowly through the right nostril.",
+        "Breathe out through the right nostril for 6 seconds.",
+      ),
+      inPhase(
+        4,
+        "Breathe in (right)",
+        "Close the left nostril gently with a finger or thumb. Breathe in softly through the right nostril.",
+        "Breathe in through the right nostril for 4 seconds.",
+      ),
+      holdInPhase(2),
+      outPhase(
+        6,
+        "Breathe out (left)",
+        "Close the right nostril. Breathe out slowly through the left nostril.",
+        "Breathe out through the left nostril for 6 seconds.",
+      ),
+    ],
+  },
+  {
+    id: "ujjayi",
+    name: "Ujjayi",
+    counts: "4 in / 6 out",
+    group: "pranayama",
+    note: "Ujjayi (ocean breath), a traditional pranayama used in many Hatha and Vinyasa classes. Softly narrow the back of the throat and keep a quiet whisper. No hold in this timer.",
+    phases: [
+      inPhase(
+        4,
+        "Breathe in (ocean)",
+        "Breathe in through the nose with a soft, slight narrowing in the throat.",
+        "Breathe in with a soft ocean whisper for 4 seconds.",
+      ),
+      outPhase(
+        6,
+        "Breathe out (ocean)",
+        "Breathe out slowly with a quiet ocean-like whisper. Keep it soft.",
+        "Breathe out with a soft ocean whisper for 6 seconds.",
+      ),
+    ],
+  },
+  {
+    id: "dirga",
+    name: "Dirga",
+    counts: "4 in / 6 out",
+    group: "pranayama",
+    note: "Dirga Pranayama (three-part breath), a traditional pranayama. Fill the belly, then the ribs, then the chest. No holds.",
+    phases: [
+      inPhase(
+        4,
+        "Breathe in (three parts)",
+        "Breathe in slowly: fill the belly, then the ribs, then the chest.",
+        "Breathe in for 4 seconds: belly, ribs, then chest.",
+      ),
+      outPhase(
+        6,
+        "Breathe out (soften)",
+        "Breathe out softly: let the chest, ribs, and belly soften.",
+        "Breathe out and soften for 6 seconds.",
+      ),
+    ],
+  },
+  {
+    id: "bhramari",
+    name: "Bhramari",
+    counts: "4 in / 6 out hum",
+    group: "pranayama",
+    note: "Bhramari (humming bee breath), a traditional pranayama. Keep the hum soft and easy on the exhale. No holds.",
+    phases: [
+      inPhase(4, "Breathe in", "Breathe in softly through the nose. Keep the jaw and face easy."),
+      outPhase(
+        6,
+        "Hum out",
+        "Breathe out with a soft humming sound. Keep the hum gentle.",
+        "Breathe out with a gentle hum for 6 seconds.",
+      ),
+    ],
+  },
+  {
+    id: "kumbhaka",
+    name: "Gentle hold",
+    counts: "4 in / 2 hold / 6 out",
+    group: "pranayama",
+    note: "Antar kumbhaka, a traditional pause after the inhale. The hold is short (2 seconds), optional, and never forced. Breathe out sooner if you feel any strain.",
+    phases: [inPhase(4), holdInPhase(2), outPhase(6)],
+  },
+  {
+    id: "box",
+    name: "Box breath",
+    counts: "4 in / 4 hold / 4 out / 4 hold",
+    group: "pranayama",
+    note: "Box breathing: equal counts with a soft pause after the inhale and after the exhale. This is a modern pacing method, not classical pranayama. Keep the pauses easy and skip them if they feel uncomfortable.",
+    phases: [inPhase(4), holdInPhase(4), outPhase(4), holdOutPhase(4)],
+  },
+];
+
+const GROUP_ORDER: BreathPreset["group"][] = ["pose", "slow", "pranayama"];
+const GROUP_LABELS: Record<BreathPreset["group"], string> = {
+  pose: "Pose rhythm",
+  slow: "Slow breathing paces (no holds)",
+  pranayama: "Pranayama practices",
+};
 
 // A pose can link here with ?in=4&out=6. Accept safe, slow counts only.
 function readPosePreset(): BreathPreset | null {
@@ -54,15 +216,89 @@ function readPosePreset(): BreathPreset | null {
   if (!ok(inhale) || !ok(exhale)) return null;
   return {
     id: "pose",
-    name: `Pose rhythm ${inhale} in / ${exhale} out`,
-    inhale,
-    exhale,
-    note: `The breath rhythm from the pose you picked: ${inhale}s in / ${exhale}s out. No breath holds.`,
+    name: "Pose rhythm",
+    counts: `${inhale} in / ${exhale} out`,
+    group: "pose",
+    note: `Pose rhythm: ${inhale} in / ${exhale} out. The breath rhythm from the pose you picked. No holds.`,
+    phases: [inPhase(inhale), outPhase(exhale)],
   };
 }
 
 const POSE_PRESET = readPosePreset();
-const PRESETS: BreathPreset[] = POSE_PRESET ? [POSE_PRESET, ...BASE_PRESETS] : BASE_PRESETS;
+const PRESETS: BreathPreset[] = [
+  ...(POSE_PRESET ? [POSE_PRESET] : []),
+  ...SLOW_PRESETS,
+  ...PRANAYAMA_PRESETS,
+];
+
+interface PranayamaCard {
+  presetId: string;
+  title: string;
+  english: string;
+  label: string;
+  labelClass: string;
+  counts: string;
+  body: string;
+}
+
+const PRANAYAMA_GUIDE: PranayamaCard[] = [
+  {
+    presetId: "nadi-shodhana",
+    title: "Nadi Shodhana",
+    english: "Alternate Nostril Breathing",
+    label: "Traditional practice",
+    labelClass: "badge-traditional",
+    counts: "4 in / 2 hold / 6 out, each side",
+    body: "A traditional pranayama that breathes through one nostril at a time. Close one nostril gently with a finger or thumb. Breathe in through the open nostril, pause softly, then breathe out through the other side. The timer repeats both sides.",
+  },
+  {
+    presetId: "ujjayi",
+    title: "Ujjayi",
+    english: "Ocean Breath",
+    label: "Traditional practice",
+    labelClass: "badge-traditional",
+    counts: "4 in / 6 out, no hold",
+    body: "A soft, slightly narrowed throat breath with a quiet whisper. It is often used in Hatha and Vinyasa classes. Keep the sound gentle.",
+  },
+  {
+    presetId: "dirga",
+    title: "Dirga Pranayama",
+    english: "Three-Part Breath",
+    label: "Traditional practice",
+    labelClass: "badge-traditional",
+    counts: "4 in / 6 out, no hold",
+    body: "A slow breath that fills the belly, then the ribs, then the chest, and softens in reverse on the exhale.",
+  },
+  {
+    presetId: "bhramari",
+    title: "Bhramari",
+    english: "Humming Bee Breath",
+    label: "Traditional practice",
+    labelClass: "badge-traditional",
+    counts: "4 in / 6 out with a soft hum",
+    body: "A soft humming sound on the exhale. Keep the hum gentle and stop if it feels straining.",
+  },
+  {
+    presetId: "kumbhaka",
+    title: "Gentle Hold",
+    english: "Antar Kumbhaka",
+    label: "Traditional practice",
+    labelClass: "badge-traditional",
+    counts: "4 in / 2 hold / 6 out",
+    body: "Kumbhaka means breath retention. Here it is a short 2-second pause after the inhale only. Holds are optional and never forced. Breathe out sooner at any time.",
+  },
+  {
+    presetId: "box",
+    title: "Box Breathing",
+    english: "Equal counts with pauses",
+    label: "Modern technique",
+    labelClass: "badge-diff",
+    counts: "4 in / 4 hold / 4 out / 4 hold",
+    body: "Equal counts with a pause after the inhale and after the exhale. It is a modern pacing method, not classical pranayama. Keep the pauses soft and skip them if they feel uncomfortable.",
+  },
+];
+
+const PRANAYAMA_IDS = new Set(PRANAYAMA_PRESETS.map((p) => p.id));
 
 let current: BreathPreset = PRESETS[0];
 let started = false;
@@ -165,20 +401,34 @@ function setEnergyDot(t: number): void {
 const smooth = (t: number): number => t * t * (3 - 2 * t);
 
 interface PhaseInfo {
-  kind: "inhale" | "exhale";
+  phase: BreathPhase;
   elapsedMs: number;
   durationMs: number;
   progress: number;
 }
 
+function cycleMs(): number {
+  return current.phases.reduce((sum, p) => sum + p.seconds * 1000, 0);
+}
+
 function phaseInfo(): PhaseInfo {
-  const inhaleMs = current.inhale * 1000;
-  const exhaleMs = current.exhale * 1000;
-  const p = elapsedMs % (inhaleMs + exhaleMs);
-  if (p < inhaleMs) {
-    return { kind: "inhale", elapsedMs: p, durationMs: inhaleMs, progress: p / inhaleMs };
+  const total = cycleMs();
+  const p = total > 0 ? elapsedMs % total : 0;
+  let acc = 0;
+  for (const phase of current.phases) {
+    const dur = phase.seconds * 1000;
+    if (p < acc + dur) {
+      return { phase, elapsedMs: p - acc, durationMs: dur, progress: dur > 0 ? (p - acc) / dur : 1 };
+    }
+    acc += dur;
   }
-  return { kind: "exhale", elapsedMs: p - inhaleMs, durationMs: exhaleMs, progress: (p - inhaleMs) / exhaleMs };
+  const last = current.phases[current.phases.length - 1];
+  return {
+    phase: last,
+    elapsedMs: last.seconds * 1000,
+    durationMs: last.seconds * 1000,
+    progress: 1,
+  };
 }
 
 function setText(id: string, text: string): void {
@@ -200,45 +450,55 @@ function updateFrame(): void {
   if (!started) {
     setText("breath-phase", "Ready");
     setText("breath-count", "—");
-    setText("breath-hint", `${current.name}. Press Start when you are ready. Breathe at your own pace.`);
+    setText(
+      "breath-hint",
+      `${current.name} (${current.counts}). Press Start when you are ready. Breathe at your own pace.`,
+    );
     orb.className = "pacer-orb is-idle";
     orb.style.setProperty("--pacer-scale", "0.74");
     setEnergyDot(0.5);
-    announce(`Ready. ${current.name}.`);
+    announce(`Ready. ${current.name}. ${current.counts}.`);
     return;
   }
 
   const info = phaseInfo();
-  const isIn = info.kind === "inhale";
+  const ph = info.phase;
   const remaining = Math.max(1, Math.ceil((info.durationMs - info.elapsedMs) / 1000));
+  const kindClass =
+    ph.kind === "inhale" ? "is-inhale" : ph.kind === "exhale" ? "is-exhale" : "is-hold";
 
-  setText("breath-phase", playing ? (isIn ? "Breathe in" : "Breathe out") : "Paused");
+  setText("breath-phase", playing ? ph.label : "Paused");
   setText("breath-count", String(remaining));
   setText(
     "breath-hint",
-    playing
-      ? isIn
-        ? "Let the breath come in softly through the nose."
-        : "Let the breath leave slowly and softly."
-      : "Paused. Press Resume to continue when you are ready.",
+    playing ? ph.hint : "Paused. Press Resume to continue when you are ready.",
   );
-  orb.className = `pacer-orb ${isIn ? "is-inhale" : "is-exhale"}`;
+  orb.className = `pacer-orb ${kindClass}`;
 
   if (!reduced.matches) {
     const eased = smooth(info.progress);
-    const scale = isIn ? 0.64 + 0.36 * eased : 1 - 0.36 * eased;
+    let scale = 1;
+    let dotT = 0.5;
+    if (ph.kind === "inhale") {
+      scale = 0.64 + 0.36 * eased;
+      dotT = eased;
+    } else if (ph.kind === "hold-in") {
+      scale = 1;
+      dotT = 1;
+    } else if (ph.kind === "exhale") {
+      scale = 1 - 0.36 * eased;
+      dotT = 1 - eased;
+    } else {
+      scale = 0.64;
+      dotT = 0;
+    }
     orb.style.setProperty("--pacer-scale", scale.toFixed(3));
-    // Inhale: the gold dot rises along the central channel. Exhale: it settles back down.
-    setEnergyDot(isIn ? eased : 1 - eased);
+    // Inhale: the gold dot rises along the central channel. Hold: it rests.
+    // Exhale: it settles back down. Hold out: it rests at the base.
+    setEnergyDot(dotT);
   }
 
-  announce(
-    playing
-      ? isIn
-        ? `Breathe in for ${current.inhale} seconds.`
-        : `Breathe out for ${current.exhale} seconds.`
-      : "Paused. Press Resume to continue.",
-  );
+  announce(playing ? ph.announce : "Paused. Press Resume to continue.");
 }
 
 function updatePlayUi(): void {
@@ -261,11 +521,44 @@ function resetGuide(): void {
   updateFrame();
 }
 
+function selectPreset(preset: BreathPreset): void {
+  current = preset;
+  document.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.preset === preset.id));
+  });
+  const note = document.getElementById("pattern-note");
+  if (note) note.textContent = preset.note;
+  resetGuide();
+}
+
 function render(): void {
   const app = document.getElementById("app")!;
-  const patternButtons = PRESETS.map(
-    (p) =>
-      `<button type="button" data-preset="${esc(p.id)}" aria-pressed="${p.id === current.id}">${esc(p.name)}</button>`,
+
+  const presetButton = (p: BreathPreset): string =>
+    `<button type="button" data-preset="${esc(p.id)}" aria-pressed="${p.id === current.id}">` +
+    `<span class="preset-name">${esc(p.name)}</span>` +
+    `<span class="preset-counts">${esc(p.counts)}</span></button>`;
+
+  const patternGroups = GROUP_ORDER.map((group) => {
+    const list = PRESETS.filter((p) => p.group === group);
+    if (list.length === 0) return "";
+    return `<div class="pattern-group">
+      <h3 class="pattern-group-title">${esc(GROUP_LABELS[group])}</h3>
+      <div class="pattern-row" role="group" aria-label="${esc(GROUP_LABELS[group])}">${list.map(presetButton).join("")}</div>
+    </div>`;
+  }).join("");
+
+  const pranayamaCards = PRANAYAMA_GUIDE.map(
+    (card) => `
+      <article class="pranayama-card">
+        <div class="pranayama-card-head">
+          <h3>${esc(card.title)} <span class="muted">(${esc(card.english)})</span></h3>
+          <span class="badge ${card.labelClass}">${esc(card.label)}</span>
+        </div>
+        <p class="small"><strong>Counts:</strong> ${esc(card.counts)}</p>
+        <p class="small">${esc(card.body)}</p>
+        <button type="button" data-preset-jump="${esc(card.presetId)}">Use this timer</button>
+      </article>`,
   ).join("");
 
   app.innerHTML = `
@@ -279,25 +572,28 @@ function render(): void {
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
-      <h1>Breathwork — A simple visual breathing guide</h1>
+      <h1>Breathwork and Pranayama — A simple visual breathing guide</h1>
       <p class="mission-line"><strong>Mission:</strong> ${esc(MISSION)}</p>
       <p class="muted">
-        Follow the circle: it grows as you breathe in and softens as you breathe out.
-        The words and the count guide you, so you can match only as much as feels comfortable.
-        No breath holds and no fast breathing.
+        Follow the circle: it grows as you breathe in, holds steady during a gentle hold, and softens as you
+        breathe out. The words and the count guide you, so you can match only as much as feels comfortable.
+        The slow paces use no holds. The pranayama practices add short, optional holds and traditional techniques.
+        No fast breathing.
       </p>
     </header>
 
     <section class="safety compact" role="note" aria-label="Safety notice">
-      <p><strong>Educational tool only — not medical advice.</strong> Breathe at your own pace. Never force a breath or hold your breath.
-      Stop if you feel dizzy, lightheaded, chest pressure, or short of breath, and return to normal breathing.
-      Talk to a doctor first if you are pregnant or have a heart, breathing, or panic condition.</p>
+      <p><strong>Educational tool only — not medical advice.</strong> Breathe at your own pace. Breath holds are
+      optional: keep them short and gentle and never force or strain. Breathe normally and stop if you feel dizzy,
+      lightheaded, anxious, chest pressure, or short of breath. Talk to a doctor first if you are pregnant, have high
+      or low blood pressure, a heart, breathing, eye, or seizure condition, or a history of fainting or panic.
+      Fast breathing is not included.</p>
     </section>
 
     <section id="breath-guide" class="breath-layout" aria-label="Visual breathing guide">
       <div class="diagram-panel breath-panel">
         <h2>Follow the circle</h2>
-        <div class="pattern-row" role="group" aria-label="Choose a breathing pace">${patternButtons}</div>
+        <div class="pattern-groups">${patternGroups}</div>
         <p id="pattern-note" class="muted small pattern-note">${esc(current.note)}</p>
 
         <div class="pacer-stage" aria-hidden="true">
@@ -315,17 +611,18 @@ function render(): void {
         <p id="breath-hint" class="breath-hint">Press Start when you are ready. Breathe at your own pace.</p>
         <p id="breath-live" class="sr-only" aria-live="polite"></p>
         <p id="reduced-note" class="muted small" hidden>
-          Reduced motion is on. The circle stays still; follow the words and the count instead.
+          Reduced motion is on. The circle and dot stay still; follow the words and the count instead.
         </p>
       </div>
 
       <div class="explain-panel breath-side">
         <h2>Energy and the breath <span class="badge badge-traditional">Traditional / symbolic</span></h2>
         <div class="breath-energy-wrap">
-          <svg id="breath-energy" role="img" aria-label="Symbolic body diagram: seven chakra centers along the spine, with a gold dot that rises on the inhale and settles down on the exhale. Traditional and symbolic, not anatomy."></svg>
+          <svg id="breath-energy" role="img" aria-label="Symbolic body diagram: seven chakra centers along the spine, with a gold dot that rises on the inhale, rests at the crown during a gentle hold, and settles down on the exhale. Traditional and symbolic, not anatomy."></svg>
           <p class="small">
-            In yogic tradition, energy is pictured rising along the central channel on the inhale
-            and settling down on the exhale. The gold dot follows the same breath cycle as the circle.
+            In yogic tradition, energy is pictured rising along the central channel on the inhale,
+            resting at the crown during a gentle hold, and settling down on the exhale. Prana is also
+            pictured moving with the breath. The gold dot follows the same breath cycle as the circle.
             This is a symbolic map, not a measured finding.
           </p>
         </div>
@@ -335,8 +632,9 @@ function render(): void {
         <ul class="plain small">
           <li>Breathe at your own pace. Matching the circle is optional.</li>
           <li>Follow only the words or the count if the moving circle distracts you.</li>
-          <li>Choose a shorter pace (Gentle 3 in / 5 out), or pause at any time with Pause.</li>
-          <li>Never force a breath or hold your breath. Return to normal breathing if you feel uncomfortable.</li>
+          <li>Choose a shorter no-hold pace (Gentle 3 in / 5 out) if holds feel hard.</li>
+          <li>Holds are optional. Breathe out or in sooner, or choose a no-hold pace, if you feel strain or discomfort. Never force a breath.</li>
+          <li>Press Pause at any time and return to normal breathing if you feel uncomfortable.</li>
         </ul>
         <p class="small">
           <a href="/poses.html">Pose cards</a> · <a href="/">Pose table</a> ·
@@ -344,6 +642,30 @@ function render(): void {
           <a href="/journey.html">Energy journey</a> · <a href="/channels.html">Body &amp; channels</a>
         </p>
       </div>
+    </section>
+
+    <section class="panel pranayama-panel" aria-label="Pranayama guide">
+      <div class="pranayama-head">
+        <h2>Pranayama — traditional breath practices <span class="badge badge-traditional">Traditional practice</span></h2>
+        <p>
+          Pranayama is the yogic practice of guiding the breath. It comes from Indian traditions, and classical
+          texts describe kumbhaka (breath retention) as part of the practice. The versions here use simple
+          counts and are educational only. They are not a teacher training and do not replace a qualified teacher.
+        </p>
+      </div>
+      <div class="pranayama-grid">${pranayamaCards}</div>
+      <section class="safety compact holds-note" role="note" aria-label="Breath hold safety">
+        <p><strong>About breath holds (kumbhaka):</strong> Holds are optional. Keep them short and gentle, and never
+        force or strain. Skip the holds and choose a no-hold pace if you feel dizzy, anxious, or short of breath,
+        or if you are pregnant or have a heart, breathing, eye, or seizure condition. Talk to a doctor first if you
+        are unsure.</p>
+      </section>
+      <p class="small muted">
+        Research note: slow breathing at about 6 breaths a minute has the clearest evidence for raising heart rate
+        variability and shifting toward parasympathetic ("rest and digest") activity in lab studies. Evidence for
+        specific pranayama techniques and for breath holds is more limited and varies by person. These practices
+        are a practice aid, not a treatment.
+      </p>
     </section>
 
     <section class="panel" aria-label="What research says about slow breathing and meridians">
@@ -373,7 +695,7 @@ function render(): void {
     <footer class="credits">
       <h2>Credits and respect for the traditions</h2>
       <p>
-        Yoga posture practice, nadis, chakras, and the idea of channels that carry energy come from Indian traditions.
+        Yoga posture practice, pranayama, nadis, chakras, and the idea of channels that carry energy come from Indian traditions.
         Meridian and acupoint theory comes from Chinese medicine. We credit both openly and do not claim to represent
         any lineage or teacher's authority.
       </p>
@@ -387,14 +709,20 @@ function render(): void {
   document.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const preset = PRESETS.find((p) => p.id === btn.dataset.preset);
+      if (preset) selectPreset(preset);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-preset-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = PRESETS.find((p) => p.id === btn.dataset.presetJump);
       if (!preset) return;
-      current = preset;
-      document.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((b) => {
-        b.setAttribute("aria-pressed", String(b.dataset.preset === preset.id));
+      selectPreset(preset);
+      document.getElementById("breath-guide")?.scrollIntoView({
+        behavior: reduced.matches ? "auto" : "smooth",
+        block: "start",
       });
-      const note = document.getElementById("pattern-note");
-      if (note) note.textContent = preset.note;
-      resetGuide();
+      document.getElementById("breath-toggle")?.focus({ preventScroll: true });
     });
   });
 

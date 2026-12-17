@@ -76,7 +76,7 @@ The app started with **25 beginner Hatha poses**; the library was then expanded 
 ### Expansion: body/energy channels and emotions (done)
 
 - **Traditional layer:** 14 TCM channels (with acupoints) and the yogic nadis/chakras are explained on `/channels.html` with schematic diagrams. Each pose record carries `meridianOpenings` and `emotions` (see DATA_MODEL.md §9).
-- **Breathwork visual guide:** `/breath.html` gives a simple circle, phase words, and a large count for slow breathing, with Start/Pause/Resume/Reset, no holds, and a reduced-motion text fallback. Pose cards and the pose table link to it with each pose's own timing. A synchronized gold dot shows symbolic energy rising on the inhale and settling on the exhale.
+- **Breathwork and pranayama visual guide:** `/breath.html` gives a simple circle, phase words, and a large count for slow breathing, with Start/Pause/Resume/Reset, optional short gentle breath holds, and a reduced-motion text fallback. It includes traditional pranayama presets (Nadi Shodhana, Ujjayi, Dirga, Bhramari, gentle antar kumbhaka) and a clearly labelled modern Box breathing pace, with hold safety notes and a pranayama guide section. Pose cards and the pose table link to it with each pose's own timing. A synchronized gold dot shows symbolic energy rising on the inhale, resting at the crown during a gentle hold, and settling on the exhale.
 - **Guided practice (done):** `/practice.html` offers curated sequences for Hatha, Vinyasa, Yin, and Restorative from the existing 50 poses, with swipeable pose-card slides and a side breath timer synced to each pose's `breathCue`. Kundalini has no tagged poses yet, so its tab shows an honest notice and links instead of relabeled poses. Sequences export to `public/data/sequences.json`; manifest schema version is `1.3.0`.
 - **Mission in the content:** every page shows the mission line. The channels page and pose cards state: "Meridians are a traditional model, not a measured anatomical structure," with research findings shown beside that framing and sources.
 - **Labels:** every channel, acupoint, chakra, and emotion link is **Traditional / symbolic**. A research note on each pose says no study shows a specific emotion release.
@@ -293,7 +293,7 @@ Do not start a phase until the prior phase's check passes.
 - 50 Hatha poses in the spec schema; validator passes.
 - Every pose has traditional channel openings (with acupoints), traditional emotion themes, and a research note; all are labeled Traditional / symbolic.
 - `/channels.html` explains both traditional maps, gives diagrams, and states the evidence limits beside the traditional framing.
-- `/breath.html` gives an easy visual breath guide with pause/reset, pose-linked timings, reduced-motion fallback, safety notes, and slow-breathing research.
+- `/breath.html` gives an easy visual breath guide with pause/reset, pose-linked timings, optional gentle pranayama holds, pranayama practices, reduced-motion fallback, safety notes, and slow-breathing research.
 - `/practice.html` lets a user pick a style and sequence, swipe or step through pose slides, and follow the pose's breath timer on the side with pause/reset and reduced-motion support. Kundalini is shown as unavailable with an honest notice rather than mislabeled poses.
 - Every page links to the Breathwork guide and shows the mission line.
 - Every pose has a real image with a recorded credit: a sourced, openly licensed photo or a captioned project illustration.

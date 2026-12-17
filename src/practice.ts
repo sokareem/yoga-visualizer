@@ -568,7 +568,7 @@ function renderStage(): void {
       </div>
       <aside class="practice-breath-panel" aria-label="Breath timer for this pose">
         <h2>Breath timer</h2>
-        <p class="muted small">Follows this pose's breath cue. Each pose starts again on an inhale. Breathe at your own pace.</p>
+        <p class="muted small">Follows this pose's breath cue (inhale and exhale only). Optional pranayama holds are in the full Breathwork guide. Breathe at your own pace.</p>
         <div class="pacer-stage compact" aria-hidden="true">
           <div class="pacer-orb is-idle" id="pp-orb"></div>
           <div class="pacer-readout">
@@ -709,7 +709,7 @@ function render(): void {
     <section class="panel" aria-label="About the sequences and tradition">
       <div>
         <h2>How these sequences work</h2>
-        <p class="small">Each sequence is a curated order of existing poses from the 50-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. The side breath timer resets to an inhale on each new pose and has Start, Pause, Resume, and Reset controls. No breath holds and no fast breathing are used.</p>
+        <p class="small">Each sequence is a curated order of existing poses from the 50-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. The side breath timer resets to an inhale on each new pose and has Start, Pause, Resume, and Reset controls. It adds no breath holds; optional gentle pranayama holds are in the Breathwork guide.</p>
         <p class="small"><strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Energy points, energy flow, channel links, and emotions are traditional / symbolic maps, not measurements. Current evidence does not show meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019); <a href="/channels.html#research-findings">read the cited research notes</a>. Swipe or use the arrow keys to move through the slides; follow the breath only as much as feels comfortable.</p>
       </div>
       <div>

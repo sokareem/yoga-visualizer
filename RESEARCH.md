@@ -292,7 +292,17 @@ doi:10.1089/acm.2014.0397) linked yoga-related vertebral compression fractures m
 flexed postures in people with osteoporosis. Beginners should avoid headstand, lotus, and
 forceful breathing until taught well.
 
-## 9. Acupoints: traditional cautions
+## 9. Pranayama and breath holds
+
+**Label: Traditional practice; slow-breathing physiology is Well-studied; specific pranayama techniques and holds are Emerging or limited.**
+
+- **What pranayama is:** the yogic practice of guiding the breath, from Indian traditions. Classical Hatha texts (for example the *Hatha Yoga Pradipika*) describe pranayama and kumbhaka (breath retention). Practice styles and instructions vary by lineage and teacher.
+- **Practices shown in the app:** Nadi Shodhana (alternate nostril), Ujjayi (ocean breath), Dirga (three-part breath), Bhramari (humming), and a short gentle antar kumbhaka (hold after the inhale). Box breathing (equal 4-4-4-4) is a modern pacing method, not classical pranayama, and is labelled **Modern technique** in the app.
+- **Evidence:** slow breathing near 6 breaths a minute is linked with higher heart rate variability and parasympathetic activity in lab studies (Zaccaro et al. 2018; Russo et al. 2017). Research on specific pranayama techniques is smaller and less consistent, and evidence for breath holds is limited. The app presents these practices as a practice aid, not a treatment.
+- **Safety:** breath holds can cause dizziness, lightheadedness, or fainting and are not safe for everyone. Holds in the app are optional, short (2-4 seconds), and never forced. People who are pregnant or have high or low blood pressure, a heart, breathing, eye, or seizure condition, or a history of fainting or panic should skip holds and talk to a doctor first. Fast breathing (such as breath of fire) is not included. Forceful pranayama is listed among yoga adverse events (Cramer, Krucoff & Dobos 2013).
+- **Label rule:** traditional techniques say "traditional practice" and never claim to move qi, open meridians, or cure disease. Effect claims stay separate and linked to slow-breathing sources only.
+
+## 10. Acupoints: traditional cautions
 
 - LI-4 Hegu, SP-6 Sanyinjiao, and CV-4 Guanyuan are traditionally cautioned against
   needling in pregnancy. This app gives no needling or pressing instructions.
@@ -300,7 +310,7 @@ forceful breathing until taught well.
   trained practitioner; needling there carries risk of lung injury.
 - The app describes points for cultural and educational understanding only.
 
-## 10. Limitations and review status
+## 11. Limitations and review status
 
 - This is a summary, not a systematic review. Search was targeted, not exhaustive.
 - Certainty labels simplify nuanced evidence. GRADE ratings vary by outcome.
@@ -352,3 +362,5 @@ forceful breathing until taught well.
 36. Jasien JV, Jonas JB, de Moraes CG, Ritch R. Intraocular pressure rise in subjects with and without glaucoma during four common yoga positions. *PLOS ONE*. 2015;10(12):e0144505. doi:10.1371/journal.pone.0144505
 37. Mooventhan & Nivethitha; Tyagi A, Cohen M. Yoga and heart rate variability: a meta-analysis. *Front Psychol*. 2016.
 38. Zaccaro A, et al. How breath-control can change your life. *Front Hum Neurosci*. 2018.
+39. Svatmarama. *Hatha Yoga Pradipika* (classical Hatha yoga text, 15th century CE), chapters on pranayama and kumbhaka.
+40. Russo MA, Santarelli DM, O'Rourke D. The physiological effects of slow breathing in the healthy human. *Breathe*. 2017;13(4):298-309. doi:10.1183/20734735.009817

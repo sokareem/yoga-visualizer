@@ -30,7 +30,7 @@ Reduced motion is supported on every page. Planned for later: a high-contrast op
   - have a recent injury, surgery, or a herniated disc,
   - feel dizzy, faint, or short of breath.
 - **Stop if you feel pain, dizziness, chest pressure, or numbness.** Return to normal breathing and rest.
-- **Never force a breath hold or a fast breath** (for example "breath of fire" or long holds). They are not part of the v1 starter set.
+- **Never force a breath hold or a fast breath.** Breath holds in this app are optional, short (2-4 seconds), and gentle. Fast breathing (for example "breath of fire") is not included.
 - The app does not replace a teacher, doctor, or therapist. It does not treat or cure any condition.
 
 ### 3. Honesty about uncertainty
@@ -69,7 +69,7 @@ npm run dev       # http://127.0.0.1:5173/  (table page)
                   # /poses.html (pose cards: photo, energy points, channels, emotions)
                   # /practice.html (guided practice: sequences, swipe slides, side breath timer)
                   # /journey.html (energy journey)
-                  # /breath.html (breathwork visual guide)
+                  # /breath.html (breathwork and pranayama visual guide)
                   # /channels.html (body & energy channels: traditions + research)
                   # /quad.html (GLSL smoke test)
 npm run validate  # check pose data against the schema rules
@@ -183,18 +183,21 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - **Five practice stages:** grounding to begin, rising through active poses, expanding or centering in held poses, circulating with breath, and settling into stillness. Stage pose lists, counts, and links are built from the `energyFlow` data, so they always match the library.
 - **Reduced motion:** the dots rest still, the play button is disabled, and all explanations and stage content stay readable.
 
-## Breathwork visual guide
+## Breathwork and pranayama visual guide
 
-`/breath.html` (linked in the main nav on every page) is a simple visual breathing guide for people who find it hard to match a breath rhythm.
+`/breath.html` (linked in the main nav on every page) is a simple visual breathing guide for people who find it hard to match a breath rhythm, now with optional gentle breath holds and pranayama practices.
 
-- **Pacer:** a large circle grows on the inhale and softens on the exhale. A clear phase word ("Breathe in" / "Breathe out") and a large countdown number sit on the circle, so users can follow the circle, the words, or the count alone.
-- **Paces:** Calm 4 in / 6 out (about 6 breaths a minute), Gentle 3 in / 5 out, Even 4 in / 4 out, and Long exhale 4 in / 8 out. Pose cards and the pose table link to the guide with that pose's own counts, for example `/breath.html?in=4&out=6`.
-- **Control and safety:** Start, Pause, Resume, and Reset buttons. No breath holds and no fast breathing. The guide states that matching is optional and to stop and return to normal breathing if uncomfortable.
-- **Energy next to the breath:** a small schematic body with seven centers shows a gold dot rising on the inhale and settling on the exhale. It carries the **Traditional / symbolic** label and says it is not a measured finding.
+- **Pacer:** a large circle grows on the inhale, holds steady during a gentle hold, and softens on the exhale. A clear phase word ("Breathe in", "Hold gently", "Breathe out") and a large countdown number sit on the circle, so users can follow the circle, the words, or the count alone.
+- **Paces:** four no-hold paces - Calm 4 in / 6 out (about 6 breaths a minute), Gentle 3 in / 5 out, Even 4 in / 4 out, and Long exhale 4 in / 8 out. Pose cards and the pose table link to the guide with that pose's own counts, for example `/breath.html?in=4&out=6`.
+- **Pranayama practices:** Nadi Shodhana (alternate nostril, 4 in / 2 hold / 6 out each side), Ujjayi (ocean breath), Dirga (three-part breath), Bhramari (humming), a gentle 2-second hold after the inhale (antar kumbhaka), and modern Box breathing (4-4-4-4). Traditional practices carry the **Traditional practice** label; Box breathing is labelled **Modern technique** because it is not classical pranayama.
+- **Breath holds:** holds are optional, short (2-4 seconds), and never forced. The timer shows a pause phase with words and a count, keeps the circle steady, and rests the symbolic energy dot. A hold safety note says to skip holds and choose a no-hold pace if holds feel uncomfortable, and lists who should talk to a doctor first.
+- **Control and safety:** Start, Pause, Resume, and Reset buttons. No fast breathing. The guide states that matching is optional, that holds are optional, and to stop and return to normal breathing if uncomfortable.
+- **Energy next to the breath:** a small schematic body with seven centers shows a gold dot rising on the inhale, resting at the crown during a hold, and settling on the exhale. It carries the **Traditional / symbolic** label and says it is not a measured finding.
 - **Reduced motion:** the circle and dot rest still, with a visible note. The words and count still guide each phase.
-- **Research and safety panel:** states what research finds for slow breathing (Well-studied label, with sources), says effects vary and this is not treatment, and repeats the safety advice.
+- **Research and honesty panel:** states what research finds for slow breathing (Well-studied label, with sources), says evidence for specific pranayama techniques and holds is more limited, says this is not treatment, and repeats the safety advice.
 - **Shared mission:** the header shows the mission line. The meridian panel repeats that meridians are a traditional model, not a measured anatomical structure, and links to the channel guide and research.
-- **Data:** pose timings come from each pose's `breathCue`; the guide presets live in `src/breath.ts`.
+- **Data:** pose timings come from each pose's `breathCue`; the timer presets (slow paces and pranayama) and the pranayama guide cards live in `src/breath.ts`.
+- **Practice page:** the side breath timer on `/practice.html` follows each pose's own inhale and exhale cue and adds no holds. It links to `/breath.html` for the pranayama holds.
 
 ## Files
 
@@ -206,7 +209,7 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - `src/mission.ts` — shared mission and tradition wording
 - `src/meridianDiagram.ts` — schematic body and chakra diagrams (SVG)
 - `src/channels.ts` — Body & channels page (map, nadis/chakras, research cards)
-- `breath.html`, `src/breath.ts` — Breathwork visual guide (pacer, countdown, energy-flow dot, research notes)
+- `breath.html`, `src/breath.ts` — Breathwork and pranayama visual guide (pacer with gentle holds, pranayama presets and guide cards, countdown, energy-flow dot, research notes)
 - `practice.html`, `src/practice.ts`, `src/data/sequences.ts` — Guided practice (style tabs, sequences, swipe slides, side breath timer)
 - `src/validation.ts` — schema validator (also checks channel/point rules and image files)
 - `src/export.ts` — open-data JSON export (poses, channels, sequences, manifest)

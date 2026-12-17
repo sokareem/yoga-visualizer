@@ -422,9 +422,38 @@ button:disabled { opacity: 0.6; cursor: default; }
   margin: 16px 0;
 }
 .breath-panel { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pattern-groups { width: 100%; }
+.pattern-group { margin: 4px 0 8px; }
+.pattern-group-title { margin: 6px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .pattern-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
+.pattern-row button { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.2; padding: 5px 9px; }
+.preset-name { font-size: 12px; font-weight: 600; }
+.preset-counts { font-size: 11px; opacity: .82; font-variant-numeric: tabular-nums; }
 .pattern-row button[aria-pressed="true"] { background: #e9e4fb; border-color: #6b5fc9; font-weight: 700; }
-.pattern-note { min-height: 2.8em; margin: 4px 0 8px; max-width: 48ch; }
+.pattern-note { min-height: 2.8em; margin: 4px 0 8px; max-width: 52ch; }
+.pacer-orb.is-hold {
+  background: radial-gradient(circle at 32% 28%, #f1eefb, #c7bde6 62%, #9b8fc9);
+  border-color: #6b5fc9;
+  box-shadow: 0 0 0 10px rgba(107, 95, 201, 0.2);
+}
+.pranayama-panel { display: block; margin: 16px 0; }
+.pranayama-head p { margin: 6px 0; }
+.pranayama-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 10px 0; }
+.pranayama-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfbfd;
+}
+.pranayama-card h3 { margin: 0; font-size: 15px; }
+.pranayama-card h3 .muted { font-weight: 400; font-size: 12px; }
+.pranayama-card p { margin: 2px 0; }
+.pranayama-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.pranayama-card button { align-self: flex-start; margin-top: 4px; font-weight: 600; }
+.holds-note { margin: 10px 0; }
 .pacer-stage {
   position: relative;
   width: min(300px, 76vw);
