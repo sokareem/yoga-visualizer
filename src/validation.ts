@@ -1,6 +1,7 @@
 import type { CenterDef, BreathPatternDef, Pose, PracticeSequence, CenterId } from "./data/types";
 import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH } from "./data/channels";
 import { MERIDIAN_PROFILES } from "./data/meridianProfiles";
+import { ACTIVE_THRESHOLD, MAX_ACTIVE_POINTS, SUBTLE_THRESHOLD } from "./energyDetection";
 
 const STYLES = new Set(["hatha", "vinyasa", "yin", "kundalini", "restorative", "tantra"]);
 const DIFFICULTIES = new Set(["beginner", "intermediate", "advanced"]);
@@ -164,6 +165,17 @@ export function validatePoses(
         if (!nonEmpty(ec.sourceRef)) errors.push(`${tag}: ${ec.center} sourceRef is empty`);
       }
       if (pose.energyCenters.length === 0) errors.push(`${tag}: energyCenters is empty`);
+      if (pose.energyCenters.length > MAX_ACTIVE_POINTS) {
+        errors.push(`${tag}: energyCenters must have at most ${MAX_ACTIVE_POINTS} entries (got ${pose.energyCenters.length})`);
+      }
+      for (const ec of pose.energyCenters) {
+        if (ec.activationScore < SUBTLE_THRESHOLD) {
+          errors.push(`${tag}: ${ec.center} score must be at least ${SUBTLE_THRESHOLD} (got ${ec.activationScore})`);
+        }
+      }
+      if (!pose.energyCenters.some((ec) => ec.activationScore >= ACTIVE_THRESHOLD)) {
+        errors.push(`${tag}: needs at least one active center at or above ${ACTIVE_THRESHOLD}`);
+      }
     }
 
     if (!Array.isArray(pose.physiologyEffects)) {

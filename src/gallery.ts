@@ -6,6 +6,12 @@ import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { evidenceForCenter, evidenceForSourceRef } from "./data/evidence";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { meridianSvg, channelChips } from "./meridianDiagram";
+import {
+  BAND_LABELS,
+  DETECTION_METHOD,
+  DETECTION_SHORT_NOTE,
+  detectEnergyPoints,
+} from "./energyDetection";
 import type { CenterDef, Pose, PoseImage, SpineLine } from "./data/types";
 
 const centerById = new Map(CENTERS.map((c) => [c.id, c]));
@@ -40,24 +46,40 @@ function renderCredit(pose: Pose): string {
 }
 
 function renderCenters(pose: Pose): string {
-  const rows = pose.energyCenters
-    .map((ec) => {
-      const def = centerById.get(ec.center);
+  const detection = detectEnergyPoints(pose);
+  const rows = detection.active
+    .map((c) => {
+      const ec = pose.energyCenters.find((x) => x.center === c.center)!;
+      const def = centerById.get(c.center);
       const ev = evidenceForCenter(ec);
       return `
-        <li class="center-row" title="${esc(ev.note)}">
-          <span class="swatch" style="background:${centerColor(ec.center)}" aria-hidden="true"></span>
-          <span class="center-name">${esc(def?.english ?? ec.center)} <em>(${esc(ec.center)})</em></span>
-          <span class="score">${ec.activationScore.toFixed(2)}</span>
-          <span class="badge badge-traditional">${esc(ev.label)}</span>
+        <li class="center-row" title="${esc(`${c.reasons.join(" ")} ${ev.note}`)}">
+          <span class="swatch" style="background:${centerColor(c.center)}" aria-hidden="true"></span>
+          <span class="center-name">${esc(def?.english ?? c.center)} <em>(${esc(c.center)})</em></span>
+          <span class="score">${c.score.toFixed(2)}</span>
+          <span class="badge band-${c.band}">${esc(BAND_LABELS[c.band])}</span>
         </li>`;
     })
     .join("");
-  const missing = CENTERS.filter((c) => !pose.energyCenters.some((ec) => ec.center === c.id));
-  const missingNote = missing.length
-    ? `<p class="muted small">Not active (score 0): ${missing.map((c) => esc(c.english)).join(", ")}</p>`
+  const quiet = detection.quiet;
+  const quietNote = quiet.length
+    ? `<p class="muted small">Quiet or subtle: ${quiet
+        .map((c) => `${esc(c.english)}${c.listed ? ` (${BAND_LABELS[c.band].toLowerCase()} ${c.score.toFixed(2)})` : " (quiet)"}`)
+        .join(", ")}</p>`
     : "";
-  return `<ul class="centers">${rows}</ul>${missingNote}`;
+  const reasons = detection.active
+    .map(
+      (c) =>
+        `<li><strong>${esc(c.english)}</strong> (${c.score.toFixed(2)}, ${esc(BAND_LABELS[c.band])}): ${esc(c.reasons.join(" "))}</li>`,
+    )
+    .join("");
+  return `<ul class="centers">${rows}</ul>${quietNote}
+    <p class="small detection-basis"><strong>How these points were detected:</strong> ${esc(detection.basis)} <span class="muted">${esc(DETECTION_SHORT_NOTE)}</span></p>
+    <details class="small detection-details">
+      <summary>Why each active point scored this way</summary>
+      <ul class="plain">${reasons}</ul>
+      <p class="muted small">${esc(DETECTION_METHOD)}</p>
+    </details>`;
 }
 
 function renderMeridianBox(pose: Pose): string {
@@ -132,6 +154,7 @@ function renderCard(pose: Pose): string {
           </div>
         </div>
         <h3>Active energy points (chakras) <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+        <p class="muted small">Active score: 0.40 and above. Bands: Strong 0.75+, Moderate 0.55+, Gentle 0.40+. Subtle points below 0.40 show as open rings.</p>
         ${renderCenters(pose)}
         <div class="flow-box">
           <h3>Energy flow <span class="badge badge-traditional">Traditional / symbolic</span></h3>
@@ -162,7 +185,8 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number, spine
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
   svg.replaceChildren();
 
-  const scoreByCenter = new Map(pose.energyCenters.map((ec) => [ec.center, ec.activationScore]));
+  const detection = detectEnergyPoints(pose);
+  const detectedByCenter = new Map(detection.centers.map((c) => [c.center, c]));
   const { crown, base } = spine;
   const at = (t: number): [number, number] => [
     (base[0] + (crown[0] - base[0]) * t) * W,
@@ -184,20 +208,23 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number, spine
   );
 
   const activeDesc: string[] = [];
-  const inactiveDesc: string[] = [];
+  const quietDesc: string[] = [];
 
   for (const c of CENTERS) {
-    const score = scoreByCenter.get(c.id) ?? 0;
+    const det = detectedByCenter.get(c.id);
+    const score = det?.score ?? 0;
     const [x, y] = at(c.spineAnchor);
     const color = `hsl(${c.hue} 75% 55%)`;
     const g = svgEl("g", {});
     const title = svgEl("title", {});
-    title.textContent =
-      `${c.english} (${c.sanskrit}): ${score > 0 ? score.toFixed(2) + " activation" : "not active"} — traditional / symbolic`;
+    const bandText = det ? BAND_LABELS[det.band].toLowerCase() : "quiet";
+    title.textContent = `${c.english} (${c.sanskrit}): ${
+      det?.active ? `${score.toFixed(2)} active (${bandText})` : det?.listed ? `${score.toFixed(2)} subtle, below active threshold` : "quiet"
+    } — traditional / symbolic`;
     g.appendChild(title);
 
-    if (score > 0) {
-      activeDesc.push(`${c.english} ${score.toFixed(2)}`);
+    if (det?.active) {
+      activeDesc.push(`${c.english} ${score.toFixed(2)} ${bandText}`);
       const coreR = unit * (0.014 + 0.03 * score);
       // Soft halo: larger and stronger for higher activation scores.
       g.appendChild(
@@ -215,8 +242,17 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number, spine
           "stroke-width": Math.max(1.2, unit * 0.003),
         }),
       );
+    } else if (det?.listed) {
+      quietDesc.push(`${c.english} subtle ${score.toFixed(2)}`);
+      g.appendChild(
+        svgEl("circle", {
+          cx: x, cy: y, r: Math.max(4, unit * 0.011),
+          fill: "none", stroke: color, opacity: 0.85,
+          "stroke-width": Math.max(1.4, unit * 0.003),
+        }),
+      );
     } else {
-      inactiveDesc.push(c.english);
+      quietDesc.push(`${c.english} quiet`);
       g.appendChild(
         svgEl("circle", {
           cx: x, cy: y, r: Math.max(3, unit * 0.008),
@@ -232,9 +268,10 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number, spine
   const label =
     `Energy center overlay for ${pose.names.english}. ` +
     `Active: ${activeDesc.join(", ") || "none"}. ` +
-    `Not active: ${inactiveDesc.join(", ") || "none"}. ` +
+    `Quiet or subtle: ${quietDesc.join(", ") || "none"}. ` +
     `Energy flow: ${pose.energyFlow.name}. ${pose.energyFlow.description}. ` +
-    `Energy scores and flow are traditional and symbolic, not measured.`;
+    `Detection basis: ${detection.basis} ` +
+    `Energy scores, detection, and flow are traditional and symbolic, not measured.`;
   svg.setAttribute("aria-label", label);
 }
 
@@ -386,8 +423,8 @@ function render(): void {
       <p class="mission-line"><strong>Mission:</strong> ${esc(MISSION)}</p>
       <p class="muted">
         ${withPhoto} poses have a licensed real photo (CC0, public domain, or CC BY / CC BY-SA), with credit and source linked under each image.${illustrationNote}
-        Node size and glow show the traditional activation score for each energy point (chakra); node color is the center's fixed hue.
-        Each card also shows a schematic channel map with traditionally linked meridians and acupoints, traditional emotion themes, and a research note.
+        Active energy points are refined by a symbolic rule-based detector from each pose's energy flow, spine line, breath cue, and traditional channel links. Node size and glow show the score; node color is the center's fixed hue.
+        Each card also shows the detection basis and reasons, a schematic channel map with traditionally linked meridians and acupoints, traditional emotion themes, and a research note.
         <a href="/">Pose table (full details)</a>
         · <a href="/practice.html">Guided practice sequences</a>
         · <a href="/meditation.html">Guided meditation</a>
@@ -414,11 +451,12 @@ function render(): void {
       <div>
         <h2>Reading the overlay</h2>
         <ul class="plain keys">
-          <li><span class="legend-dot big"></span> Larger, brighter node = higher activation score (0.00–1.00).</li>
-          <li><span class="legend-dot small"></span> Small dashed ring = center not active in this pose (score 0).</li>
+          <li><span class="legend-dot big"></span> Filled, glowing node = active energy point (score 0.40 and above; larger means stronger).</li>
+          <li><span class="legend-dot ring"></span> Open ring = subtle point listed below the active threshold (score 0.25–0.39).</li>
+          <li><span class="legend-dot small"></span> Small dashed ring = quiet center (not listed, score 0).</li>
           <li><span class="legend-swatch" style="background:hsl(130 75% 55%)"></span> Color = the center's fixed hue (e.g. Heart = green). Number in the card list = exact score.</li>
           <li><span class="legend-dot flow"></span> Moving gold dot = symbolic energy flow, paced by the pose's breath cue. Rising goes up the spine; grounding goes down; circulating rises on inhale and returns on exhale; expanding moves out from the middle; centering gathers toward the middle. Poses that are still show no dot.</li>
-          <li><span class="badge badge-traditional">Traditional / symbolic</span> All energy-center scores and flows carry this label.</li>
+          <li><span class="badge badge-traditional">Traditional / symbolic</span> All energy-center scores, detection reasons, and flows carry this label. The detector is a rule-based symbolic map, not a body scan or measurement.</li>
         </ul>
         <p class="muted small">With reduced motion turned on, the gold dots rest still and the flow text stays readable.</p>
       </div>

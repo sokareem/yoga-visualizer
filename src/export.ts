@@ -11,6 +11,14 @@ import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH } from "./data/channels";
 import { PRACTICE_SEQUENCES, KUNDALINI_NOTE, TANTRA_NOTE } from "./data/sequences";
 import { validatePoses, validateSequences } from "./validation";
 import { evidenceForCenter, evidenceForEffect, evidenceForSourceRef } from "./data/evidence";
+import {
+  ACTIVE_THRESHOLD,
+  MODERATE_THRESHOLD,
+  STRONG_THRESHOLD,
+  SUBTLE_THRESHOLD,
+  MAX_ACTIVE_POINTS,
+  DETECTION_METHOD,
+} from "./energyDetection";
 
 const errors = [...validatePoses(POSES, CENTERS, BREATH_PATTERNS), ...validateSequences(POSES, PRACTICE_SEQUENCES)];
 if (errors.length > 0) {
@@ -118,7 +126,7 @@ writeJson("poses.json", {
 });
 
 writeJson("manifest.json", {
-  schemaVersion: "1.5.0",
+  schemaVersion: "1.6.0",
   license: "CC-BY-4.0",
   licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
   attribution: credits.attribution,
@@ -132,6 +140,13 @@ writeJson("manifest.json", {
     acupoints: ACUPOINTS.length,
     channelResearchNotes: CHANNEL_RESEARCH.length,
     sequences: PRACTICE_SEQUENCES.length,
+  },
+  activeEnergyPointDetector: {
+    symbolic: true,
+    method: DETECTION_METHOD,
+    activeThreshold: ACTIVE_THRESHOLD,
+    bands: { strong: STRONG_THRESHOLD, moderate: MODERATE_THRESHOLD, gentle: ACTIVE_THRESHOLD, subtle: SUBTLE_THRESHOLD },
+    maxActivePoints: MAX_ACTIVE_POINTS,
   },
   files: ["poses.json", "centers.json", "breathPatterns.json", "channels.json", "sequences.json", "evidence.json"],
 });

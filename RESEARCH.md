@@ -349,6 +349,17 @@ forceful breathing until taught well.
 - Human review still needed: a qualified yoga teacher for pose accuracy and photographs,
   and a clinician or researcher for research wording.
 
+## 12. Active energy-point detector (symbolic rules)
+
+**Label: Traditional / symbolic. Not a measurement, body scan, or sensor reading.**
+
+- The app's active chakra scores are not measured data. They are a symbolic teaching map. To make them consistent and explainable, `src/energyDetection.ts` applies a transparent rule-based detector to the curated Hatha seed scores at pose assembly time.
+- **Inputs:** (1) the pose's traditional `energyFlow.direction`; (2) the orientation of its spine line in the image (upright, inverted or folded, level); (3) its breath cue pattern (Ujjayi, extended exhale, slow nasal); and (4) its traditional TCM channel links, mapped to chakra centers by a modern interpretive cross-map. TCM channels and Indian chakras are different traditional systems; the cross-map is not classical in either one.
+- **Refinement:** listed scores move by at most about 0.07 from the curated value, based on how strongly the symbolic signals support that center. A missing center is added only when the signal is 0.48 or more (max 5 listed centers). Scores are capped to 0.25–1.00, rounded to two decimals, and sorted strongest first. Example additions include Heart for Eagle Pose, Crown for Locust Pose, Solar Plexus for Easy Seated Pose, and Heart for Monkey Pose.
+- **Bands:** Strong 0.75+, Moderate 0.55–0.74, Gentle 0.40–0.54 (active), Subtle 0.25–0.39, Quiet below 0.25 or not listed. Active threshold is 0.40. Across the 75 poses the average is 3.2 active points per pose (range 2–5).
+- **What the detector is not:** it does not analyse the photo, measure the body, detect nerves or glands, or produce medical information. No reliable evidence shows chakras, nadis, or prana as discrete anatomy or measurable energy; this is the same position as section 5. The detector only makes the existing traditional / symbolic layer consistent and gives plain reasons for each score. UI labels, tooltips, and the export manifest all say this.
+- **Export:** `public/data/manifest.json` (schema version 1.6.0) includes the detector thresholds and method under `activeEnergyPointDetector`; `public/data/poses.json` contains the refined `energyCenters` scores.
+
 ## References
 
 1. World Health Organization. *WHO International Standard Terminologies on Traditional Chinese Medicine*. Geneva: WHO; 2022. https://iris.who.int/handle/10665/352306

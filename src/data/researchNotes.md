@@ -114,6 +114,12 @@ for channel research items: `unproven` (**Not established / unsupported**).
 - **Sequences:** `tantra-subtle-body-hatha` and `tantra-seated-centering` use shared library poses with the gentle hold pattern (4 in / 2 hold / 6 out). No pose is tagged as Tantric. `TANTRA_NOTE` and `STYLE_NOTES.tantra` state that these are educational, not a lineage initiation, ritual, or teacher training.
 - **Mission:** `src/mission.ts` now starts the mission line with "Meridians are a traditional model, not a measured anatomical structure." Every page shows it, with research findings shown beside the traditional framing.
 
+## 8. Active energy-point detector
+
+- `src/energyDetection.ts` refines the curated Hatha chakra scores with symbolic rules from energy flow, spine-line orientation, breath cue, and traditional channel links (a symbolic TCM–chakra cross-map). It is traditional / symbolic only, never a measurement or body scan. See `RESEARCH.md` section 12.
+- Bands: Strong 0.75+, Moderate 0.55–0.74, Gentle 0.40–0.54 (active), Subtle 0.25–0.39, Quiet below 0.25 or unlisted. At most 5 centers per pose and at least 1 active center (0.40+), enforced by `src/validation.ts`.
+- UI shows the band badge, detection basis, and collapsible per-center reasons on the table, pose cards, and practice slides. Overlays draw active nodes filled, subtle points as open rings, and quiet centers as dashed rings. `public/data/manifest.json` exports the detector thresholds and method (schema 1.6.0).
+
 ## Rules for edits
 
 1. Never invent a study. If you cannot verify the source, do not set `sourceType: "research"`.

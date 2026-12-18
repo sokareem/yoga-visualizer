@@ -43,7 +43,7 @@ Every claim shows where it comes from and how well it is studied.
 | **Emerging** | Some research, still limited, debated, or model-based. |
 | **Traditional / symbolic** | Inherited yogic tradition or energy framing. Not a measured finding. |
 
-- **Energy centers (chakras) are always "traditional / symbolic."** Chakra scores come from classical Hatha teaching. The app never presents them as measurements.
+- **Energy centers (chakras) are always "traditional / symbolic."** Curated Hatha scores are refined by a rule-based symbolic detector from each pose's flow, spine line, breath cue, and traditional channel links. The app never presents them as measurements or a body scan.
 - **Meridians are a traditional model, not a measured anatomical structure.** Meridian, nadis, and chakra links are symbolic. The app places current research findings next to that traditional framing, with certainty labels and sources.
 - **Breathwork visuals are a practice aid, not a treatment.** Slow breathing research is shown beside the guide, and the guide says plainly that matching the circle is optional.
 - **Physiology effects** cite published research and are labeled by evidence level. Every citation is still listed in `src/data/researchNotes.md` and needs a human check before release.
@@ -72,6 +72,7 @@ npm run dev       # http://127.0.0.1:5173/  (table page)
                   # /journey.html (energy journey)
                   # /breath.html (breathwork and pranayama visual guide)
                   # /channels.html (body & energy channels: traditions + research)
+                  # /tantra.html (Tantra practices, traditions, and research)
                   # /quad.html (GLSL smoke test)
 npm run validate  # check pose data against the schema rules
 npm run export    # write open JSON to public/data/
@@ -80,8 +81,9 @@ npm run build     # typecheck + production build
 
 ## Pose photos, overlay, channels, and emotions
 
-- **Pages:** `/poses.html` shows one card per pose: the body image, an SVG overlay with seven center nodes, the active-center list, a schematic channel map with acupoints, traditional emotion themes, a research note, and the image credit. `/` is the full table. `/channels.html` explains the two traditional maps (TCM channels and yogic nadis/chakras) with diagrams and critical research notes.
-- **Overlay:** node size and glow come from each pose's `energyCenters` score. Color is the center's fixed hue. Centers not listed get a small dashed ring. The overlay reads only the pose data, so the image can later be swapped for a skeleton without changing the overlay.
+- **Pages:** `/poses.html` shows one card per pose: the body image, an SVG overlay with seven center nodes, the active-center list with intensity bands, the detection basis and reasons, a schematic channel map with acupoints, traditional emotion themes, a research note, and the image credit. `/` is the full table. `/channels.html` explains the two traditional maps (TCM channels and yogic nadis/chakras) with diagrams and critical research notes.
+- **Overlay:** filled nodes are active points (score 0.40 and above), sized and glowing by score. Color is the center's fixed hue. Subtle points listed below 0.40 get a small open ring; quiet centers (not listed, score 0) get a small dashed ring. The overlay reads only the pose data, so the image can later be swapped for a skeleton without changing the overlay.
+- **Active energy-point detector (`src/energyDetection.ts`):** refined and improved detection system for all 75 poses. It combines the pose's traditional energy flow, spine-line orientation (upright, inverted or folded, level), breath cue (Ujjayi, extended exhale, slow nasal), and traditional channel links (a symbolic TCM–chakra cross-map). Curated Hatha scores get a small rule-based adjustment, and a missing center is added only when the symbolic signals are strong. Output stays sorted, capped at 5 centers, rounded to two decimals, with at least one active point per pose. Bands: **Strong** 0.75+, **Moderate** 0.55–0.74, **Gentle** 0.40–0.54 (active), **Subtle** 0.25–0.39, **Quiet** below 0.25 or not listed. Active threshold is 0.40. The table, pose cards, and practice slides show the band, the detection basis, and a collapsible "why each active point scored this way" list with plain reasons. Each pose averages 3.2 active points (range 2–5). This is a rule-based symbolic map, not a body scan, sensor reading, or measurement. Channel-to-chakra links are an interpretive cross-map, not classical in either tradition. Manifest schema version is `1.6.0`.
 - **Image status:** all 75 poses have a real image. 74 poses use a sourced, openly licensed photo (5 CC0, 6 public domain, 37 CC BY, and 26 CC BY-SA). 1 pose, Supine Twist (`supta-matsyendrasana`), uses an original flat illustration made for this project (license `own`), captioned "Illustration" in the app. No placeholder remains. The 25 expansion poses use sourced photos from Wikimedia Commons and Flickr; each was checked against the named pose before use.
 - **Why one illustration:** the only openly licensed supine-twist photo found (Wikimedia Commons, "Waist Rotating Pose") shows a two-knee variation (Jathara Parivartanasana), not the one-knee Supta Matsyendrasana described in the pose data. No openly licensed photo of that specific pose was found on Wikimedia Commons or Openverse, so the pose uses an accurate project illustration.
 - **Licensing:** each record stores `creator`, `license`, `alt`, `changes`, and the spine line used by the overlay. Sourced photos also store `licenseUrl` and `sourceUrl`; the validator requires them for every photo. Credits and source links appear under each image and in the exported `poses.json`.
@@ -196,7 +198,7 @@ Image credits (25 expansion poses, poses 51-75):
 - **Sound cues:** synthesized crystal singing-bowl chimes (Web Audio API, no audio files) mark each breath phase so users can follow when facing away from the screen: a bright bowl for inhale, a soft short bowl for a hold, and a low, long bowl for exhale. A double bell marks a new pose, a two-note chime panned left or right marks a side change, and three rising bowls mark completion. A Sound cues switch and Test chime button sit in the breath timer panel; audio starts only after a user gesture and keeps playing through auto-advance. The switch setting is saved in the browser and persists across pages and reloads. The same cues and controls are on `/breath.html` and `/journey.html`.
 - **Side alternation:** one-sided poses carry `sides: 2` in the pose data (28 poses). The practice player runs the left side first, then sounds the side-change chime and resets the timer for the right side before moving to the next pose. A side indicator on the slide and in the timer panel shows the active side, and a Switch side button changes sides by hand. Centered poses have `sides: 1`.
 - **Honesty:** these are educational sequences assembled from the library's own poses. They are not a teacher training, a lineage transmission, or medical treatment. The page repeats the safety notice, mission line, and meridian tradition line.
-- **Open data:** `public/data/sequences.json` exports the sequences, style metadata, optional sequence breath patterns, the Kundalini note, and the Tantra note. Pose records include `sides`. The manifest schema version is `1.5.0`.
+- **Open data:** `public/data/sequences.json` exports the sequences, style metadata, optional sequence breath patterns, the Kundalini note, and the Tantra note. Pose records include `sides` and refined `energyCenters`. The manifest schema version is `1.6.0` and includes the `activeEnergyPointDetector` settings and method.
 
 ## Tantra guide
 
@@ -266,6 +268,7 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - `RESEARCH.md` — critical research notes, certainty labels, and citations
 - `src/data/` — centers, breath patterns, 75 pose records (`poses/`), channel and acupoint registry (`channels.ts`), traditional pose profiles (`meridianProfiles.ts`), source strings, evidence labels
 - `src/data/researchNotes.md` — citation notes and review rules
+- `src/energyDetection.ts` — symbolic active-point detector (flow, spine, breath, channel signals; bands, reasons, and score refinement)
 - `src/mission.ts` — shared mission and tradition wording
 - `src/audio.ts` — synthesized crystal singing-bowl sound cues (Web Audio API)
 - `src/meridianDiagram.ts` — schematic body and chakra diagrams (SVG)

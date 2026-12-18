@@ -5,6 +5,7 @@ import { SEATED_POSES } from "./seated";
 import { EXTENSION_POSES } from "./extension";
 import { EXPANSION_POSES } from "./expansion";
 import { MERIDIAN_PROFILES } from "../meridianProfiles";
+import { refineEnergyCenters } from "../../energyDetection";
 
 // The 75-pose library: standing, floor, seated, and expansion Hatha shapes.
 // Base pose files hold the measured/traditional fields. Traditional channel
@@ -43,7 +44,10 @@ const attach = (pose: PoseBase): Pose => {
   const profile = MERIDIAN_PROFILES[pose.id];
   if (!profile) throw new Error(`Missing meridian profile for pose "${pose.id}"`);
   const sides = pose.sides ?? (TWO_SIDED_POSES.has(pose.id) ? 2 : 1);
-  return { ...pose, sides, ...profile };
+  const full: Pose = { ...pose, sides, ...profile };
+  // The active-point detector refines curated traditional scores from the
+  // pose's symbolic signals. It is traditional / symbolic, never measured.
+  return { ...full, energyCenters: refineEnergyCenters(full) };
 };
 
 export const POSES: Pose[] = BASE_POSES.map(attach);

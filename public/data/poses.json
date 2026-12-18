@@ -89,15 +89,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.8,
-          "sourceType": "traditional",
-          "sourceRef": "Classical Hatha teaching (chakra system)",
-          "evidenceLabel": "Traditional / symbolic",
-          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
-        },
-        {
-          "center": "sahasrara",
-          "activationScore": 0.5,
+          "activationScore": 0.83,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -112,8 +104,16 @@
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
+          "center": "sahasrara",
+          "activationScore": 0.48,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
           "center": "anahata",
-          "activationScore": 0.4,
+          "activationScore": 0.39,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -121,7 +121,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.4,
+          "activationScore": 0.37,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -275,7 +275,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.7,
+          "activationScore": 0.71,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -283,7 +283,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.7,
+          "activationScore": 0.68,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -307,7 +307,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.4,
+          "activationScore": 0.37,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -469,7 +469,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.7,
+          "activationScore": 0.71,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -477,7 +477,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.6,
+          "activationScore": 0.58,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -485,7 +485,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.5,
+          "activationScore": 0.53,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -501,7 +501,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.5,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -662,7 +662,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.7,
+          "activationScore": 0.69,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -670,7 +670,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.7,
+          "activationScore": 0.67,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -678,7 +678,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.6,
+          "activationScore": 0.61,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -686,7 +686,7 @@
         },
         {
           "center": "sahasrara",
-          "activationScore": 0.5,
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -856,7 +856,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.7,
+          "activationScore": 0.72,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -864,7 +864,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.6,
+          "activationScore": 0.58,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1041,7 +1041,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.6,
+          "activationScore": 0.62,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1049,7 +1049,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.5,
+          "activationScore": 0.53,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1057,7 +1057,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.5,
+          "activationScore": 0.48,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1065,7 +1065,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.5,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1073,7 +1073,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.4,
+          "activationScore": 0.37,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1244,7 +1244,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.6,
+          "activationScore": 0.57,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1252,7 +1252,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.5,
+          "activationScore": 0.48,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1260,7 +1260,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.4,
+          "activationScore": 0.43,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1431,7 +1431,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.6,
+          "activationScore": 0.59,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1439,7 +1439,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.5,
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1447,7 +1447,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.4,
+          "activationScore": 0.38,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1608,7 +1608,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.6,
+          "activationScore": 0.62,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1616,15 +1616,15 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.6,
+          "activationScore": 0.58,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
-          "center": "vishuddha",
-          "activationScore": 0.5,
+          "center": "anahata",
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1632,7 +1632,15 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.5,
+          "activationScore": 0.48,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "vishuddha",
+          "activationScore": 0.48,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1792,16 +1800,16 @@
       },
       "energyCenters": [
         {
-          "center": "sahasrara",
-          "activationScore": 0.6,
+          "center": "muladhara",
+          "activationScore": 0.64,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
-          "center": "muladhara",
-          "activationScore": 0.6,
+          "center": "sahasrara",
+          "activationScore": 0.56,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1809,7 +1817,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.5,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1817,7 +1825,7 @@
         },
         {
           "center": "svadhisthana",
-          "activationScore": 0.4,
+          "activationScore": 0.38,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -1997,7 +2005,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.7,
+          "activationScore": 0.69,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2012,14 +2020,6 @@
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
-          "center": "vishuddha",
-          "activationScore": 0.5,
-          "sourceType": "traditional",
-          "sourceRef": "Classical Hatha teaching (chakra system)",
-          "evidenceLabel": "Traditional / symbolic",
-          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
-        },
-        {
           "center": "ajna",
           "activationScore": 0.5,
           "sourceType": "traditional",
@@ -2028,8 +2028,16 @@
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
+          "center": "vishuddha",
+          "activationScore": 0.48,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
           "center": "muladhara",
-          "activationScore": 0.4,
+          "activationScore": 0.42,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2201,7 +2209,7 @@
       "energyCenters": [
         {
           "center": "ajna",
-          "activationScore": 0.6,
+          "activationScore": 0.57,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2209,7 +2217,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.5,
+          "activationScore": 0.54,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2217,7 +2225,7 @@
         },
         {
           "center": "sahasrara",
-          "activationScore": 0.4,
+          "activationScore": 0.38,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2396,7 +2404,7 @@
       "energyCenters": [
         {
           "center": "anahata",
-          "activationScore": 0.7,
+          "activationScore": 0.71,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2404,7 +2412,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.5,
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2412,7 +2420,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.5,
+          "activationScore": 0.48,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2420,7 +2428,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.5,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2586,7 +2594,7 @@
       "energyCenters": [
         {
           "center": "anahata",
-          "activationScore": 0.7,
+          "activationScore": 0.71,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2594,7 +2602,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.6,
+          "activationScore": 0.58,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2602,7 +2610,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.5,
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2610,7 +2618,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.5,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2618,7 +2626,7 @@
         },
         {
           "center": "sahasrara",
-          "activationScore": 0.4,
+          "activationScore": 0.41,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2785,7 +2793,7 @@
       "energyCenters": [
         {
           "center": "anahata",
-          "activationScore": 0.6,
+          "activationScore": 0.59,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2793,7 +2801,7 @@
         },
         {
           "center": "svadhisthana",
-          "activationScore": 0.5,
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2801,7 +2809,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.5,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2809,7 +2817,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.4,
+          "activationScore": 0.38,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2971,7 +2979,7 @@
       "energyCenters": [
         {
           "center": "sahasrara",
-          "activationScore": 0.5,
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2987,7 +2995,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.4,
+          "activationScore": 0.39,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -2995,7 +3003,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.4,
+          "activationScore": 0.38,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3176,7 +3184,7 @@
       "energyCenters": [
         {
           "center": "ajna",
-          "activationScore": 0.6,
+          "activationScore": 0.59,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3184,15 +3192,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.5,
-          "sourceType": "traditional",
-          "sourceRef": "Classical Hatha teaching (chakra system)",
-          "evidenceLabel": "Traditional / symbolic",
-          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
-        },
-        {
-          "center": "svadhisthana",
-          "activationScore": 0.5,
+          "activationScore": 0.55,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3201,6 +3201,14 @@
         {
           "center": "sahasrara",
           "activationScore": 0.5,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "svadhisthana",
+          "activationScore": 0.49,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3378,14 +3386,14 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.6,
+          "activationScore": 0.59,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
-          "center": "vishuddha",
+          "center": "sahasrara",
           "activationScore": 0.5,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
@@ -3394,7 +3402,15 @@
         },
         {
           "center": "svadhisthana",
-          "activationScore": 0.5,
+          "activationScore": 0.48,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "vishuddha",
+          "activationScore": 0.48,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3561,16 +3577,16 @@
       },
       "energyCenters": [
         {
-          "center": "svadhisthana",
-          "activationScore": 0.6,
+          "center": "manipura",
+          "activationScore": 0.64,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
-          "center": "manipura",
-          "activationScore": 0.6,
+          "center": "svadhisthana",
+          "activationScore": 0.59,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3586,7 +3602,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.4,
+          "activationScore": 0.37,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3749,16 +3765,16 @@
       },
       "energyCenters": [
         {
-          "center": "svadhisthana",
-          "activationScore": 0.6,
+          "center": "muladhara",
+          "activationScore": 0.65,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
-          "center": "muladhara",
-          "activationScore": 0.6,
+          "center": "svadhisthana",
+          "activationScore": 0.58,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3766,7 +3782,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.5,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3774,7 +3790,7 @@
         },
         {
           "center": "sahasrara",
-          "activationScore": 0.5,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3947,7 +3963,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.7,
+          "activationScore": 0.68,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3955,7 +3971,15 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.6,
+          "activationScore": 0.59,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "manipura",
+          "activationScore": 0.54,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -3963,7 +3987,7 @@
         },
         {
           "center": "sahasrara",
-          "activationScore": 0.5,
+          "activationScore": 0.48,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4141,7 +4165,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.6,
+          "activationScore": 0.63,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4156,16 +4180,16 @@
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
-          "center": "vishuddha",
-          "activationScore": 0.5,
+          "center": "sahasrara",
+          "activationScore": 0.48,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
-          "center": "sahasrara",
-          "activationScore": 0.5,
+          "center": "vishuddha",
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4327,7 +4351,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.8,
+          "activationScore": 0.83,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4335,7 +4359,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.6,
+          "activationScore": 0.58,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4343,7 +4367,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.4,
+          "activationScore": 0.38,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4351,7 +4375,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.4,
+          "activationScore": 0.38,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4517,7 +4541,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.6,
+          "activationScore": 0.64,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4525,7 +4549,7 @@
         },
         {
           "center": "svadhisthana",
-          "activationScore": 0.5,
+          "activationScore": 0.49,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4533,7 +4557,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.5,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4541,7 +4565,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.5,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4549,7 +4573,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.4,
+          "activationScore": 0.39,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4714,7 +4738,7 @@
       "energyCenters": [
         {
           "center": "svadhisthana",
-          "activationScore": 0.7,
+          "activationScore": 0.67,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4722,7 +4746,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.6,
+          "activationScore": 0.63,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4730,7 +4754,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.5,
+          "activationScore": 0.49,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4738,7 +4762,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.4,
+          "activationScore": 0.39,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4879,7 +4903,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.72,
+          "activationScore": 0.74,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4887,7 +4911,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.58,
+          "activationScore": 0.61,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -4895,7 +4919,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.45,
+          "activationScore": 0.42,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5046,7 +5070,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.78,
+          "activationScore": 0.82,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5054,7 +5078,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.52,
+          "activationScore": 0.49,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5214,7 +5238,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.72,
+          "activationScore": 0.75,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5222,7 +5246,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.42,
+          "activationScore": 0.41,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5230,7 +5254,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.35,
+          "activationScore": 0.34,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5381,7 +5405,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.74,
+          "activationScore": 0.76,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5389,7 +5413,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.56,
+          "activationScore": 0.58,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5397,7 +5421,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.48,
+          "activationScore": 0.46,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5548,7 +5572,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.8,
+          "activationScore": 0.83,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5556,7 +5580,7 @@
         },
         {
           "center": "svadhisthana",
-          "activationScore": 0.62,
+          "activationScore": 0.59,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5723,7 +5747,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.66,
+          "activationScore": 0.67,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5731,7 +5755,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.55,
+          "activationScore": 0.54,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5881,7 +5905,7 @@
       "energyCenters": [
         {
           "center": "anahata",
-          "activationScore": 0.68,
+          "activationScore": 0.69,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5889,7 +5913,15 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.58,
+          "activationScore": 0.56,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "sahasrara",
+          "activationScore": 0.5,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -5897,7 +5929,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.48,
+          "activationScore": 0.46,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6047,7 +6079,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.82,
+          "activationScore": 0.85,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6055,7 +6087,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.56,
+          "activationScore": 0.57,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6063,7 +6095,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.46,
+          "activationScore": 0.43,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6215,7 +6247,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.86,
+          "activationScore": 0.89,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6223,7 +6255,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.56,
+          "activationScore": 0.54,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6231,7 +6263,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.4,
+          "activationScore": 0.42,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6381,7 +6413,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.84,
+          "activationScore": 0.87,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6389,7 +6421,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.52,
+          "activationScore": 0.54,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6397,7 +6429,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.4,
+          "activationScore": 0.37,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6538,7 +6570,7 @@
       "energyCenters": [
         {
           "center": "anahata",
-          "activationScore": 0.76,
+          "activationScore": 0.77,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6546,7 +6578,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.58,
+          "activationScore": 0.59,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6704,7 +6736,7 @@
       "energyCenters": [
         {
           "center": "anahata",
-          "activationScore": 0.82,
+          "activationScore": 0.83,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6712,7 +6744,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.66,
+          "activationScore": 0.67,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6870,7 +6902,7 @@
       "energyCenters": [
         {
           "center": "anahata",
-          "activationScore": 0.84,
+          "activationScore": 0.85,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -6886,7 +6918,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.52,
+          "activationScore": 0.53,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -7035,7 +7067,7 @@
       "energyCenters": [
         {
           "center": "vishuddha",
-          "activationScore": 0.8,
+          "activationScore": 0.78,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -7043,7 +7075,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.72,
+          "activationScore": 0.77,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -7209,7 +7241,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.58,
+          "activationScore": 0.56,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -7374,7 +7406,7 @@
         },
         {
           "center": "sahasrara",
-          "activationScore": 0.48,
+          "activationScore": 0.53,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -7524,7 +7556,7 @@
       "energyCenters": [
         {
           "center": "anahata",
-          "activationScore": 0.88,
+          "activationScore": 0.92,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -7540,7 +7572,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.56,
+          "activationScore": 0.58,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -7691,7 +7723,7 @@
       "energyCenters": [
         {
           "center": "svadhisthana",
-          "activationScore": 0.78,
+          "activationScore": 0.75,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -7706,8 +7738,16 @@
           "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
         },
         {
+          "center": "manipura",
+          "activationScore": 0.54,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
           "center": "muladhara",
-          "activationScore": 0.52,
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -7858,7 +7898,7 @@
       "energyCenters": [
         {
           "center": "svadhisthana",
-          "activationScore": 0.82,
+          "activationScore": 0.78,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -7867,6 +7907,14 @@
         {
           "center": "anahata",
           "activationScore": 0.74,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "manipura",
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8025,7 +8073,7 @@
       "energyCenters": [
         {
           "center": "sahasrara",
-          "activationScore": 0.88,
+          "activationScore": 0.93,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8041,7 +8089,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.48,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8193,7 +8241,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.64,
+          "activationScore": 0.69,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8201,7 +8249,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.52,
+          "activationScore": 0.49,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8209,7 +8257,7 @@
         },
         {
           "center": "svadhisthana",
-          "activationScore": 0.44,
+          "activationScore": 0.42,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8360,7 +8408,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.7,
+          "activationScore": 0.73,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8368,7 +8416,15 @@
         },
         {
           "center": "svadhisthana",
-          "activationScore": 0.6,
+          "activationScore": 0.57,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "manipura",
+          "activationScore": 0.49,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8376,7 +8432,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.4,
+          "activationScore": 0.37,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8525,7 +8581,7 @@
       "energyCenters": [
         {
           "center": "sahasrara",
-          "activationScore": 0.78,
+          "activationScore": 0.79,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8541,7 +8597,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.58,
+          "activationScore": 0.56,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8690,7 +8746,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.68,
+          "activationScore": 0.71,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8698,7 +8754,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.46,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8706,7 +8762,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.4,
+          "activationScore": 0.37,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8857,7 +8913,7 @@
       "energyCenters": [
         {
           "center": "anahata",
-          "activationScore": 0.76,
+          "activationScore": 0.77,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8865,7 +8921,15 @@
         },
         {
           "center": "svadhisthana",
-          "activationScore": 0.6,
+          "activationScore": 0.56,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "manipura",
+          "activationScore": 0.54,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -8873,7 +8937,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.42,
+          "activationScore": 0.39,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9024,7 +9088,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.78,
+          "activationScore": 0.79,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9032,7 +9096,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.6,
+          "activationScore": 0.61,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9040,7 +9104,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.52,
+          "activationScore": 0.53,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9191,7 +9255,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.88,
+          "activationScore": 0.9,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9199,7 +9263,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.48,
+          "activationScore": 0.49,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9207,7 +9271,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.44,
+          "activationScore": 0.42,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9358,7 +9422,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.9,
+          "activationScore": 0.93,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9366,7 +9430,7 @@
         },
         {
           "center": "sahasrara",
-          "activationScore": 0.48,
+          "activationScore": 0.45,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9374,7 +9438,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.46,
+          "activationScore": 0.44,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9525,7 +9589,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.86,
+          "activationScore": 0.89,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9541,7 +9605,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.48,
+          "activationScore": 0.46,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9693,7 +9757,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.66,
+          "activationScore": 0.7,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9709,7 +9773,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.38,
+          "activationScore": 0.37,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9860,7 +9924,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.7,
+          "activationScore": 0.69,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9868,7 +9932,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.56,
+          "activationScore": 0.57,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -9876,7 +9940,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.44,
+          "activationScore": 0.41,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10026,7 +10090,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.76,
+          "activationScore": 0.77,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10034,7 +10098,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.54,
+          "activationScore": 0.53,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10042,7 +10106,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.5,
+          "activationScore": 0.49,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10192,7 +10256,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.72,
+          "activationScore": 0.74,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10200,7 +10264,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.46,
+          "activationScore": 0.45,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10208,7 +10272,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.42,
+          "activationScore": 0.4,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10359,7 +10423,7 @@
       "energyCenters": [
         {
           "center": "anahata",
-          "activationScore": 0.68,
+          "activationScore": 0.71,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10367,7 +10431,7 @@
         },
         {
           "center": "svadhisthana",
-          "activationScore": 0.6,
+          "activationScore": 0.57,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10375,7 +10439,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.48,
+          "activationScore": 0.49,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10526,7 +10590,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.62,
+          "activationScore": 0.64,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10534,7 +10598,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.48,
+          "activationScore": 0.46,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10542,7 +10606,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.44,
+          "activationScore": 0.41,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10693,7 +10757,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.64,
+          "activationScore": 0.66,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10701,7 +10765,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.52,
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10709,7 +10773,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.42,
+          "activationScore": 0.39,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10860,7 +10924,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.86,
+          "activationScore": 0.88,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -10876,7 +10940,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.46,
+          "activationScore": 0.43,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11028,7 +11092,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.88,
+          "activationScore": 0.91,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11036,7 +11100,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.52,
+          "activationScore": 0.5,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11044,7 +11108,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.46,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11194,7 +11258,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.88,
+          "activationScore": 0.91,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11202,7 +11266,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.5,
+          "activationScore": 0.48,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11360,7 +11424,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.84,
+          "activationScore": 0.86,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11368,7 +11432,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.46,
+          "activationScore": 0.47,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11376,7 +11440,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.44,
+          "activationScore": 0.42,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11526,7 +11590,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.84,
+          "activationScore": 0.87,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11534,7 +11598,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.46,
+          "activationScore": 0.44,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11692,7 +11756,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.78,
+          "activationScore": 0.8,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11700,7 +11764,15 @@
         },
         {
           "center": "svadhisthana",
-          "activationScore": 0.6,
+          "activationScore": 0.56,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "anahata",
+          "activationScore": 0.5,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11708,7 +11780,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.48,
+          "activationScore": 0.46,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11857,7 +11929,7 @@
       "energyCenters": [
         {
           "center": "svadhisthana",
-          "activationScore": 0.7,
+          "activationScore": 0.67,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -11865,7 +11937,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.62,
+          "activationScore": 0.59,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12025,7 +12097,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.58,
+          "activationScore": 0.6,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12193,7 +12265,15 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.64,
+          "activationScore": 0.65,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "sahasrara",
+          "activationScore": 0.5,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12209,7 +12289,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.4,
+          "activationScore": 0.37,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12360,7 +12440,7 @@
       "energyCenters": [
         {
           "center": "svadhisthana",
-          "activationScore": 0.68,
+          "activationScore": 0.65,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12368,7 +12448,15 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.6,
+          "activationScore": 0.59,
+          "sourceType": "traditional",
+          "sourceRef": "Classical Hatha teaching (chakra system)",
+          "evidenceLabel": "Traditional / symbolic",
+          "evidenceNote": "Chakra lore from yogic tradition. Not a measured finding. Shown as symbolic."
+        },
+        {
+          "center": "anahata",
+          "activationScore": 0.51,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12376,7 +12464,7 @@
         },
         {
           "center": "manipura",
-          "activationScore": 0.44,
+          "activationScore": 0.45,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12525,7 +12613,7 @@
       "energyCenters": [
         {
           "center": "muladhara",
-          "activationScore": 0.66,
+          "activationScore": 0.69,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12541,7 +12629,7 @@
         },
         {
           "center": "ajna",
-          "activationScore": 0.44,
+          "activationScore": 0.41,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12692,7 +12780,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.64,
+          "activationScore": 0.67,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12860,7 +12948,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.78,
+          "activationScore": 0.79,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12868,7 +12956,7 @@
         },
         {
           "center": "anahata",
-          "activationScore": 0.52,
+          "activationScore": 0.56,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -12876,7 +12964,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.44,
+          "activationScore": 0.42,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -13027,7 +13115,7 @@
       "energyCenters": [
         {
           "center": "manipura",
-          "activationScore": 0.7,
+          "activationScore": 0.72,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -13035,7 +13123,7 @@
         },
         {
           "center": "muladhara",
-          "activationScore": 0.56,
+          "activationScore": 0.54,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",
@@ -13043,7 +13131,7 @@
         },
         {
           "center": "vishuddha",
-          "activationScore": 0.42,
+          "activationScore": 0.39,
           "sourceType": "traditional",
           "sourceRef": "Classical Hatha teaching (chakra system)",
           "evidenceLabel": "Traditional / symbolic",

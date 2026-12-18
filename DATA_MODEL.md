@@ -167,12 +167,14 @@ export interface Pose extends PoseBase {
 Rules:
 - Every pose must have `image`. Missing `image` fails validation.
 - `image` requires `license`, `creator`, `alt`, and `view`. Missing or unclear license means the pose does not pass validation.
-- `license` is `cc0`, `public-domain`, `cc-by`, `cc-by-sa`, or `own` (project-made illustration). Every sourced photo must also have `licenseUrl` and `sourceUrl` (the validator rejects a photo without them), plus `changes` and the spine line. The CLI validator also checks that every `image.src` file exists under `public/`. Today 49 poses use sourced photos (4 CC0, 6 public domain, 25 CC BY, 14 CC BY-SA) and 1 pose (`supta-matsyendrasana`) uses a project illustration (`own`), captioned as project own work in the UI.
+- `license` is `cc0`, `public-domain`, `cc-by`, `cc-by-sa`, or `own` (project-made illustration). Every sourced photo must also have `licenseUrl` and `sourceUrl` (the validator rejects a photo without them), plus `changes` and the spine line. The CLI validator also checks that every `image.src` file exists under `public/`. Today 74 poses use sourced photos (5 CC0, 6 public domain, 37 CC BY, 26 CC BY-SA) and 1 pose (`supta-matsyendrasana`) uses a project illustration (`own`), captioned as project own work in the UI.
 - `energyFlow` is required on every pose. `sourceType` must be `traditional` (energy movement is symbolic, never a measured claim). The validator checks the direction, name, description, and source reference.
 - `image.spine` gives the crown and base of the spine in normalized image coordinates. The overlay places the seven centers along this line by `spineAnchor`.
 - The overlay diagram reads `energyCenters` only. It is drawn the same way over the photo and over the skeleton, so the body layer can be swapped without changing the overlay.
-- A center not listed in `energyCenters` has score 0. Absence means "not active", not "unknown".
-- `energyCenters` is ordered from strongest to weakest.
+- A center not listed in `energyCenters` has score 0. Absence means "quiet", not "unknown".
+- `energyCenters` is ordered from strongest to weakest, has 1 to 5 entries, and every listed score is at least 0.25 (`SUBTLE_THRESHOLD`).
+- Active points are those with score at least 0.40 (`ACTIVE_THRESHOLD`). Every pose must have at least one active point. Bands: **Strong** 0.75+, **Moderate** 0.55–0.74, **Gentle** 0.40–0.54, **Subtle** 0.25–0.39, **Quiet** below 0.25 or not listed.
+- `src/data/poses/index.ts` runs `refineEnergyCenters` from `src/energyDetection.ts` at assembly time. Source pose files hold the curated Hatha seed scores; the refined scores are what `POSES`, the UI, validation, and `public/data/poses.json` use. The detector combines the pose's `energyFlow.direction`, `image.spine` orientation, `breathCue.pattern`, and `meridianOpenings` channels (an interpretive TCM–chakra cross-map) to adjust listed scores and add a missing center only when the symbolic signal is strong (0.48 or more). The detector is symbolic and rule-based, not a measurement. `detectEnergyPoints(pose)` returns all seven centers with score, band, active flag, reasons, and the detection basis for the UI.
 - Each `energyCenters` and `physiologyEffects` entry needs a non-empty `sourceRef`.
 - `styles` must be non-empty and use only valid `Style` values.
 - `benefits` list the effect in plain language. Where a benefit is a physiology claim, the matching `physiologyEffects` entry carries the source.
@@ -371,7 +373,7 @@ Rules enforced by `src/validation.ts`:
 - Every opening and traditional emotion has `sourceType: "traditional"` and a non-empty `sourceRef`.
 - `emotions.research` must have a non-empty `text` and `sourceRef`. No pose claims that a study shows it releases a specific emotion.
 - Research items have a certainty label (`well-studied`, `emerging`, `traditional`, `unproven`) and a URL or citation.
-- These fields are exported in `public/data/poses.json`; channels, acupoints, and research items are exported in `public/data/channels.json`. Manifest schema version is `1.5.0`.
+- These fields are exported in `public/data/poses.json`; channels, acupoints, and research items are exported in `public/data/channels.json`. Manifest schema version is `1.6.0`, with `activeEnergyPointDetector` settings and method.
 
 Labels: channel and acupoint links are always shown as **Traditional / symbolic**. The app does not claim meridians, nadis, chakras, or emotion release are measured or proven. See `RESEARCH.md` for the critical evidence review and sources.
 
@@ -422,6 +424,6 @@ Rules enforced by `validateSequences` in `src/validation.ts`:
 - The practice player auto-advances in step with the breath timer, honors sequence holds, allows get-into-pose time and breaths-per-pose settings, and supports pause/resume, previous/next, manual swipe, reset, and exit without desyncing.
 - `sides` is optional on a pose record and must be `1` or `2` when present. `src/data/poses/index.ts` attaches `sides: 2` to the 17 one-sided poses and `sides: 1` to all others. For a `sides: 2` pose, the player runs the left side first, then sounds the side-change cue and resets the timer for the right side before advancing. A manual Switch side button changes sides without advancing.
 - Sound cues are synthesized in `src/audio.ts` with the Web Audio API (no audio files). Inhale, hold, and exhale use distinct bowl tones; a double bell marks a new pose, a panned two-note chime marks a side change, and three rising bowls mark completion. Audio starts only after a user gesture, and a Sound cues switch mutes it. The switch setting is stored in `localStorage` under `yoga-visualizer:sound-cues` and persists across pages and reloads.
-- Sequences, style metadata, optional breath patterns, the Kundalini note, and the Tantra note are exported in `public/data/sequences.json`; the manifest lists `sequences.json`, `counts.sequences`, and schema version `1.5.0`.
+- Sequences, style metadata, optional breath patterns, the Kundalini note, and the Tantra note are exported in `public/data/sequences.json`; the manifest lists `sequences.json`, `counts.sequences`, and schema version `1.6.0`.
 
 Labels: sequences are educational flows assembled from the library's own poses. Energy framing on sequence slides stays **Traditional / symbolic**. Every practice slide also renders the pose's energy-center overlay on the photo, the schematic meridian-line diagram (`meridianSvg`), channel chips, the acupoint opening list, the active energy-center scores, and the meridian tradition line beside the research status, drawn from the same pose data as the pose cards.

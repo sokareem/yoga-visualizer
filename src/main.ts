@@ -6,6 +6,14 @@ import { validatePoses } from "./validation";
 import { evidenceForCenter, evidenceForEffect, evidenceForSourceRef } from "./data/evidence";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
+import {
+  ACTIVE_THRESHOLD,
+  BAND_LABELS,
+  BAND_RANGES,
+  DETECTION_METHOD,
+  DETECTION_SHORT_NOTE,
+  detectEnergyPoints,
+} from "./energyDetection";
 import type { CenterId, Pose } from "./data/types";
 
 const centerById = new Map(CENTERS.map((c) => [c.id, c]));
@@ -19,24 +27,40 @@ const list = (items: string[]): string => `<ul>${items.map((i) => `<li>${esc(i)}
 const centerColor = (id: CenterId): string => `hsl(${centerById.get(id)?.hue ?? 0} 70% 55%)`;
 
 function renderCenters(pose: Pose): string {
-  const rows = pose.energyCenters.map((ec) => {
-    const def = centerById.get(ec.center);
-    const pct = Math.round(ec.activationScore * 100);
+  const detection = detectEnergyPoints(pose);
+  const rows = detection.active.map((c) => {
+    const ec = pose.energyCenters.find((x) => x.center === c.center)!;
+    const def = centerById.get(c.center);
+    const pct = Math.round(c.score * 100);
     const ev = evidenceForCenter(ec);
     return `
-      <li class="center-row" title="${esc(ev.note)}">
-        <span class="swatch" style="background:${centerColor(ec.center)}" aria-hidden="true"></span>
-        <span class="center-name">${esc(def?.english ?? ec.center)} <em>(${esc(ec.center)})</em></span>
-        <span class="bar" role="img" aria-label="activation score ${pct} out of 100"><span class="fill" style="width:${pct}%;background:${centerColor(ec.center)}"></span></span>
-        <span class="score">${ec.activationScore.toFixed(2)}</span>
-        <span class="badge badge-traditional" title="${esc(ev.note)}">${esc(ev.label)}</span>
+      <li class="center-row" title="${esc(`${c.reasons.join(" ")} ${ev.note}`)}">
+        <span class="swatch" style="background:${centerColor(c.center)}" aria-hidden="true"></span>
+        <span class="center-name">${esc(def?.english ?? c.center)} <em>(${esc(c.center)})</em></span>
+        <span class="bar" role="img" aria-label="activation score ${pct} out of 100"><span class="fill" style="width:${pct}%;background:${centerColor(c.center)}"></span></span>
+        <span class="score">${c.score.toFixed(2)}</span>
+        <span class="badge band-${c.band}">${esc(BAND_LABELS[c.band])}</span>
       </li>`;
   });
-  const missing = CENTERS.filter((c) => !pose.energyCenters.some((ec) => ec.center === c.id));
-  const missingNote = missing.length
-    ? `<div class="muted">Not listed (score 0): ${missing.map((c) => esc(c.english)).join(", ")}</div>`
+  const quiet = detection.quiet;
+  const quietNote = quiet.length
+    ? `<div class="muted small">Quiet or subtle: ${quiet
+        .map((c) => `${esc(c.english)}${c.listed ? ` (${BAND_LABELS[c.band].toLowerCase()} ${c.score.toFixed(2)})` : " (quiet)"}`)
+        .join(", ")}</div>`
     : "";
-  return `<ul class="centers">${rows.join("")}</ul>${missingNote}`;
+  const reasons = detection.active
+    .map(
+      (c) =>
+        `<li><strong>${esc(c.english)}</strong> (${c.score.toFixed(2)}, ${esc(BAND_LABELS[c.band])}): ${esc(c.reasons.join(" "))}</li>`,
+    )
+    .join("");
+  return `<ul class="centers">${rows.join("")}</ul>${quietNote}
+    <details class="detection-details small">
+      <summary>How these points were detected</summary>
+      <p>${esc(detection.basis)} ${esc(DETECTION_SHORT_NOTE)}</p>
+      <ul class="plain">${reasons}</ul>
+      <p class="muted small">${esc(DETECTION_METHOD)}</p>
+    </details>`;
 }
 
 function renderPhysiology(pose: Pose): string {
@@ -145,7 +169,7 @@ function renderTable(poses: Pose[]): string {
           <tr>
             <th scope="col">Pose</th>
             <th scope="col">Breath cue</th>
-            <th scope="col">Energy points (activation)</th>
+            <th scope="col">Active energy points (symbolic score)</th>
             <th scope="col">Channels &amp; acupoints (traditional)</th>
             <th scope="col">Emotions (traditional) + research</th>
             <th scope="col">Physiology effects</th>
@@ -171,7 +195,7 @@ function renderLegend(): string {
     <section class="panel" aria-label="Legend">
       <div>
         <h2>Seven energy points (chakras)</h2>
-        <p class="muted small">Traditional and symbolic. Not measured. Scores come from classical Hatha teaching. Channel links and emotions are also traditional maps. <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Current evidence: no high-quality study shows meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019). <a href="/channels.html#research-findings">Read the cited research notes</a>.</p>
+        <p class="muted small">Traditional and symbolic. Not measured. Active points are refined by a symbolic rule-based detector from each pose's energy flow, spine-line orientation, breath cue, and traditional channel links. Channel links and emotions are also traditional maps. <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Current evidence: no high-quality study shows meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019). <a href="/channels.html#research-findings">Read the cited research notes</a>.</p>
         <ul class="plain legend-list">${centers}</ul>
       </div>
       <div>
@@ -190,6 +214,15 @@ function renderEvidenceKey(): string {
         <li><span class="badge badge-emerging">Emerging</span> Some research, but still limited, debated, or model-based.</li>
         <li><span class="badge badge-traditional">Traditional / symbolic</span> Inherited yogic tradition or energy framing. Not a measured finding.</li>
       </ul>
+      <h2>Active-point bands <span class="badge badge-traditional">Traditional / symbolic</span></h2>
+      <ul class="plain keys">
+        <li><span class="badge band-strong">Strong</span> score ${esc(BAND_RANGES.strong)}.</li>
+        <li><span class="badge band-moderate">Moderate</span> score ${esc(BAND_RANGES.moderate)}.</li>
+        <li><span class="badge band-gentle">Gentle</span> score ${esc(BAND_RANGES.gentle)}.</li>
+        <li><span class="badge band-subtle">Subtle</span> score ${esc(BAND_RANGES.subtle)}.</li>
+        <li><span class="badge band-quiet">Quiet</span> score ${esc(BAND_RANGES.quiet)}.</li>
+      </ul>
+      <p class="muted small">Active means a score of ${ACTIVE_THRESHOLD.toFixed(2)} or higher. ${esc(DETECTION_SHORT_NOTE)}</p>
       <p class="muted small">Physiology effects show a direction, not a made-up number. Activation scores are relative to this app, not absolute measurements.</p>
     </section>`;
 }

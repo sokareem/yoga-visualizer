@@ -14,6 +14,7 @@ import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { meridianSvg, channelChips } from "./meridianDiagram";
 import { isSoundEnabled, playCue, setSoundEnabled, unlockAudio } from "./audio";
+import { BAND_LABELS, DETECTION_METHOD, DETECTION_SHORT_NOTE, detectEnergyPoints } from "./energyDetection";
 import type {
   BreathPhaseKind,
   CenterId,
@@ -55,7 +56,8 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number): void
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
   svg.replaceChildren();
 
-  const scoreByCenter = new Map(pose.energyCenters.map((ec) => [ec.center, ec.activationScore]));
+  const detection = detectEnergyPoints(pose);
+  const detectedByCenter = new Map(detection.centers.map((c) => [c.center, c]));
   const { crown, base } = pose.image.spine ?? DEFAULT_SPINE;
   const at = (t: number): [number, number] => [
     (base[0] + (crown[0] - base[0]) * t) * W,
@@ -76,20 +78,22 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number): void
   );
 
   const activeDesc: string[] = [];
-  const inactiveDesc: string[] = [];
+  const quietDesc: string[] = [];
   for (const c of CENTERS) {
-    const score = scoreByCenter.get(c.id) ?? 0;
+    const det = detectedByCenter.get(c.id);
+    const score = det?.score ?? 0;
     const [x, y] = at(c.spineAnchor);
     const color = `hsl(${c.hue} 75% 55%)`;
     const g = svgEl("g", {});
     const title = svgEl("title", {});
+    const bandText = det ? BAND_LABELS[det.band].toLowerCase() : "quiet";
     title.textContent = `${c.english} (${c.sanskrit}): ${
-      score > 0 ? score.toFixed(2) + " activation" : "not active"
+      det?.active ? `${score.toFixed(2)} active (${bandText})` : det?.listed ? `${score.toFixed(2)} subtle, below active threshold` : "quiet"
     } — traditional / symbolic`;
     g.appendChild(title);
 
-    if (score > 0) {
-      activeDesc.push(`${c.english} ${score.toFixed(2)}`);
+    if (det?.active) {
+      activeDesc.push(`${c.english} ${score.toFixed(2)} ${bandText}`);
       const coreR = unit * (0.014 + 0.03 * score);
       g.appendChild(
         svgEl("circle", {
@@ -103,8 +107,17 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number): void
           stroke: "rgba(255,255,255,0.9)", "stroke-width": Math.max(1.2, unit * 0.003),
         }),
       );
+    } else if (det?.listed) {
+      quietDesc.push(`${c.english} subtle ${score.toFixed(2)}`);
+      g.appendChild(
+        svgEl("circle", {
+          cx: x, cy: y, r: Math.max(4, unit * 0.011),
+          fill: "none", stroke: color, opacity: 0.85,
+          "stroke-width": Math.max(1.4, unit * 0.003),
+        }),
+      );
     } else {
-      inactiveDesc.push(c.english);
+      quietDesc.push(`${c.english} quiet`);
       g.appendChild(
         svgEl("circle", {
           cx: x, cy: y, r: Math.max(3, unit * 0.008),
@@ -120,8 +133,9 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number): void
   svg.setAttribute(
     "aria-label",
     `Energy center overlay for ${pose.names.english}. Active: ${activeDesc.join(", ") || "none"}. ` +
-      `Not active: ${inactiveDesc.join(", ") || "none"}. Energy flow: ${pose.energyFlow.name}. ` +
-      `${pose.energyFlow.description} Energy scores and flow are traditional and symbolic, not measured.`,
+      `Quiet or subtle: ${quietDesc.join(", ") || "none"}. Energy flow: ${pose.energyFlow.name}. ` +
+      `${pose.energyFlow.description} Detection basis: ${detection.basis} ` +
+      `Energy scores, detection, and flow are traditional and symbolic, not measured.`,
   );
 }
 
@@ -283,20 +297,29 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
   const seqLine = seq.breathPattern
     ? `<p class="small"><strong>Sequence breath pattern:</strong> ${esc(seq.breathPattern.name)} · ${summaryFromPhases(seq.breathPattern.phases)} ${breathLabelBadge(seq.breathPattern.label)}. ${esc(seq.breathPattern.description)}</p>`
     : "";
-  const centers = pose.energyCenters
-    .map((ec) => {
-      const def = centerById.get(ec.center);
-      return `<li class="center-row">
-        <span class="swatch" style="background:${centerColor(ec.center)}" aria-hidden="true"></span>
-        <span class="center-name">${esc(def?.english ?? ec.center)} <em>(${esc(ec.center)})</em></span>
-        <span class="score">${ec.activationScore.toFixed(2)}</span>
+  const detection = detectEnergyPoints(pose);
+  const centers = detection.active
+    .map((c) => {
+      const def = centerById.get(c.center);
+      return `<li class="center-row" title="${esc(c.reasons.join(" "))}">
+        <span class="swatch" style="background:${centerColor(c.center)}" aria-hidden="true"></span>
+        <span class="center-name">${esc(def?.english ?? c.center)} <em>(${esc(c.center)})</em></span>
+        <span class="score">${c.score.toFixed(2)}</span>
+        <span class="badge band-${c.band}">${esc(BAND_LABELS[c.band])}</span>
       </li>`;
     })
     .join("");
-  const missingCenters = CENTERS.filter((c) => !pose.energyCenters.some((ec) => ec.center === c.id));
-  const missingNote = missingCenters.length
-    ? `<p class="muted small">Not active (score 0): ${missingCenters.map((c) => esc(c.english)).join(", ")}</p>`
+  const quietNote = detection.quiet.length
+    ? `<p class="muted small">Quiet or subtle: ${detection.quiet
+        .map((c) => `${esc(c.english)}${c.listed ? ` (${BAND_LABELS[c.band].toLowerCase()} ${c.score.toFixed(2)})` : " (quiet)"}`)
+        .join(", ")}</p>`
     : "";
+  const detectionReasons = detection.active
+    .map(
+      (c) =>
+        `<li><strong>${esc(c.english)}</strong> (${c.score.toFixed(2)}, ${esc(BAND_LABELS[c.band])}): ${esc(c.reasons.join(" "))}</li>`,
+    )
+    .join("");
 
   return `
     <article class="pose-slide" data-index="${index}" aria-roledescription="slide" aria-label="${index + 1} of ${total}: ${esc(pose.names.english)}">
@@ -308,7 +331,7 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
               <svg class="overlay" role="img" aria-label="Energy center overlay for ${esc(pose.names.english)}"></svg>
             </div>
             <figcaption class="photo-credit">${renderCredit(pose)}</figcaption>
-            <p class="muted small slide-diagram-caption"><strong>Energy centers on the pose</strong> <span class="badge badge-traditional">Traditional / symbolic</span> Node size and color show each center's traditional activation score; dashed rings are centers scored 0.</p>
+            <p class="muted small slide-diagram-caption"><strong>Energy centers on the pose</strong> <span class="badge badge-traditional">Traditional / symbolic</span> Filled nodes are active points (score 0.40 and above); open rings are subtle points below 0.40; dashed rings are quiet centers.</p>
           </figure>
           <figure class="slide-meridian-figure">
             <p class="slide-figure-title"><strong>Meridian lines</strong> <span class="badge badge-traditional">Traditional / symbolic</span></p>
@@ -338,7 +361,13 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
           <p class="small"><strong>Suggested stay:</strong> ${esc(holdText(effPhases, seq.suggestedBreaths, seq))}, if comfortable.${pose.sides === 2 ? " This pose is practiced on the left and right sides; the timer alternates sides for you." : ""} Press Start to let the pose advance with the breath, or swipe or press Next at any time.</p>
           <h3>Energy centers <span class="badge badge-traditional">Traditional / symbolic</span></h3>
           <ul class="centers">${centers}</ul>
-          ${missingNote}
+          ${quietNote}
+          <p class="small detection-basis"><strong>How these points were detected:</strong> ${esc(detection.basis)} <span class="muted">${esc(DETECTION_SHORT_NOTE)}</span></p>
+          <details class="small slide-details">
+            <summary>Why each active point scored this way</summary>
+            <ul class="plain">${detectionReasons}</ul>
+            <p class="muted small">${esc(DETECTION_METHOD)}</p>
+          </details>
           ${renderSlideMeridian(pose)}
           <h3>Modifications</h3>
           <ul class="plain small modifications-list">${pose.modifications.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
@@ -1349,7 +1378,7 @@ function render(): void {
       <div>
         <h2>How these sequences work</h2>
         <p class="small">Each sequence is a curated order of existing poses from the 75-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses such as Child's Pose and Corpse Pose at the end of a flow). Kundalini and Tantra sequences pair shared library shapes with a gentle traditional pranayama hold. When a sequence sets its own breath pattern, the timer follows that sequence pattern instead, including any gentle holds. The timer resets to the new pose's first inhale when the pose changes and has Start/Pause/Resume, Reset, and Exit practice controls.</p>
-        <p class="small"><strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Energy points, energy flow, channel links, and emotions are traditional / symbolic maps, not measurements. Current evidence does not show meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019); <a href="/channels.html#research-findings">read the cited research notes</a>. Swipe or use the arrow keys to move through the slides; follow the breath only as much as feels comfortable.</p>
+        <p class="small">Every slide's active energy points come from the same symbolic rule-based detector used on the pose cards and table (threshold 0.40). <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Energy points, energy flow, channel links, and emotions are traditional / symbolic maps, not measurements. Current evidence does not show meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019); <a href="/channels.html#research-findings">read the cited research notes</a>. Swipe or use the arrow keys to move through the slides; follow the breath only as much as feels comfortable.</p>
       </div>
       <div>
         <h2>Styles and availability</h2>

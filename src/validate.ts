@@ -5,6 +5,7 @@ import { CENTERS } from "./data/centers";
 import { BREATH_PATTERNS } from "./data/breathPatterns";
 import { PRACTICE_SEQUENCES } from "./data/sequences";
 import { validatePoses, validateSequences } from "./validation";
+import { ACTIVE_THRESHOLD, detectEnergyPoints } from "./energyDetection";
 
 const errors = [...validatePoses(POSES, CENTERS, BREATH_PATTERNS), ...validateSequences(POSES, PRACTICE_SEQUENCES)];
 
@@ -26,4 +27,8 @@ if (errors.length > 0) {
 const counts: Record<string, number> = {};
 for (const p of POSES) counts[p.image.license] = (counts[p.image.license] ?? 0) + 1;
 const breakdown = Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(", ");
-console.log(`OK: ${POSES.length} poses (${breakdown}), ${CENTERS.length} centers, ${BREATH_PATTERNS.length} breath patterns, ${PRACTICE_SEQUENCES.length} practice sequences.`);
+const activeTotal = POSES.reduce((sum, p) => sum + detectEnergyPoints(p).active.length, 0);
+const activeAvg = (activeTotal / POSES.length).toFixed(1);
+console.log(
+  `OK: ${POSES.length} poses (${breakdown}), ${CENTERS.length} centers, ${BREATH_PATTERNS.length} breath patterns, ${PRACTICE_SEQUENCES.length} practice sequences, ${activeAvg} active points per pose on average (symbolic threshold ${ACTIVE_THRESHOLD}).`,
+);

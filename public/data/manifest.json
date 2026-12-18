@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.5.0",
+  "schemaVersion": "1.6.0",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Yoga Visualizer contributors, with respect to the traditions these practices come from.",
@@ -24,6 +24,18 @@
     "acupoints": 33,
     "channelResearchNotes": 13,
     "sequences": 10
+  },
+  "activeEnergyPointDetector": {
+    "symbolic": true,
+    "method": "Symbolic rule-based detector: it combines the pose's energy flow, spine-line orientation, breath cue, and traditional channel links, then adjusts the curated Hatha score. It is not a body scan, sensor measurement, or medical test.",
+    "activeThreshold": 0.4,
+    "bands": {
+      "strong": 0.75,
+      "moderate": 0.55,
+      "gentle": 0.4,
+      "subtle": 0.25
+    },
+    "maxActivePoints": 5
   },
   "files": [
     "poses.json",
