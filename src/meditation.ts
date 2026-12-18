@@ -303,6 +303,7 @@ function render(): void {
       <a href="/meditation.html" aria-current="page">Meditation</a>
       <a href="/journey.html">Energy journey</a>
       <a href="/breath.html">Breathwork</a>
+      <a href="/tantra.html">Tantra</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">

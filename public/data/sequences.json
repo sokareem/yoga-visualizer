@@ -1,7 +1,8 @@
 {
   "license": "CC-BY-4.0",
-  "note": "Curated practice sequences made from existing pose ids. They use each pose's breath cue unless a sequence sets its own breathPattern (for example a gentle traditional pranayama hold), and they are not a teacher-training course or a new lineage. The Kundalini sequence is breath-led, uses shared library shapes, and does not claim any pose is sourced or tagged as a Kundalini posture.",
+  "note": "Curated practice sequences made from existing pose ids. They use each pose's breath cue unless a sequence sets its own breathPattern (for example a gentle traditional pranayama hold), and they are not a teacher-training course or a new lineage. The Kundalini sequence is breath-led, uses shared library shapes, and does not claim any pose is sourced or tagged as a Kundalini posture. The Tantra sequences use safe, non-sexual practices from Tantric Hatha and subtle-body traditions, use shared library shapes, and are not a lineage initiation or ritual.",
   "kundaliniNote": "Kundalini here means a breath-led practice sequence that uses shared shapes already in this 75-pose library with traditional pranayama breathing (4 in / 2 hold / 6 out). No pose in this library is sourced or tagged as a Kundalini posture, and this is not a lineage-specific Kundalini class or kriya. Move gently, keep holds short and optional, and skip anything that does not feel safe.",
+  "tantraNote": "Tantra here means safe, non-sexual practices drawn from Tantric Hatha and subtle-body traditions: shared asana shapes, gentle pranayama, symbolic attention to the chakras, and simple mantra or gazing. No pose in this library is sourced or tagged as a Tantric posture. These are educational sequences, not a lineage initiation, ritual, or teacher training. Move gently, keep holds short and optional, and skip anything that does not feel safe.",
   "sequences": [
     {
       "id": "hatha-foundations",
@@ -180,6 +181,60 @@
         "setu-bandhasana",
         "baddha-konasana",
         "ardha-matsyendrasana",
+        "savasana"
+      ]
+    },
+    {
+      "id": "tantra-subtle-body-hatha",
+      "style": "tantra",
+      "title": "Tantric Hatha — Subtle Body Flow",
+      "level": "beginner",
+      "suggestedBreaths": 4,
+      "summary": "A slow Tantric Hatha-style sequence that pairs shared library shapes with a gentle pranayama hold (4 in / 2 hold / 6 out). It uses symbolic attention to the spine and centers, and it is not a lineage initiation or ritual.",
+      "breathPattern": {
+        "id": "gentle-kumbhaka-4-2-6",
+        "name": "Gentle hold (kumbhaka)",
+        "label": "traditional",
+        "description": "A short, soft pause after the inhale, then a longer exhale. Holds are optional; breathe out sooner if you feel any strain.",
+        "phases": [
+          {
+            "kind": "inhale",
+            "seconds": 4
+          },
+          {
+            "kind": "hold-in",
+            "seconds": 2
+          },
+          {
+            "kind": "exhale",
+            "seconds": 6
+          }
+        ],
+        "sourceRef": "Traditional pranayama (antar kumbhaka); guided in the Breathwork guide and RESEARCH.md section 9"
+      },
+      "poses": [
+        "sukhasana",
+        "baddha-konasana",
+        "bhujangasana",
+        "ardha-matsyendrasana",
+        "setu-bandhasana",
+        "viparita-karani",
+        "savasana"
+      ]
+    },
+    {
+      "id": "tantra-seated-centering",
+      "style": "tantra",
+      "title": "Tantra — Seated Centering",
+      "level": "beginner",
+      "suggestedBreaths": 5,
+      "summary": "A quiet seated and supine sequence for breath-led centering. Pause between poses, follow the side breath timer, and add a silent mantra or simple gaze only if it feels steady and comfortable.",
+      "poses": [
+        "sukhasana",
+        "dandasana",
+        "janu-sirsasana",
+        "supta-baddha-konasana",
+        "viparita-karani",
         "savasana"
       ]
     }

@@ -2,7 +2,7 @@ import type { CenterDef, BreathPatternDef, Pose, PracticeSequence, CenterId } fr
 import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH } from "./data/channels";
 import { MERIDIAN_PROFILES } from "./data/meridianProfiles";
 
-const STYLES = new Set(["hatha", "vinyasa", "yin", "kundalini", "restorative"]);
+const STYLES = new Set(["hatha", "vinyasa", "yin", "kundalini", "restorative", "tantra"]);
 const DIFFICULTIES = new Set(["beginner", "intermediate", "advanced"]);
 const SOURCE_TYPES = new Set(["traditional", "research"]);
 const DIRECTIONS = new Set(["increase", "decrease", "steady"]);

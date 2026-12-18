@@ -22,8 +22,8 @@
     "breathPatterns": 4,
     "channels": 14,
     "acupoints": 33,
-    "channelResearchNotes": 10,
-    "sequences": 8
+    "channelResearchNotes": 13,
+    "sequences": 10
   },
   "files": [
     "poses.json",

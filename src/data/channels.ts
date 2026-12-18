@@ -341,6 +341,39 @@ export const CHANNEL_RESEARCH: ChannelResearchItem[] = [
       "Cramer, Krucoff & Dobos 2013, PLOS ONE; McArthur et al. 2016, J Altern Complement Med (yoga and vertebral fractures)",
     url: "https://journals.sagepub.com/doi/full/10.1089/acm.2014.0397",
   },
+  {
+    id: "kundalini-subtle-body",
+    topic: "Are nadis, chakras, and kundalini measurable energy?",
+    finding:
+      "No reliable evidence shows nadis, chakras, or kundalini as discrete anatomical structures or a measurable energy substance. Nadis and chakras are traditional subtle-body maps from Hindu Tantric and Hatha traditions. Kundalini-type experiences are reported by practitioners as subjective sensory, motor, and mood changes; self-report studies cannot show an energy substance. Some intensive meditation practices can bring unwanted adverse effects, so gentle practice and good support matter.",
+    level: "unproven",
+    label: "Not established as anatomy",
+    citation:
+      "Hatley, 'Cakras'; Wallis, 'The Real Story on the Chakras'; Frontiers in Psychology 2022, doi:10.3389/fpsyg.2022.863091 (pilot survey of kundalini-related experiences, 80 volunteers); Farias et al. 2020, Acta Psychiatr Scand 142(5):374-393, doi:10.1111/acps.13225 (adverse events in meditation practices)",
+    url: "https://onlinelibrary.wiley.com/doi/full/10.1111/acps.13225",
+  },
+  {
+    id: "trataka-gazing",
+    topic: "Does trataka (steady gazing) have research support?",
+    finding:
+      "A 2024 review of Trataka kriya notes some positive findings for eye and mental health, but the studies are few, small, and low in quality. Stronger trials are needed. Flame gazing carries eye-strain risk, so keep sessions short and skip it with eye disease, recent eye surgery, or sensitivity to light or flicker.",
+    level: "emerging",
+    label: "Emerging · limited",
+    citation:
+      "Tradition and science of Trataka kriya: a comprehensive review, Yoga Mimamsa 2024;56(2), https://journals.lww.com/yomi/fulltext/2024/56020/tradition_and_science_of_trataka_kriya__a.10.aspx",
+    url: "https://journals.lww.com/yomi/fulltext/2024/56020/tradition_and_science_of_trataka_kriya__a.10.aspx",
+  },
+  {
+    id: "mantra-repetition",
+    topic: "What does research show about mantra repetition?",
+    finding:
+      "Systematic reviews report minimal to moderate effects of mantra practices on stress, anxiety, and depression, and some psychosocial benefits for silent mantram repetition. Study quality, bias, and differing practices limit confidence. Evidence is for the practice as a whole, not for claims of measurable energy or divine power.",
+    level: "emerging",
+    label: "Emerging · limited",
+    citation:
+      "Effect of Gayatri Mantra practices on health: a systematic review, 2025, https://journals.lww.com/ijsp/fulltext/2025/07000/effect_of_gayatri_mantra_practices_on_health__a.3.aspx; A systematic review of interventional trials reporting relationships between silent mantram repetition and health in adults, 2023, https://www.sciencedirect.com/science/article/abs/pii/S1744388122001773",
+    url: "https://journals.lww.com/ijsp/fulltext/2025/07000/effect_of_gayatri_mantra_practices_on_health__a.3.aspx",
+  },
 ];
 
 export const CHANNEL_BY_ID = new Map(CHANNELS.map((c) => [c.id, c]));

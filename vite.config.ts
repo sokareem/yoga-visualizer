@@ -12,6 +12,7 @@ export default defineConfig({
         practice: resolve(__dirname, "practice.html"),
         meditation: resolve(__dirname, "meditation.html"),
         channels: resolve(__dirname, "channels.html"),
+        tantra: resolve(__dirname, "tantra.html"),
         quad: resolve(__dirname, "quad.html"),
       },
     },

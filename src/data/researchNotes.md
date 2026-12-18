@@ -106,6 +106,14 @@ for channel research items: `unproven` (**Not established / unsupported**).
 
 ---
 
+## 7. Tantra page and sequences
+
+- **Context:** Tantra is a broad family of Hindu, Buddhist, and Jain traditions (roughly 6th–12th c. CE onward), not one school. Classical Tantra uses mantra, ritual, visualization, deity yoga, and subtle-body yoga, often received through initiation. Modern Western *neotantra* (late 1800s onward) is a different, mostly intimacy/wellness movement. The app covers only safe, non-sexual practices from Tantric Hatha and subtle-body traditions. See `RESEARCH.md` section 10.1.
+- **Subtle body and research:** nadis, chakras, kundalini, and prana are traditional / symbolic, not measured anatomy. Research cards on `/channels.html#research-findings` cover kundalini/subtle body (not established; Frontiers in Psychology 2022 pilot survey of subjective experiences), trataka (2024 Yoga Mimamsa review; limited, small studies), and mantra repetition (2025 and 2023 systematic reviews; minimal-to-moderate effects, quality limits). The 2020 Farias et al. systematic review of meditation adverse events (about 8% prevalence across 83 studies) supports the safety caution.
+- **Practices:** Nadi Shodhana, gentle antar kumbhaka, Mula Bandha (link to Bandhas guide), mantra japa (simple Om or So-ham), Chin Mudra, trataka, chakra dharana, and context-only notes on yantra and ritual. Cards carry **Traditional practice** or **Context only**; energy views carry **Traditional / symbolic**. No ritual, initiation, deity practice, advanced body mudra, fast breathing, forceful hold, or kundalini-awakening instruction is included.
+- **Sequences:** `tantra-subtle-body-hatha` and `tantra-seated-centering` use shared library poses with the gentle hold pattern (4 in / 2 hold / 6 out). No pose is tagged as Tantric. `TANTRA_NOTE` and `STYLE_NOTES.tantra` state that these are educational, not a lineage initiation, ritual, or teacher training.
+- **Mission:** `src/mission.ts` now starts the mission line with "Meridians are a traditional model, not a measured anatomical structure." Every page shows it, with research findings shown beside the traditional framing.
+
 ## Rules for edits
 
 1. Never invent a study. If you cannot verify the source, do not set `sourceType: "research"`.

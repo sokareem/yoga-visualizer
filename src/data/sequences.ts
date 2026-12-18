@@ -1,12 +1,13 @@
 import type { PracticeSequence, SequenceBreathPattern, Style } from "./types";
 
-export const STYLE_ORDER: Style[] = ["hatha", "vinyasa", "kundalini", "yin", "restorative"];
+export const STYLE_ORDER: Style[] = ["hatha", "vinyasa", "kundalini", "tantra", "yin", "restorative"];
 
 export const STYLE_LABELS: Record<Style, string> = {
   hatha: "Hatha",
   vinyasa: "Vinyasa",
   yin: "Yin",
   kundalini: "Kundalini",
+  tantra: "Tantra",
   restorative: "Restorative",
 };
 
@@ -16,10 +17,14 @@ export const STYLE_NOTES: Record<Style, string> = {
   yin: "Long, quiet holds with support. Keep every hold gentle and stop if you feel pain.",
   restorative: "Restful, supported shapes for settling the body and breath.",
   kundalini: "Breath-led practice with shared shapes and a gentle traditional pranayama hold. No pose is tagged as a Kundalini posture; this is an educational sequence, not a lineage class.",
+  tantra: "Tantric Hatha-style sequences that pair shared library shapes with a gentle traditional pranayama hold. No pose is tagged as Tantric, and this is an educational sequence, not a lineage initiation.",
 };
 
 export const KUNDALINI_NOTE =
   "Kundalini here means a breath-led practice sequence that uses shared shapes already in this 75-pose library with traditional pranayama breathing (4 in / 2 hold / 6 out). No pose in this library is sourced or tagged as a Kundalini posture, and this is not a lineage-specific Kundalini class or kriya. Move gently, keep holds short and optional, and skip anything that does not feel safe.";
+
+export const TANTRA_NOTE =
+  "Tantra here means safe, non-sexual practices drawn from Tantric Hatha and subtle-body traditions: shared asana shapes, gentle pranayama, symbolic attention to the chakras, and simple mantra or gazing. No pose in this library is sourced or tagged as a Tantric posture. These are educational sequences, not a lineage initiation, ritual, or teacher training. Move gently, keep holds short and optional, and skip anything that does not feel safe.";
 
 const GENTLE_KUMBHAKA: SequenceBreathPattern = {
   id: "gentle-kumbhaka-4-2-6",
@@ -203,6 +208,42 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
       "setu-bandhasana",
       "baddha-konasana",
       "ardha-matsyendrasana",
+      "savasana",
+    ],
+  },
+  {
+    id: "tantra-subtle-body-hatha",
+    style: "tantra",
+    title: "Tantric Hatha — Subtle Body Flow",
+    level: "beginner",
+    suggestedBreaths: 4,
+    summary:
+      "A slow Tantric Hatha-style sequence that pairs shared library shapes with a gentle pranayama hold (4 in / 2 hold / 6 out). It uses symbolic attention to the spine and centers, and it is not a lineage initiation or ritual.",
+    breathPattern: GENTLE_KUMBHAKA,
+    poses: [
+      "sukhasana",
+      "baddha-konasana",
+      "bhujangasana",
+      "ardha-matsyendrasana",
+      "setu-bandhasana",
+      "viparita-karani",
+      "savasana",
+    ],
+  },
+  {
+    id: "tantra-seated-centering",
+    style: "tantra",
+    title: "Tantra — Seated Centering",
+    level: "beginner",
+    suggestedBreaths: 5,
+    summary:
+      "A quiet seated and supine sequence for breath-led centering. Pause between poses, follow the side breath timer, and add a silent mantra or simple gaze only if it feels steady and comfortable.",
+    poses: [
+      "sukhasana",
+      "dandasana",
+      "janu-sirsasana",
+      "supta-baddha-konasana",
+      "viparita-karani",
       "savasana",
     ],
   },

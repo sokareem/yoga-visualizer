@@ -560,7 +560,8 @@ const BANDHAS_GUIDE: BandhaCard[] = [
 
 const PRANAYAMA_IDS = new Set(PRANAYAMA_PRESETS.map((p) => p.id));
 
-let current: BreathPreset = PRESETS[0];
+const requestedPreset = new URLSearchParams(window.location.search).get("preset");
+let current: BreathPreset = PRESETS.find((p) => p.id === requestedPreset) ?? PRESETS[0];
 let started = false;
 let playing = false;
 let elapsedMs = 0;
@@ -890,6 +891,7 @@ function render(): void {
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
       <a href="/breath.html" aria-current="page">Breathwork</a>
+      <a href="/tantra.html">Tantra</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
@@ -972,7 +974,7 @@ function render(): void {
       </div>
     </section>
 
-    <section class="panel pranayama-panel" aria-label="Pranayama guide">
+    <section id="pranayama" class="panel pranayama-panel" aria-label="Pranayama guide">
       <div class="pranayama-head">
         <h2>Pranayama — traditional breath practices <span class="badge badge-traditional">Traditional practice</span></h2>
         <p>
@@ -1014,7 +1016,7 @@ function render(): void {
       </p>
     </section>
 
-    <section class="panel pranayama-panel bandhas-panel" aria-label="Bandhas guide">
+    <section id="bandhas" class="panel pranayama-panel bandhas-panel" aria-label="Bandhas guide">
       <div class="pranayama-head">
         <h2>Bandhas — traditional locks <span class="badge badge-traditional">Traditional practice</span></h2>
         <p>

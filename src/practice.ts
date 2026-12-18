@@ -8,6 +8,7 @@ import {
   STYLE_LABELS,
   STYLE_NOTES,
   KUNDALINI_NOTE,
+  TANTRA_NOTE,
 } from "./data/sequences";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
@@ -1315,6 +1316,7 @@ function render(): void {
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
       <a href="/breath.html">Breathwork</a>
+      <a href="/tantra.html">Tantra</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
@@ -1327,7 +1329,7 @@ function render(): void {
         or resume at any time, or swipe and use Previous/Next by hand.         Crystal bowl chimes mark each breath
         phase, pose change, and side change. One-sided poses alternate left and right so you cover both sides.
         For a seated session with no poses, open <a href="/meditation.html">Guided meditation</a>.
-        Breathe at your own pace.
+        For Tantric Hatha context, open the <a href="/tantra.html">Tantra guide</a>. Breathe at your own pace.
       </p>
     </header>
     <section class="safety compact" role="note" aria-label="Safety notice">
@@ -1346,13 +1348,14 @@ function render(): void {
     <section class="panel" aria-label="About the sequences and tradition">
       <div>
         <h2>How these sequences work</h2>
-        <p class="small">Each sequence is a curated order of existing poses from the 75-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses such as Child's Pose and Corpse Pose at the end of a flow). When a sequence sets its own breath pattern, the timer follows that sequence pattern instead, including any gentle holds. The timer resets to the new pose's first inhale when the pose changes and has Start/Pause/Resume, Reset, and Exit practice controls.</p>
+        <p class="small">Each sequence is a curated order of existing poses from the 75-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses such as Child's Pose and Corpse Pose at the end of a flow). Kundalini and Tantra sequences pair shared library shapes with a gentle traditional pranayama hold. When a sequence sets its own breath pattern, the timer follows that sequence pattern instead, including any gentle holds. The timer resets to the new pose's first inhale when the pose changes and has Start/Pause/Resume, Reset, and Exit practice controls.</p>
         <p class="small"><strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Energy points, energy flow, channel links, and emotions are traditional / symbolic maps, not measurements. Current evidence does not show meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019); <a href="/channels.html#research-findings">read the cited research notes</a>. Swipe or use the arrow keys to move through the slides; follow the breath only as much as feels comfortable.</p>
       </div>
       <div>
         <h2>Styles and availability</h2>
         <p class="small">Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses at the end of a flow).</p>
         <p class="small muted">${esc(KUNDALINI_NOTE)}</p>
+        <p class="small muted">${esc(TANTRA_NOTE)}</p>
       </div>
     </section>
     <footer class="credits">

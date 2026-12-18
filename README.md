@@ -2,7 +2,7 @@
 
 An open, non-commercial educational tool. It shows how yoga poses and breath patterns relate to the body, the breath, and the traditional energy centers (chakras). It now has 75 poses, traditional channel (meridian) and emotion notes, schematic body maps, and a research page with critical notes.
 
-**Mission:** bridge the gap between biological data and felt experience. Help people see and understand, clearly and intuitively, how energy is pictured moving in the body during spiritual practice, and make breathwork easy to follow with simple visual guides. Keep the human element.
+**Mission:** Meridians are a traditional model, not a measured anatomical structure. Bridge the gap between biological data and felt experience. Help people see and understand, clearly and intuitively, how energy is pictured moving in the body during spiritual practice, and make breathwork easy to follow with simple visual guides. Keep the human element, and show research findings beside the traditional framing.
 
 **Meridians and tradition:** Meridians are a traditional model, not a measured anatomical structure. We present them as symbolic maps from Chinese medicine, with current research findings beside them.
 
@@ -185,8 +185,9 @@ Image credits (25 expansion poses, poses 51-75):
 
 `/practice.html` (linked in the main nav on every page) lets users choose a practice style and run a curated sequence with auto-advancing pose slides and a breath timer kept in view on the side.
 
-- **Styles:** Hatha (3 sequences), Vinyasa (2 sequences), Kundalini (1 sequence), Yin (1 sequence), and Restorative (1 sequence). Sequences are curated from existing pose IDs in `src/data/sequences.ts`, and the validator checks every ID, duplicate, and required field.
+- **Styles:** Hatha (3 sequences), Vinyasa (2 sequences), Kundalini (1 sequence), Tantra (2 sequences), Yin (1 sequence), and Restorative (1 sequence). Sequences are curated from existing pose IDs in `src/data/sequences.ts`, and the validator checks every ID, duplicate, and required field.
 - **Kundalini:** no pose in this 75-pose library is sourced or tagged as a Kundalini posture. The Kundalini sequence is an honest breath-led sequence that pairs shared library shapes with a traditional gentle hold (4 in / 2 hold / 6 out). It says plainly that it is not a lineage-specific Kundalini class or kriya, and no pose is relabeled as Kundalini.
+- **Tantra:** two safe, non-sexual Tantric Hatha-style sequences pair shared library shapes with the same gentle traditional hold (4 in / 2 hold / 6 out): *Tantric Hatha — Subtle Body Flow* and *Tantra — Seated Centering*. No pose is sourced or tagged as a Tantric posture. `STYLE_NOTES.tantra` and `TANTRA_NOTE` state plainly that these are educational sequences, not a lineage initiation, ritual, or teacher training.
 - **Auto-advance slideshow:** pressing Start runs the breath timer and advances the pose slides by themselves after the selected breaths per pose (default: the sequence's suggested count). Users can set the get-into-pose time (0-15 s), change breaths per pose, or turn auto-advance off. A status line tracks breaths and time left in the current pose and sequence. Pause stops both the timer and auto-advance; Resume continues where it stopped; Previous/Next, dots, swipe, drag, and arrow keys jump manually and reset the timer to the new pose's inhale without losing the running or paused state; Exit practice stops the timer, clears the run, and returns to the picker.
 - **Swipe slides:** each pose is a slide in a horizontal carousel. Users can swipe or drag on touch and mouse, use the Previous/Next buttons, click a dot, or use the left and right arrow keys. Offscreen slides are `inert` and `aria-hidden`, a progress bar shows the current position, and a live region announces pose changes.
 - **Pose content:** every slide reuses that pose's photo or illustration, the energy-center overlay on the photo, a schematic meridian-line diagram with the traditionally linked channels highlighted, the channel chips and acupoint list, the active energy-center list with scores (plus centers scored 0), energy flow, credit, breath cue, suggested stay, modifications, common mistakes, and a link to the full pose card. The meridian diagram and block repeat "Meridians are a traditional model, not a measured anatomical structure" beside the research status and a link to full citations. Energy and channel labels stay **Traditional / symbolic**.
@@ -195,7 +196,17 @@ Image credits (25 expansion poses, poses 51-75):
 - **Sound cues:** synthesized crystal singing-bowl chimes (Web Audio API, no audio files) mark each breath phase so users can follow when facing away from the screen: a bright bowl for inhale, a soft short bowl for a hold, and a low, long bowl for exhale. A double bell marks a new pose, a two-note chime panned left or right marks a side change, and three rising bowls mark completion. A Sound cues switch and Test chime button sit in the breath timer panel; audio starts only after a user gesture and keeps playing through auto-advance. The switch setting is saved in the browser and persists across pages and reloads. The same cues and controls are on `/breath.html` and `/journey.html`.
 - **Side alternation:** one-sided poses carry `sides: 2` in the pose data (28 poses). The practice player runs the left side first, then sounds the side-change chime and resets the timer for the right side before moving to the next pose. A side indicator on the slide and in the timer panel shows the active side, and a Switch side button changes sides by hand. Centered poses have `sides: 1`.
 - **Honesty:** these are educational sequences assembled from the library's own poses. They are not a teacher training, a lineage transmission, or medical treatment. The page repeats the safety notice, mission line, and meridian tradition line.
-- **Open data:** `public/data/sequences.json` exports the sequences, style metadata, optional sequence breath patterns, and the Kundalini note. Pose records include `sides`. The manifest schema version is `1.5.0`.
+- **Open data:** `public/data/sequences.json` exports the sequences, style metadata, optional sequence breath patterns, the Kundalini note, and the Tantra note. Pose records include `sides`. The manifest schema version is `1.5.0`.
+
+## Tantra guide
+
+`/tantra.html` (linked in the main nav on every page) gives a careful, non-sexual introduction to Tantra and safe practices from Tantric Hatha and subtle-body traditions.
+
+- **Context:** explains that Tantra is a broad family of Hindu, Buddhist, and Jain traditions, not one school. Distinguishes classical Tantra (mantra, ritual, visualization, deity yoga, subtle-body yoga, received through initiation) from modern Western *neotantra* (intimacy and wellness, from the late 1800s onward). Says clearly that this app does not include sexual practices, rituals, initiations, deity practice, advanced body seals, fast breathing, forceful holds, or kundalini-awakening claims.
+- **Practice cards:** Nadi Shodhana, gentle Antar Kumbhaka, Mula Bandha (context link to the Bandhas guide), Mantra Japa (simple Om or So-ham), Chin Mudra, Trataka (steady gazing), Chakra Dharana (symbolic attention along the spine), and Yantra/Ritual (context only, needs a teacher). Each card gives safe instructions, what tradition says, an energy view labelled **Traditional / symbolic**, and a separate research note with limits.
+- **Links:** opens the two Tantra sequences on `/practice.html`, the Nadi Shodhana and gentle hold timers on `/breath.html?preset=...` (the breath page now reads `?preset=`), guided meditation, and the Bandhas guide.
+- **Research beside tradition:** repeats the verbatim meridian line, says nadis, chakras, and kundalini are traditional models and not measured anatomy, and shows research findings beside them: subjective kundalini-type reports (Frontiers in Psychology 2022 pilot survey), meditation adverse events (Farias et al. 2020, about 8% across 83 studies), limited evidence for trataka and mantra repetition, and slow-breathing research. New research cards for these topics were added to `/channels.html#research-findings`.
+- **Safety:** the page carries the safety notice, hold cautions, eye cautions for trataka, mental-health cautions for intense focus practices, and a summary of what the app does not include.
 
 ## Guided meditation
 
@@ -262,6 +273,7 @@ Each pose carries an `energyFlow` record: a direction, a short name, and one pla
 - `breath.html`, `src/breath.ts` — Breathwork and pranayama visual guide (pacer with gentle holds, pranayama presets and guide cards, countdown, energy-flow dot, research notes)
 - `meditation.html`, `src/meditation.ts` — Guided meditation (seated breath timer, no poses, bowl cues, session progress, research notes)
 - `practice.html`, `src/practice.ts`, `src/data/sequences.ts` — Guided practice (style tabs, sequences, swipe slides, side breath timer)
+- `tantra.html`, `src/tantra.ts` — Tantra guide (context, safe practice cards, research beside tradition, links to Tantra sequences and timers)
 - `src/validation.ts` — schema validator (also checks channel/point rules and image files)
 - `src/export.ts` — open-data JSON export (poses, channels, sequences, manifest)
 - `src/main.ts` — plain table page

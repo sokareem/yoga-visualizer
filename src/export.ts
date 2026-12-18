@@ -8,7 +8,7 @@ import { POSES } from "./data/poses";
 import { CENTERS } from "./data/centers";
 import { BREATH_PATTERNS } from "./data/breathPatterns";
 import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH } from "./data/channels";
-import { PRACTICE_SEQUENCES, KUNDALINI_NOTE } from "./data/sequences";
+import { PRACTICE_SEQUENCES, KUNDALINI_NOTE, TANTRA_NOTE } from "./data/sequences";
 import { validatePoses, validateSequences } from "./validation";
 import { evidenceForCenter, evidenceForEffect, evidenceForSourceRef } from "./data/evidence";
 
@@ -80,8 +80,9 @@ writeJson("channels.json", {
 
 writeJson("sequences.json", {
   license: "CC-BY-4.0",
-  note: "Curated practice sequences made from existing pose ids. They use each pose's breath cue unless a sequence sets its own breathPattern (for example a gentle traditional pranayama hold), and they are not a teacher-training course or a new lineage. The Kundalini sequence is breath-led, uses shared library shapes, and does not claim any pose is sourced or tagged as a Kundalini posture.",
+  note: "Curated practice sequences made from existing pose ids. They use each pose's breath cue unless a sequence sets its own breathPattern (for example a gentle traditional pranayama hold), and they are not a teacher-training course or a new lineage. The Kundalini sequence is breath-led, uses shared library shapes, and does not claim any pose is sourced or tagged as a Kundalini posture. The Tantra sequences use safe, non-sexual practices from Tantric Hatha and subtle-body traditions, use shared library shapes, and are not a lineage initiation or ritual.",
   kundaliniNote: KUNDALINI_NOTE,
+  tantraNote: TANTRA_NOTE,
   sequences: PRACTICE_SEQUENCES,
 });
 

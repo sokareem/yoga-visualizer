@@ -38,7 +38,7 @@ export interface CenterDef {
 
 ```ts
 export type Style =
-  | "hatha" | "vinyasa" | "yin" | "kundalini" | "restorative";
+  | "hatha" | "vinyasa" | "yin" | "kundalini" | "restorative" | "tantra";
 
 export type Difficulty = "beginner" | "intermediate" | "advanced";
 
@@ -401,7 +401,7 @@ export interface SequenceBreathPattern {
 
 export interface PracticeSequence {
   id: string;              // kebab-case, unique
-  style: Style;            // hatha | vinyasa | kundalini | yin | restorative
+  style: Style;            // hatha | vinyasa | kundalini | tantra | yin | restorative
   title: string;
   level: SequenceLevel;
   summary: string;         // one plain sentence
@@ -418,9 +418,10 @@ Rules enforced by `validateSequences` in `src/validation.ts`:
 - Shared rest poses (for example `balasana`, `savasana`) may appear in any style's sequence even when the rest pose does not carry that style tag.
 - `breathPattern` is optional. When present it needs a kebab-case `id`, `name`, `description`, `sourceRef`, a `label` of `traditional` or `modern`, and a non-empty `phases` list with at least one inhale and one exhale. Inhale and exhale seconds must be whole numbers from 2 to 20; holds must be whole numbers from 1 to 6 (gentle holds only). When present, the practice timer follows this pattern for every pose instead of the pose's own `breathCue`.
 - Kundalini has one honest breath-led sequence using shared library shapes with a gentle traditional hold (4 in / 2 hold / 6 out). No pose in the library is sourced or tagged as a Kundalini posture, and `STYLE_NOTES.kundalini` plus `KUNDALINI_NOTE` state this plainly on the page; no pose is relabeled.
+- Tantra has two safe, non-sexual Tantric Hatha-style sequences ("Tantric Hatha — Subtle Body Flow" and "Tantra — Seated Centering") using shared library shapes and the same gentle traditional hold. No pose is sourced or tagged as a Tantric posture, and `STYLE_NOTES.tantra` plus `TANTRA_NOTE` state that they are educational, not a lineage initiation, ritual, or teacher training.
 - The practice player auto-advances in step with the breath timer, honors sequence holds, allows get-into-pose time and breaths-per-pose settings, and supports pause/resume, previous/next, manual swipe, reset, and exit without desyncing.
 - `sides` is optional on a pose record and must be `1` or `2` when present. `src/data/poses/index.ts` attaches `sides: 2` to the 17 one-sided poses and `sides: 1` to all others. For a `sides: 2` pose, the player runs the left side first, then sounds the side-change cue and resets the timer for the right side before advancing. A manual Switch side button changes sides without advancing.
 - Sound cues are synthesized in `src/audio.ts` with the Web Audio API (no audio files). Inhale, hold, and exhale use distinct bowl tones; a double bell marks a new pose, a panned two-note chime marks a side change, and three rising bowls mark completion. Audio starts only after a user gesture, and a Sound cues switch mutes it. The switch setting is stored in `localStorage` under `yoga-visualizer:sound-cues` and persists across pages and reloads.
-- Sequences, style metadata, optional breath patterns, and the Kundalini note are exported in `public/data/sequences.json`; the manifest lists `sequences.json`, `counts.sequences`, and schema version `1.5.0`.
+- Sequences, style metadata, optional breath patterns, the Kundalini note, and the Tantra note are exported in `public/data/sequences.json`; the manifest lists `sequences.json`, `counts.sequences`, and schema version `1.5.0`.
 
 Labels: sequences are educational flows assembled from the library's own poses. Energy framing on sequence slides stays **Traditional / symbolic**. Every practice slide also renders the pose's energy-center overlay on the photo, the schematic meridian-line diagram (`meridianSvg`), channel chips, the acupoint opening list, the active energy-center scores, and the meridian tradition line beside the research status, drawn from the same pose data as the pose cards.

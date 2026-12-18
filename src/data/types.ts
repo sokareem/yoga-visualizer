@@ -18,7 +18,7 @@ export interface CenterDef {
   spineAnchor: number; // 0 = base of spine, 1 = crown
 }
 
-export type Style = "hatha" | "vinyasa" | "yin" | "kundalini" | "restorative";
+export type Style = "hatha" | "vinyasa" | "yin" | "kundalini" | "restorative" | "tantra";
 
 export type Difficulty = "beginner" | "intermediate" | "advanced";
 
