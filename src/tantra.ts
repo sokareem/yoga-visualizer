@@ -1,6 +1,7 @@
 import "./styles.css";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { SLOW_BREATHING_AUTONOMIC } from "./data/sources";
+import { glossaryBar, initGlossary } from "./glossaryUI";
 
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -256,6 +257,7 @@ function render(): void {
     </section>
 
     <section id="tantra-guide" class="panel pranayama-panel" aria-label="What Tantra is">
+      ${glossaryBar(["kundalini", "prana", "nadi", "chakra", "bandha", "dharana", "subtle-body", "light-body"], "Energy words on this page — open any word:")}
       <div class="pranayama-head">
         <h2>What Tantra is — and what it is not <span class="badge badge-traditional">Traditional context</span></h2>
         <p>
@@ -301,7 +303,7 @@ function render(): void {
     <section class="panel" aria-label="Try a Tantra practice">
       <div>
         <h2>Try a Tantra practice in the app</h2>
-        <p class="small">These links open existing tools with a gentle Tantric Hatha setting. Every pose uses the shared 75-pose library, with a side breath timer, breath holds kept short and optional, and crystal bowl cues.</p>
+        <p class="small">These links open existing tools with a gentle Tantric Hatha setting. Every pose uses the shared 109-pose library, with a side breath timer, breath holds kept short and optional, and crystal bowl cues.</p>
         <ul class="plain small">
           <li><a href="/practice.html?sequence=tantra-subtle-body-hatha">Tantric Hatha — Subtle Body Flow</a> (guided sequence with 4 in / 2 hold / 6 out)</li>
           <li><a href="/practice.html?sequence=tantra-seated-centering">Tantra — Seated Centering</a> (quiet seated and supine sequence)</li>
@@ -362,4 +364,5 @@ function render(): void {
   `;
 }
 
+initGlossary();
 render();

@@ -3,6 +3,7 @@ import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH, CHANNEL_BY_ID } from "./data/cha
 import { CENTERS } from "./data/centers";
 import { meridianSvg, chakrasSvg } from "./meridianDiagram";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
+import { glossaryBar, initGlossary } from "./glossaryUI";
 import type { ChannelId } from "./data/types";
 
 const esc = (s: string): string =>
@@ -120,6 +121,7 @@ function render(): void {
         and the yogic subtle body (nadis and chakras). They are <strong>not the same system</strong>.
         Neither is measured anatomy. Each claim carries a label for how well it is supported.
       </p>
+      ${glossaryBar(["meridian", "acupoint", "nadi", "chakra"], "Energy words on this page — open any word:")}
     </header>
 
     <section class="safety compact" role="note" aria-label="Safety notice">
@@ -274,4 +276,5 @@ function render(): void {
   renderMeridianSection();
 }
 
+initGlossary();
 render();

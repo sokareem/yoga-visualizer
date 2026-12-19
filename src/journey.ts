@@ -4,6 +4,7 @@ import { CENTERS } from "./data/centers";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { isSoundEnabled, playCue, setSoundEnabled, unlockAudio } from "./audio";
 import type { EnergyFlowDirection, Pose } from "./data/types";
+import { glossaryBar, initGlossary } from "./glossaryUI";
 
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -417,6 +418,7 @@ function render(): void {
         A beginner-friendly, traditional and symbolic map of energy movement in the body across a yoga practice.
         Every explanation here is <span class="badge badge-traditional">Traditional / symbolic</span> — this is a yogic map, not a measured finding.
       </p>
+      ${glossaryBar(["subtle-body", "prana", "nadi", "chakra", "meridian"], "Energy words on this page — open any word:")}
     </header>
     <section class="safety compact" role="note" aria-label="Safety notice">
       <p><strong>Educational tool only — not medical advice.</strong> Stop if you feel pain, dizziness, chest pressure, or numbness.
@@ -589,4 +591,5 @@ function render(): void {
   });
 }
 
+initGlossary();
 render();

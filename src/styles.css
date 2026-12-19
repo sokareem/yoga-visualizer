@@ -626,8 +626,8 @@ button:disabled { opacity: 0.6; cursor: default; }
 
 .practice-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 14px var(--session-panel-w, 330px);
+  gap: 16px 0;
   align-items: start;
   margin: 8px 0 16px;
 }
@@ -915,4 +915,347 @@ button:disabled { opacity: 0.6; cursor: default; }
 }
 .symptom-note {
   border-left: 4px solid #b45309;
+}
+
+/* Find page: themes understood read-back, matched theme tags, length-fit practice */
+.theme-readback {
+  margin: 8px 0 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line, #d8d2c4);
+  border-radius: 8px;
+  background: rgba(138, 109, 59, 0.05);
+}
+.theme-readback-title {
+  margin: 0 0 4px;
+}
+.theme-understood-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 4px;
+}
+.theme-understood {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--line, #d8d2c4);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12.5px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.theme-readback-note {
+  margin: 2px 0 0;
+}
+.theme-match-line {
+  margin: 2px 0;
+}
+.med-theme-tag {
+  display: inline-block;
+  margin: 1px 2px;
+}
+.length-fit {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-left: 3px solid #8a6d3b;
+  background: rgba(138, 109, 59, 0.06);
+  border-radius: 6px;
+}
+.length-fit p {
+  margin: 2px 0;
+}
+.length-fit-list {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+.length-fit-list li {
+  margin-bottom: 3px;
+}
+
+/* ---------- Shared session: resize, text size, breath marker, view options ---------- */
+.session-resize {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  touch-action: none;
+  border-radius: 6px;
+  min-height: 160px;
+}
+.session-resize::before {
+  content: "";
+  width: 4px;
+  height: 64px;
+  border-radius: 999px;
+  background: #c9c4e8;
+}
+.session-resize:hover::before,
+.session-resize:focus-visible::before,
+.session-resize.is-dragging::before {
+  background: #6b5fc9;
+}
+.session-resize:focus-visible { outline: 3px solid #3f3396; outline-offset: 2px; }
+
+.session-visuals {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0 2px;
+}
+.practice-breath-panel .session-visuals .pacer-stage.compact {
+  width: min(170px, 100%);
+  margin: 0;
+  flex: 0 1 auto;
+}
+.session-energy {
+  display: block;
+  width: 76px;
+  height: auto;
+  flex: 0 0 auto;
+}
+.session-flow-note { text-align: left; }
+
+.session-setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 8px 0 4px;
+}
+.setting-label { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 92px; }
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.seg-btn {
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid #c5c5d4;
+  background: #fff;
+  border-radius: 999px;
+  color: var(--ink);
+}
+.seg-btn[aria-pressed="true"] { background: #2c2850; border-color: #2c2850; color: #fff; font-weight: 700; }
+.view-coverage { background: #f3f0fb; border: 1px solid #ddd5f5; border-radius: 6px; padding: 3px 7px; }
+
+.why-box {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid #cfd9ee;
+  border-radius: 8px;
+  background: #f5f8ff;
+}
+.slide-body .why-box h3 { margin: 0 0 4px; color: #2c3f6b; }
+.why-box p { margin: 0; }
+
+.view-option {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid #b9dde2;
+  border-radius: 8px;
+  background: #f2fafb;
+}
+.slide-body .view-option h3 { margin: 0 0 4px; color: #15505e; }
+.view-option p { margin: 0; }
+.view-option.is-skip { border-color: #e6c27a; background: #fff8e9; }
+.slide-body .view-option.is-skip h3 { color: #7a4a00; }
+
+/* Badges inside slide headings keep their normal case */
+.slide-body h3 .badge { text-transform: none; letter-spacing: 0; }
+
+/* Energy-word explainers (popover + inline chips) */
+.term {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.92em;
+  line-height: 1.45;
+  color: #3f3396;
+  background: #f3f0fb;
+  border: 1px solid #cfc6ee;
+  border-radius: 999px;
+  padding: 0 7px;
+  cursor: help;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+  vertical-align: baseline;
+}
+.term:hover { background: #e6e0fa; }
+.term-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin: 8px 0;
+  padding: 8px 10px;
+  background: #faf8ff;
+  border: 1px solid #e3dcf7;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.term-bar-label { font-weight: 600; margin-right: 2px; }
+.term-pop {
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: 340px;
+  background: #fff;
+  border: 1px solid #a99fd8;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(28, 20, 60, 0.22);
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--ink);
+}
+.term-pop p { margin: 5px 0; }
+.term-pop-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.term-pop-head strong { font-size: 15px; }
+.term-pop-short { font-weight: 600; }
+.term-pop-close { margin-left: auto; font-size: 11px; padding: 2px 8px; }
+.term-pop-caution { background: #fff8e9; border: 1px solid #e6c27a; border-radius: 6px; padding: 5px 7px; }
+
+/* Larger text for the session */
+#app.text-large .pose-slide .slide-body { font-size: 17px; }
+#app.text-large .slide-body h2 { font-size: 23px; }
+#app.text-large .slide-body h3 { font-size: 13.5px; }
+#app.text-large .pose-slide .slide-body p,
+#app.text-large .pose-slide .slide-body li { line-height: 1.55; }
+#app.text-large .pose-slide .slide-body .small,
+#app.text-large .practice-breath-panel .small { font-size: 14.5px; }
+#app.text-large .practice-breath-panel { font-size: 16px; }
+#app.text-large .practice-breath-panel .breath-phase { font-size: 21px; }
+#app.text-large .practice-breath-panel .breath-count { font-size: 50px; }
+#app.text-large .breath-hint { font-size: 15px; }
+#app.text-large .why-box p,
+#app.text-large .view-option p { font-size: 15px; }
+#app.text-large .slideshow-settings { font-size: 15px; }
+#app.text-large .slideshow-settings .auto-fields label { font-size: 13.5px; }
+
+/* Stacked layout: keep the compact breath row; hide the side marker */
+@media (max-width: 980px) {
+  .practice-layout { display: flex; flex-direction: column; gap: 12px; }
+  .session-resize { display: none; }
+  .practice-breath-panel .session-visuals { display: contents; }
+  .practice-breath-panel .session-energy,
+  .practice-breath-panel .session-flow-note { display: none; }
+}
+
+/* Phone held sideways: keep the breath panel at the side of the pose slides */
+@media (max-width: 980px) and (min-width: 640px) and (orientation: landscape) and (max-height: 560px) {
+  .practice-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 10px;
+    align-items: start;
+  }
+  .practice-main { display: block; min-width: 0; }
+  .session-resize { display: none; }
+  .practice-breath-panel {
+    position: sticky;
+    top: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
+    padding: 8px 10px;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+  }
+  .practice-breath-panel h2,
+  .practice-breath-panel > p.muted.small:first-of-type,
+  .practice-breath-panel #pp-note,
+  .practice-breath-panel .session-energy,
+  .practice-breath-panel .session-flow-note,
+  .practice-breath-panel .sound-legend { display: none; }
+  .practice-breath-panel .session-visuals { display: flex; }
+  .practice-breath-panel .pacer-stage.compact {
+    width: min(144px, 100%);
+    margin: 2px auto;
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .practice-breath-panel .pacer-orb { width: 80%; }
+  .practice-breath-panel .breath-phase { font-size: 14px; }
+  .practice-breath-panel .breath-count { font-size: 34px; }
+  .practice-breath-panel .breath-controls {
+    grid-column: auto;
+    grid-row: auto;
+    justify-content: center;
+    margin: 2px 0;
+  }
+  .practice-breath-panel .side-row,
+  .practice-breath-panel .sound-row {
+    grid-column: auto;
+    grid-row: auto;
+    justify-content: center;
+    margin: 2px 0;
+  }
+  .practice-breath-panel #pp-hint {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 0;
+    margin: 0;
+    font-size: 11.5px;
+  }
+  .practice-breath-panel > p.small { grid-column: auto; }
+  .practice-breath-panel #pp-reduced { grid-column: auto; grid-row: auto; }
+}
+
+/* Guided meditation practice picker, stage script, and Find theme/meditation cards */
+.med-practice-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 4px;
+}
+.med-practice-row select {
+  width: 100%;
+  max-width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+  border: 1px solid var(--line, #d8d2c4);
+  border-radius: 8px;
+  background: #fff;
+}
+.med-stage-card {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent, #8a6d3b);
+  background: rgba(138, 109, 59, 0.06);
+  border-radius: 6px;
+}
+.med-stage-card p {
+  margin: 2px 0;
+}
+.med-stage-list {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  font-size: 13px;
+}
+.med-stage-list li {
+  margin-bottom: 6px;
+}
+.med-stage-list li.is-active {
+  background: rgba(138, 109, 59, 0.1);
+  border-radius: 6px;
+}
+.med-length-link {
+  display: inline-block;
+  margin: 1px 2px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.med-length-link.is-chosen {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.meditation-card .result-actions,
+.theme-card .result-actions {
+  flex-wrap: wrap;
 }

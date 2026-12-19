@@ -1,6 +1,6 @@
 import type { PracticeSequence, SequenceBreathPattern, Style } from "./types";
 
-export const STYLE_ORDER: Style[] = ["hatha", "vinyasa", "kundalini", "tantra", "yin", "restorative"];
+export const STYLE_ORDER: Style[] = ["hatha", "vinyasa", "kundalini", "tantra", "kemetic", "yin", "restorative"];
 
 export const STYLE_LABELS: Record<Style, string> = {
   hatha: "Hatha",
@@ -8,6 +8,7 @@ export const STYLE_LABELS: Record<Style, string> = {
   yin: "Yin",
   kundalini: "Kundalini",
   tantra: "Tantra",
+  kemetic: "Kemetic",
   restorative: "Restorative",
 };
 
@@ -18,13 +19,17 @@ export const STYLE_NOTES: Record<Style, string> = {
   restorative: "Restful, supported shapes for settling the body and breath.",
   kundalini: "Breath-led practice with shared shapes and a gentle traditional pranayama hold. No pose is tagged as a Kundalini posture; this is an educational sequence, not a lineage class.",
   tantra: "Tantric Hatha-style sequences that pair shared library shapes with a gentle traditional pranayama hold. No pose is tagged as Tantric, and this is an educational sequence, not a lineage initiation.",
+  kemetic: "Poses from the modern Kemetic Yoga tradition, developed in the 1970s by Dr. Asar Hapi and Yirser Ra Hotep from readings of ancient Egyptian temple images. These are modern interpretations, not ancient instructions; claims of an unbroken ancient lineage are traditional and debated. Energy and channel notes are traditional / symbolic.",
 };
 
 export const KUNDALINI_NOTE =
-  "Kundalini here means a breath-led practice sequence that uses shared shapes already in this 75-pose library with traditional pranayama breathing (4 in / 2 hold / 6 out). No pose in this library is sourced or tagged as a Kundalini posture, and this is not a lineage-specific Kundalini class or kriya. Move gently, keep holds short and optional, and skip anything that does not feel safe.";
+  "Kundalini here means a breath-led practice sequence that uses shared shapes already in this 109-pose library with traditional pranayama breathing (4 in / 2 hold / 6 out). No pose in this library is sourced or tagged as a Kundalini posture, and this is not a lineage-specific Kundalini class or kriya. Move gently, keep holds short and optional, and skip anything that does not feel safe.";
 
 export const TANTRA_NOTE =
   "Tantra here means safe, non-sexual practices drawn from Tantric Hatha and subtle-body traditions: shared asana shapes, gentle pranayama, symbolic attention to the chakras, and simple mantra or gazing. No pose in this library is sourced or tagged as a Tantric posture. These are educational sequences, not a lineage initiation, ritual, or teacher training. Move gently, keep holds short and optional, and skip anything that does not feel safe.";
+
+export const KEMETIC_NOTE =
+  "Kemetic Yoga is a modern system developed in the 1970s by Dr. Asar Hapi and Yirser Ra Hotep in Chicago from their reading of ancient Egyptian temple images and hieroglyphic texts. Claims that it preserves an unbroken tradition older than Indian yoga are traditional and debated (SAGE Encyclopedia of African Cultural Heritage in North America, 2015; Wikipedia, 'Kemetic yoga', accessed 19 December 2026). This app presents it as a living modern tradition inspired by ancient Egypt. The eight Kemetic poses here are project illustrations of modern Kemetic Yoga shapes. Energy and channel language is a traditional / symbolic cross-map, not measured anatomy or medical advice.";
 
 export const GENTLE_KUMBHAKA_ID = "gentle-kumbhaka-4-2-6";
 
@@ -42,7 +47,25 @@ export const GENTLE_KUMBHAKA: SequenceBreathPattern = {
   sourceRef: "Traditional pranayama (antar kumbhaka); guided in the Breathwork guide and RESEARCH.md section 9",
 };
 
-// Curated flows built only from pose ids in the 75-pose library. They use each
+export const KEMETIC_RULE_OF_FOUR_ID = "kemetic-rule-of-four-gentle";
+
+export const KEMETIC_RULE_OF_FOUR: SequenceBreathPattern = {
+  id: KEMETIC_RULE_OF_FOUR_ID,
+  name: "Rule of Four (gentle)",
+  label: "traditional",
+  description:
+    "The Kemetic Yoga Rule of Four Breathing divides each breath into inhale, pause, exhale, and pause. This app keeps each pause to 1 second, and both pauses are optional; breathe out sooner if you feel any strain.",
+  phases: [
+    { kind: "inhale", seconds: 4 },
+    { kind: "hold-in", seconds: 1 },
+    { kind: "exhale", seconds: 6 },
+    { kind: "hold-out", seconds: 1 },
+  ],
+  sourceRef:
+    "Kemetic Yoga Rule of Four Breathing (Yirser Ra Hotep, Gaia 2016; yogajala.com Kemetic Yoga guide); pauses shortened to 1 second for safety",
+};
+
+// Curated flows built only from pose ids in the 109-pose library. They use each
 // pose's own breath cue and difficulty; they are not a teacher-training course.
 export const PRACTICE_SEQUENCES: PracticeSequence[] = [
   {
@@ -439,6 +462,47 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
       "supta-matsyendrasana",
       "viparita-karani",
       "savasana",
+    ],
+  },
+  {
+    id: "surya-namaskar-basics",
+    style: "vinyasa",
+    title: "Sun Salutation, Step by Step",
+    level: "beginner",
+    suggestedBreaths: 2,
+    summary:
+      "A slow, step-by-step Sun Salutation (Surya Namaskar) round built from library shapes. Each pose is shown once so you can learn the order; in a flowing round you return through the same shapes to Mountain Pose. Step instead of jumping and rest whenever you need.",
+    aims: ["warm-up", "flexibility", "balance"],
+    poses: [
+      "tadasana",
+      "urdhva-hastasana",
+      "uttanasana",
+      "anjaneyasana",
+      "adho-mukha-svanasana",
+      "ashtanga-namaskara",
+      "bhujangasana",
+      "savasana",
+    ],
+  },
+  {
+    id: "kemetic-temple-series",
+    style: "kemetic",
+    title: "Kemetic Yoga — Temple Series",
+    level: "mixed",
+    suggestedBreaths: 4,
+    summary:
+      "A gentle eight-shape series in the modern Kemetic Yoga tradition: standing breath, chest opening, seated and kneeling twists, and a quiet lotus seat. Move slowly, keep every pause soft and optional, and skip anything that does not feel safe. Kemetic Yoga was developed in the 1970s by Dr. Asar Hapi and Yirser Ra Hotep from readings of ancient Egyptian temple images; claims of an unbroken ancient lineage are traditional and debated.",
+    aims: ["flexibility", "calm"],
+    breathPattern: KEMETIC_RULE_OF_FOUR,
+    poses: [
+      "pose-of-selkhet",
+      "pose-of-ka",
+      "pose-of-ausar",
+      "geb-pose",
+      "maat-pose",
+      "pose-of-immortality",
+      "pose-of-anpu",
+      "nefertem-lotus",
     ],
   },
 ];

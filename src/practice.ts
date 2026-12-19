@@ -9,6 +9,7 @@ import {
   STYLE_NOTES,
   KUNDALINI_NOTE,
   TANTRA_NOTE,
+  KEMETIC_NOTE,
   GENTLE_KUMBHAKA,
   GENTLE_KUMBHAKA_ID,
 } from "./data/sequences";
@@ -18,11 +19,23 @@ import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { meridianSvg, channelChips } from "./meridianDiagram";
 import { isSoundEnabled, playCue, setSoundEnabled, unlockAudio } from "./audio";
 import { BAND_LABELS, DETECTION_METHOD, DETECTION_SHORT_NOTE, detectEnergyPoints } from "./energyDetection";
+import { mountBreathEnergyDiagram, setBreathEnergyDot, breathEnvelope } from "./breathEnergy";
+import { term, glossaryBar, initGlossary } from "./glossaryUI";
+import { renderImageCredit } from "./imageCredit";
+import type { GlossaryId } from "./data/glossary";
+import {
+  PRACTICE_VIEWS,
+  PRACTICE_VIEW_NOTE,
+  PRACTICE_VIEW_SHORT_NOTE,
+  POSE_ACCESS,
+  viewCoverage,
+  viewLabel,
+  type PracticeViewId,
+} from "./data/accessViews";
 import type {
   BreathPhaseKind,
   CenterId,
   Pose,
-  PoseImage,
   PracticeSequence,
   Style,
 } from "./data/types";
@@ -39,6 +52,10 @@ const patternById = new Map(BREATH_PATTERNS.map((p) => [p.id, p]));
 const CUSTOM_SEQUENCE_ID = "custom-guide";
 const runtimeSequences: PracticeSequence[] = [...PRACTICE_SEQUENCES];
 
+// Planner reasons carried from the Find page (?why=pose-id=reason). They are
+// plain text, shown beside each slide as "Why this pose?".
+let customWhy = new Map<string, string>();
+
 function customSequenceFromParams(params: URLSearchParams): PracticeSequence | null {
   const rawPlan = params.get("plan");
   if (!rawPlan) return null;
@@ -54,10 +71,19 @@ function customSequenceFromParams(params: URLSearchParams): PracticeSequence | n
   const style: Style = reqStyle && STYLE_ORDER.includes(reqStyle) ? reqStyle : "hatha";
   const rawBreaths = Number(params.get("breaths"));
   const suggestedBreaths = Number.isFinite(rawBreaths)
-    ? Math.min(10, Math.max(1, Math.round(rawBreaths)))
+    ? Math.min(14, Math.max(1, Math.round(rawBreaths)))
     : 4;
   const breathPattern =
     params.get("pattern") === GENTLE_KUMBHAKA_ID ? GENTLE_KUMBHAKA : undefined;
+  const why = new Map<string, string>();
+  for (const entry of params.getAll("why")) {
+    const eq = entry.indexOf("=");
+    if (eq <= 0) continue;
+    const id = entry.slice(0, eq).trim();
+    const reason = entry.slice(eq + 1).replace(/\s+/g, " ").trim().slice(0, 220);
+    if (limited.includes(id) && reason) why.set(id, reason);
+  }
+  customWhy = why;
   const anyNonBeginner = limited.some((id) => poseById.get(id)?.difficulty !== "beginner");
   return {
     id: CUSTOM_SEQUENCE_ID,
@@ -65,7 +91,7 @@ function customSequenceFromParams(params: URLSearchParams): PracticeSequence | n
     title,
     level: anyNonBeginner ? "mixed" : "beginner",
     summary:
-      "Custom guide from the Find page. Poses were chosen by the rule-based planner from this 75-pose library. It is a general plan, not a personal medical or yoga prescription. Move gently, use the modifications shown, and skip anything that does not feel safe today.",
+      "Custom guide from the Find page. Poses were chosen by the rule-based planner from this 109-pose library. It is a general plan, not a personal medical or yoga prescription. Move gently, use the modifications shown, and skip anything that does not feel safe today.",
     suggestedBreaths,
     breathPattern,
     poses: limited,
@@ -73,14 +99,6 @@ function customSequenceFromParams(params: URLSearchParams): PracticeSequence | n
 }
 
 const centerColor = (id: CenterId): string => `hsl(${centerById.get(id)?.hue ?? 0} 75% 55%)`;
-
-const LICENSE_LABEL: Record<NonNullable<PoseImage["license"]>, string> = {
-  cc0: "CC0 (public domain dedication)",
-  "public-domain": "Public Domain Mark",
-  "cc-by": "CC BY",
-  "cc-by-sa": "CC BY-SA",
-  own: "Project illustration (own work)",
-};
 
 const DEFAULT_SPINE = { crown: [0.5, 0.14] as [number, number], base: [0.5, 0.78] as [number, number] };
 
@@ -92,11 +110,30 @@ function svgEl(tag: string, attrs: Record<string, string | number>): SVGElement 
   return el;
 }
 
-function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number): void {
+interface OverlayHalo {
+  el: SVGCircleElement;
+  baseR: number;
+  baseOpacity: number;
+}
+
+interface OverlayRefs {
+  halos: OverlayHalo[];
+  cores: { el: SVGCircleElement; baseR: number }[];
+  dot: SVGCircleElement | null;
+  at: (t: number) => [number, number];
+}
+
+// Per-slide overlay refs so the breath timer can pulse the active nodes and
+// move the gold breath marker without redrawing the overlay each frame.
+const overlayRefs = new Map<number, OverlayRefs>();
+
+function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number, index: number): void {
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
   svg.replaceChildren();
 
+  const halos: OverlayHalo[] = [];
+  const cores: { el: SVGCircleElement; baseR: number }[] = [];
   const detection = detectEnergyPoints(pose);
   const detectedByCenter = new Map(detection.centers.map((c) => [c.center, c]));
   const { crown, base } = pose.image.spine ?? DEFAULT_SPINE;
@@ -136,18 +173,21 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number): void
     if (det?.active) {
       activeDesc.push(`${c.english} ${score.toFixed(2)} ${bandText}`);
       const coreR = unit * (0.014 + 0.03 * score);
-      g.appendChild(
-        svgEl("circle", {
-          cx: x, cy: y, r: coreR * (1.7 + 0.9 * score),
-          fill: color, opacity: 0.16 + 0.2 * score,
-        }),
-      );
-      g.appendChild(
-        svgEl("circle", {
-          cx: x, cy: y, r: coreR, fill: color, opacity: 0.95,
-          stroke: "rgba(255,255,255,0.9)", "stroke-width": Math.max(1.2, unit * 0.003),
-        }),
-      );
+      const haloR = coreR * (1.7 + 0.9 * score);
+      const haloOpacity = 0.16 + 0.2 * score;
+      const halo = svgEl("circle", {
+        cx: x, cy: y, r: haloR,
+        fill: color, opacity: haloOpacity, class: "overlay-halo",
+      }) as SVGCircleElement;
+      g.appendChild(halo);
+      halos.push({ el: halo, baseR: haloR, baseOpacity: haloOpacity });
+      const core = svgEl("circle", {
+        cx: x, cy: y, r: coreR, fill: color, opacity: 0.95,
+        stroke: "rgba(255,255,255,0.9)", "stroke-width": Math.max(1.2, unit * 0.003),
+        class: "overlay-core",
+      }) as SVGCircleElement;
+      g.appendChild(core);
+      cores.push({ el: core, baseR: coreR });
     } else if (det?.listed) {
       quietDesc.push(`${c.english} subtle ${score.toFixed(2)}`);
       g.appendChild(
@@ -171,26 +211,52 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number): void
     svg.appendChild(g);
   }
 
+  // Gold breath marker: follows the practice breath timer when it runs.
+  const dotR = Math.max(4, unit * 0.017);
+  const dot = svgEl("circle", {
+    class: "overlay-breath-dot",
+    cx: 0, cy: 0, r: dotR,
+    fill: "#ffd56b",
+    stroke: "#7a5c10",
+    "stroke-width": Math.max(1.2, unit * 0.003),
+    opacity: 0,
+    "pointer-events": "none",
+    "aria-hidden": "true",
+  }) as SVGCircleElement;
+  const [dx, dy] = at(0.5);
+  dot.setAttribute("cx", dx.toFixed(1));
+  dot.setAttribute("cy", dy.toFixed(1));
+  svg.appendChild(dot);
+  overlayRefs.set(index, { halos, cores, dot, at });
+
   svg.setAttribute(
     "aria-label",
     `Energy center overlay for ${pose.names.english}. Active: ${activeDesc.join(", ") || "none"}. ` +
       `Quiet or subtle: ${quietDesc.join(", ") || "none"}. Energy flow: ${pose.energyFlow.name}. ` +
       `${pose.energyFlow.description} Detection basis: ${detection.basis} ` +
-      `Energy scores, detection, and flow are traditional and symbolic, not measured.`,
+      `Energy scores, detection, and flow are traditional and symbolic, not measured. ` +
+      `When the breath timer runs, a gold breath marker moves with the breath cycle.`,
   );
 }
 
-function renderCredit(pose: Pose): string {
-  const img = pose.image;
-  const label = img.license === "own" ? "Illustration" : "Photo";
-  const creator = img.sourceUrl
-    ? `<a href="${esc(img.sourceUrl)}" rel="noopener noreferrer">${esc(img.creator)}</a>`
-    : esc(img.creator);
-  const license = img.licenseUrl
-    ? `<a href="${esc(img.licenseUrl)}" rel="noopener noreferrer">${esc(LICENSE_LABEL[img.license])}</a>`
-    : esc(LICENSE_LABEL[img.license]);
-  const changes = img.changes ? ` · ${esc(img.changes)}` : "";
-  return `${label}: ${creator} · ${license}${changes}`;
+// Applies the breath envelope (0..1) to the active slide: active node halos
+// brighten and grow slightly, and the gold breath dot moves along the spine.
+function updateSlideBreath(index: number, env: number, dotT: number, dotOn: boolean): void {
+  const refs = overlayRefs.get(index);
+  if (!refs) return;
+  for (const h of refs.halos) {
+    h.el.setAttribute("r", (h.baseR * (1 + 0.16 * env)).toFixed(1));
+    h.el.setAttribute("opacity", Math.min(0.85, h.baseOpacity + 0.24 * env).toFixed(3));
+  }
+  for (const c of refs.cores) {
+    c.el.setAttribute("r", (c.baseR * (1 + 0.08 * env)).toFixed(1));
+  }
+  if (refs.dot) {
+    const [x, y] = refs.at(dotT);
+    refs.dot.setAttribute("cx", x.toFixed(1));
+    refs.dot.setAttribute("cy", y.toFixed(1));
+    refs.dot.setAttribute("opacity", dotOn ? "1" : "0");
+  }
 }
 
 // ---------- Breath phases (pose cue or sequence breath pattern) ----------
@@ -324,19 +390,64 @@ function renderSlideMeridian(pose: Pose): string {
     .join("");
   return `
     <div class="meridian-box slide-meridian-box">
-      <h3>Meridian lines &amp; acupoints <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+      <h3>Meridian lines &amp; acupoints <span class="badge badge-traditional">Traditional / symbolic</span> ${term("meridian")}</h3>
       <div class="channel-chips">${channelChips(active)}</div>
       <ul class="plain small opening-list">${rows}</ul>
       <p class="muted small">${esc(MERIDIAN_SHORT_LINE)} Meridian and acupoint links are traditional Chinese medicine maps, not measurements. Research status: no high-quality study shows meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019). This app gives no needling or acupressure instructions. <a href="/channels.html#research-findings">Read the channel map and cited research</a>.</p>
     </div>`;
 }
 
+const REST_IDS = new Set(["savasana", "balasana", "makarasana"]);
+
+function whyForPose(pose: Pose, index: number, seq: PracticeSequence): { text: string; badge: string; badgeClass: string } {
+  const custom = seq.id === CUSTOM_SEQUENCE_ID ? customWhy.get(pose.id) : "";
+  if (custom) return { text: custom, badge: "Rule-based plan", badgeClass: "badge-diff" };
+  const benefit = (pose.benefits[0] ?? "A useful shape for this sequence").replace(/\.$/, "");
+  const lc = benefit.charAt(0).toLowerCase() + benefit.slice(1);
+  if (seq.id === CUSTOM_SEQUENCE_ID) {
+    // No planner reason was passed in the link: show the pose's own benefit
+    // and label it as such, not as a planner reason.
+    return { text: `Pose benefit: ${lc}.`, badge: "Pose data", badgeClass: "badge-diff" };
+  }
+  const last = index === seq.poses.length - 1;
+  if (last && REST_IDS.has(pose.id)) {
+    return { text: `Closing rest shape for ${seq.title}: ${lc}.`, badge: "Curated sequence", badgeClass: "badge-diff" };
+  }
+  if (REST_IDS.has(pose.id)) {
+    return {
+      text: `Rest shape in the middle of ${seq.title} to reset before the next pose: ${lc}.`,
+      badge: "Curated sequence",
+      badgeClass: "badge-diff",
+    };
+  }
+  if (index === 0) {
+    return { text: `Opening pose for ${seq.title}: ${lc}.`, badge: "Curated sequence", badgeClass: "badge-diff" };
+  }
+  if (pose.sides === 2) {
+    return { text: `Part of ${seq.title}, practiced on both sides: ${lc}.`, badge: "Curated sequence", badgeClass: "badge-diff" };
+  }
+  return { text: `Part of ${seq.title}: ${lc}.`, badge: "Curated sequence", badgeClass: "badge-diff" };
+}
+
 function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequence): string {
   const pat = patternById.get(pose.breathCue.pattern);
+  const why = whyForPose(pose, index, seq);
+  const viewBlocks = (["chair", "supported"] as const)
+    .map((view) => {
+      const opt = POSE_ACCESS[pose.id]?.[view];
+      if (!opt) return "";
+      const meta = PRACTICE_VIEWS.find((v) => v.id === view);
+      const skip = !!opt.skip;
+      return `<div class="view-option${skip ? " is-skip" : ""}" data-view-option="${view}"${activeView === view ? "" : " hidden"}>
+        <h3>${esc(meta?.label ?? view)} option ${skip ? `<span class="badge badge-traditional">Skip in this view</span>` : `<span class="badge badge-anatomy">Movement option</span>`}</h3>
+        <p class="small">${esc(opt.cue)}</p>
+      </div>`;
+    })
+    .join("");
   const effPhases = phasesForPose(pose);
   const activeChannels = pose.meridianOpenings.map((m) => m.channel);
   const seqLine = seq.breathPattern
-    ? `<p class="small"><strong>Sequence breath pattern:</strong> ${esc(seq.breathPattern.name)} · ${summaryFromPhases(seq.breathPattern.phases)} ${breathLabelBadge(seq.breathPattern.label)}. ${esc(seq.breathPattern.description)}</p>`
+    ? `<p class="small"><strong>Sequence breath pattern:</strong> ${esc(seq.breathPattern.name)} · ${summaryFromPhases(seq.breathPattern.phases)} ${breathLabelBadge(seq.breathPattern.label)}. ${esc(seq.breathPattern.description)} ${term("kumbhaka", "What is kumbhaka?")}</p>`
     : "";
   const detection = detectEnergyPoints(pose);
   const centers = detection.active
@@ -371,8 +482,8 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
               <img class="pose-photo" src="${esc(pose.image.src)}" alt="${esc(pose.image.alt)}" draggable="false" />
               <svg class="overlay" role="img" aria-label="Energy center overlay for ${esc(pose.names.english)}"></svg>
             </div>
-            <figcaption class="photo-credit">${renderCredit(pose)}</figcaption>
-            <p class="muted small slide-diagram-caption"><strong>Energy centers on the pose</strong> <span class="badge badge-traditional">Traditional / symbolic</span> Filled nodes are active points (score 0.40 and above); open rings are subtle points below 0.40; dashed rings are quiet centers.</p>
+            <figcaption class="photo-credit">${renderImageCredit(pose)}</figcaption>
+            <p class="muted small slide-diagram-caption"><strong>Energy centers on the pose</strong> <span class="badge badge-traditional">Traditional / symbolic</span> Filled nodes are active points (score 0.40 and above); open rings are subtle points below 0.40; dashed rings are quiet centers. While the breath timer runs, active nodes brighten with your breath, and a gold breath marker rises from the base toward the crown on the inhale and settles back on the exhale.</p>
           </figure>
           <figure class="slide-meridian-figure">
             <p class="slide-figure-title"><strong>Meridian lines</strong> <span class="badge badge-traditional">Traditional / symbolic</span></p>
@@ -393,8 +504,13 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
             <span class="side-badge" data-side="right">Right side</span>
             <span class="muted small">Alternate sides when the chime sounds.</span>
           </div>` : ""}
+          <div class="why-box" data-why-box>
+            <h3>Why this pose? <span class="badge ${why.badgeClass}">${esc(why.badge)}</span></h3>
+            <p class="small">${esc(why.text)}</p>
+          </div>
+          ${viewBlocks}
           <div class="flow-box">
-            <h3>Energy flow <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+            <h3>Energy flow ${term("subtle-body")} <span class="badge badge-traditional">Traditional / symbolic</span></h3>
             <p class="small"><strong>${esc(pose.energyFlow.name)}</strong> — ${esc(pose.energyFlow.description)}</p>
           </div>
           <details class="small slide-details body-targets-details">
@@ -404,7 +520,7 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
           <p class="small"><strong>Breath cue:</strong> ${esc(pat?.name ?? pose.breathCue.pattern)} · ${pose.breathCue.inhaleSeconds}s in / ${pose.breathCue.exhaleSeconds}s out. ${esc(pose.breathCue.instruction)}</p>
           ${seqLine}
           <p class="small"><strong>Suggested stay:</strong> ${esc(holdText(effPhases, seq.suggestedBreaths, seq))}, if comfortable.${pose.sides === 2 ? " This pose is practiced on the left and right sides; the timer alternates sides for you." : ""} Press Start to let the pose advance with the breath, or swipe or press Next at any time.</p>
-          <h3>Energy centers <span class="badge badge-traditional">Traditional / symbolic</span></h3>
+          <h3>Energy centers ${term("chakra")} <span class="badge badge-traditional">Traditional / symbolic</span></h3>
           <ul class="centers">${centers}</ul>
           ${quietNote}
           <p class="small detection-basis"><strong>How these points were detected:</strong> ${esc(detection.basis)} <span class="muted">${esc(DETECTION_SHORT_NOTE)}</span></p>
@@ -449,6 +565,50 @@ let breathsPerPose = 5;
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// ---------- Session preferences (panel width, text size, practice view) ----------
+
+const LS_PANEL = "yoga-visualizer:session-panel-width";
+const LS_TEXT = "yoga-visualizer:text-size";
+const LS_VIEW = "yoga-visualizer:practice-view";
+let panelWidth = 330;
+let textLarge = false;
+let activeView: PracticeViewId = "standard";
+
+function savePref(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* ignore storage failures */
+  }
+}
+
+function readSessionPrefs(): void {
+  try {
+    const w = Number(localStorage.getItem(LS_PANEL));
+    if (Number.isFinite(w) && w >= 260) panelWidth = Math.min(560, w);
+    textLarge = localStorage.getItem(LS_TEXT) === "large";
+    const v = localStorage.getItem(LS_VIEW);
+    if (v === "chair" || v === "supported") activeView = v;
+  } catch {
+    /* ignore storage failures */
+  }
+}
+
+function clampPanelWidth(w: number): number {
+  const max = Math.min(560, Math.max(260, window.innerWidth - 480));
+  return Math.min(max, Math.max(260, Math.round(w)));
+}
+
+// One call per frame (or state change) keeps the circle, the side breath
+// marker, and the current slide overlay in step with the same breath value.
+function applySessionBreath(scale: number, dotT: number, env: number, dotOn: boolean): void {
+  const orb = document.getElementById("pp-orb");
+  if (orb) orb.style.setProperty("--pacer-scale", scale.toFixed(3));
+  const sideSvg = document.getElementById("session-energy");
+  if (sideSvg) setBreathEnergyDot(sideSvg, reduced.matches ? 0.5 : dotT);
+  updateSlideBreath(slideIndex, reduced.matches ? 0 : env, reduced.matches ? 0.5 : dotT, dotOn);
+}
+
 // ---------- Breath timer (follows the current pose and sequence breath pattern) ----------
 
 let currentPose: Pose | null = null;
@@ -461,8 +621,6 @@ let pacerLastLive = "";
 let entryActive = false;
 let entryElapsedMs = 0;
 let practiceComplete = false;
-
-const smooth = (t: number): number => t * t * (3 - 2 * t);
 
 interface PaceInfo {
   phase: PracticePhase;
@@ -577,6 +735,7 @@ function updatePacerFrame(): void {
     );
     orb.className = "pacer-orb is-idle";
     orb.style.setProperty("--pacer-scale", "0.74");
+    applySessionBreath(0.74, 0.5, 0, false);
     announcePacer(`Sequence complete. Rest in ${currentPose.names.english} as long as you like.`);
     return;
   }
@@ -591,6 +750,7 @@ function updatePacerFrame(): void {
     );
     orb.className = "pacer-orb is-idle";
     orb.style.setProperty("--pacer-scale", "0.74");
+    applySessionBreath(0.74, 0.5, 0, false);
     announcePacer(`Ready for ${currentPose.names.english}. ${summary}.`);
     return;
   }
@@ -608,6 +768,7 @@ function updatePacerFrame(): void {
     );
     orb.className = "pacer-orb is-idle";
     orb.style.setProperty("--pacer-scale", "0.74");
+    applySessionBreath(0.74, 0.5, 0, false);
     announcePacer(
       pacerPlaying
         ? `Get into ${currentPose.names.english}${sideText}. Breathe in starts in ${remaining} seconds.`
@@ -630,14 +791,12 @@ function updatePacerFrame(): void {
   );
   orb.className = `pacer-orb ${isHold ? "is-hold" : isIn ? "is-inhale" : "is-exhale"}`;
 
+  const visual = breathEnvelope(ph.kind, info.progress);
   if (!reduced.matches) {
-    const eased = smooth(info.progress);
-    let scale = 1;
-    if (ph.kind === "inhale") scale = 0.64 + 0.36 * eased;
-    else if (ph.kind === "hold-in") scale = 1;
-    else if (ph.kind === "exhale") scale = 1 - 0.36 * eased;
-    else scale = 0.64;
-    orb.style.setProperty("--pacer-scale", scale.toFixed(3));
+    orb.style.setProperty("--pacer-scale", visual.scale.toFixed(3));
+    applySessionBreath(visual.scale, visual.dotT, pacerPlaying ? visual.env : 0, true);
+  } else {
+    applySessionBreath(0.74, 0.5, 0, pacerStarted);
   }
 
   const sidePrefix = currentPose.sides === 2 ? `${currentSide === "left" ? "Left" : "Right"} side. ` : "";
@@ -1057,7 +1216,7 @@ function initSwipe(viewport: HTMLElement): void {
 // ---------- Rendering ----------
 
 function clearCustomParams(url: URL): void {
-  for (const key of ["plan", "title", "style", "breaths", "pattern"]) url.searchParams.delete(key);
+  for (const key of ["plan", "title", "style", "breaths", "pattern", "why"]) url.searchParams.delete(key);
 }
 
 function updateUrl(seq: PracticeSequence | null): void {
@@ -1096,7 +1255,17 @@ function renderSequenceList(): void {
   if (note) note.textContent = STYLE_NOTES[activeStyle];
   if (!host) return;
 
-  const seqs = runtimeSequences.filter((s) => s.style === activeStyle);
+  let seqs = runtimeSequences.filter((s) => s.style === activeStyle);
+  if (activeView !== "standard") {
+    // With a practice view on, show the guides with the most options first.
+    seqs = [...seqs].sort((a, b) => {
+      const ca = viewCoverage(a.poses, activeView);
+      const cb = viewCoverage(b.poses, activeView);
+      const ra = ca.total ? ca.available / ca.total : 0;
+      const rb = cb.total ? cb.available / cb.total : 0;
+      return rb - ra || cb.available - ca.available || a.title.localeCompare(b.title);
+    });
+  }
   if (seqs.length === 0) {
     host.innerHTML = `
       <div class="sequence-empty" role="note">
@@ -1113,6 +1282,11 @@ function renderSequenceList(): void {
       const breathLine = seq.breathPattern
         ? `<p class="small">Sequence breath: ${esc(seq.breathPattern.name)} · ${summaryFromPhases(seq.breathPattern.phases)} ${breathLabelBadge(seq.breathPattern.label)}</p>`
         : "";
+      const cov = viewCoverage(seq.poses, activeView);
+      const viewLine =
+        activeView !== "standard"
+          ? `<p class="small view-coverage"><strong>${esc(viewLabel(activeView))} view:</strong> ${cov.available} of ${cov.total} poses have an option${cov.skipped ? ` · ${cov.skipped} marked skip` : ""}</p>`
+          : "";
       return `
         <article class="sequence-card ${isActive ? "is-active" : ""}">
           <div class="sequence-head">
@@ -1121,6 +1295,7 @@ function renderSequenceList(): void {
             <span class="badge badge-diff">${esc(seq.level)}</span>
           </div>
           <p class="muted small">${seq.poses.length} poses · suggested ${seq.suggestedBreaths} slow breaths per pose</p>
+          ${viewLine}
           ${breathLine}
           <p>${esc(seq.summary)}</p>
           <p class="small muted sequence-preview">${esc(names)}</p>
@@ -1143,6 +1318,99 @@ function optionsHtml(values: number[], currentValue: number, format: (n: number)
     .join("");
 }
 
+function setPanelWidth(width: number, persist = false): void {
+  panelWidth = clampPanelWidth(width);
+  const layout = document.querySelector<HTMLElement>(".practice-layout");
+  if (layout) layout.style.setProperty("--session-panel-w", `${panelWidth}px`);
+  const handle = document.getElementById("session-resize");
+  if (handle) handle.setAttribute("aria-valuenow", String(panelWidth));
+  if (persist) savePref(LS_PANEL, String(panelWidth));
+}
+
+function initResizeHandle(): void {
+  const handle = document.getElementById("session-resize");
+  if (!handle) return;
+  let startX = 0;
+  let startW = panelWidth;
+  let dragging = false;
+  handle.addEventListener("pointerdown", (ev) => {
+    if (ev.pointerType === "mouse" && ev.button !== 0) return;
+    dragging = true;
+    startX = ev.clientX;
+    startW = panelWidth;
+    try {
+      handle.setPointerCapture(ev.pointerId);
+    } catch {
+      /* ignore */
+    }
+    handle.classList.add("is-dragging");
+    ev.preventDefault();
+  });
+  handle.addEventListener("pointermove", (ev) => {
+    if (!dragging) return;
+    // Drag left to widen the breath panel, drag right to widen the slides.
+    setPanelWidth(startW + (startX - ev.clientX));
+  });
+  const end = (ev: PointerEvent): void => {
+    if (!dragging) return;
+    dragging = false;
+    handle.classList.remove("is-dragging");
+    try {
+      handle.releasePointerCapture(ev.pointerId);
+    } catch {
+      /* ignore */
+    }
+    savePref(LS_PANEL, String(panelWidth));
+  };
+  handle.addEventListener("pointerup", end);
+  handle.addEventListener("pointercancel", end);
+  handle.addEventListener("dblclick", () => setPanelWidth(330, true));
+  handle.addEventListener("keydown", (ev) => {
+    let next: number | null = null;
+    if (ev.key === "ArrowLeft") next = panelWidth + 20;
+    else if (ev.key === "ArrowRight") next = panelWidth - 20;
+    else if (ev.key === "Home") next = 330;
+    if (next !== null) {
+      ev.preventDefault();
+      setPanelWidth(next, true);
+    }
+  });
+  setPanelWidth(panelWidth);
+}
+
+function applyTextSizeUi(): void {
+  const app = document.getElementById("app");
+  app?.classList.toggle("text-large", textLarge);
+  document.querySelectorAll<HTMLButtonElement>("[data-textsize]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String((btn.dataset.textsize === "large") === textLarge));
+  });
+}
+
+function setTextSize(large: boolean): void {
+  textLarge = large;
+  savePref(LS_TEXT, large ? "large" : "normal");
+  applyTextSizeUi();
+}
+
+function applyViewUi(): void {
+  const active = activeView;
+  document.querySelectorAll<HTMLElement>("[data-view-option]").forEach((el) => {
+    el.hidden = active === "standard" || el.dataset.viewOption !== active;
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.view === active));
+  });
+  const note = document.getElementById("view-note");
+  if (note) note.textContent = active === "standard" ? PRACTICE_VIEW_SHORT_NOTE : PRACTICE_VIEW_NOTE;
+}
+
+function setPracticeView(view: PracticeViewId): void {
+  activeView = view;
+  savePref(LS_VIEW, view);
+  applyViewUi();
+  renderSequenceList();
+}
+
 function renderStage(): void {
   const host = document.getElementById("practice-stage");
   if (!host) return;
@@ -1160,7 +1428,7 @@ function renderStage(): void {
     : "";
 
   host.innerHTML = `
-    <section class="practice-layout" aria-label="Guided sequence player">
+    <section class="practice-layout" aria-label="Guided sequence player" style="--session-panel-w: ${panelWidth}px">
       <div class="practice-main">
         <div class="sequence-bar">
           <div>
@@ -1200,22 +1468,41 @@ function renderStage(): void {
               <select id="breaths-per-pose">${optionsHtml(breathValues, breathsPerPose, (n) => `${n} ${n === 1 ? "breath" : "breaths"}`)}</select>
             </label>
           </div>
+          <div class="session-setting-row">
+            <span class="setting-label">Practice view</span>
+            <div class="segmented" id="view-toggle" role="group" aria-label="Practice view">
+              ${PRACTICE_VIEWS.map((v) => `<button type="button" class="seg-btn" data-view="${v.id}" aria-pressed="${activeView === v.id}" title="${esc(v.description)}">${esc(v.label)}</button>`).join("")}
+            </div>
+          </div>
+          <p class="muted small" id="view-note"></p>
+          <div class="session-setting-row">
+            <span class="setting-label">Text size</span>
+            <div class="segmented" id="textsize-toggle" role="group" aria-label="Text size in the session">
+              <button type="button" class="seg-btn" data-textsize="normal" aria-pressed="${!textLarge}">Standard</button>
+              <button type="button" class="seg-btn" data-textsize="large" aria-pressed="${textLarge}">Large</button>
+            </div>
+          </div>
           <p class="small auto-status" id="auto-status"></p>
           <p class="muted small"><strong>Sound cues:</strong> Breathe in = bright bowl · Hold = soft short bowl · Breathe out = low, long bowl · New pose = double bell · Switch sides = two-note chime (panned left or right). Use the Sound cues switch in the Breath timer panel to mute.</p>
           <p class="muted small">Auto-advance follows each pose's own breath cue${seq.breathPattern ? " unless this sequence sets a breath pattern (shown above)" : ""}. One-sided poses alternate left and right automatically; use Switch side to change sides by hand. Pause the timer to pause the slideshow. Swipe or use Previous/Next at any time; the timer resets to the new pose's inhale. Keep any hold short and optional: breathe on sooner if you feel strain.</p>
         </div>
         <p class="sr-only" id="slide-live" aria-live="polite"></p>
       </div>
-      <aside class="practice-breath-panel" aria-label="Breath timer for this pose">
+      <div class="session-resize" id="session-resize" role="separator" aria-orientation="vertical" aria-label="Resize pose slides and breath panel" aria-valuemin="260" aria-valuemax="560" aria-valuenow="${panelWidth}" tabindex="0" title="Drag to resize. Double-click to reset. Arrow keys also resize."></div>
+      <aside class="practice-breath-panel" aria-label="Breath timer and breath marker for this pose">
         <h2>Breath timer</h2>
-        <p class="muted small">Follows this pose's breath cue, or the sequence breath pattern when one is set, including gentle holds. Pause, Resume, and Reset work at any time. Breathe at your own pace.</p>
-        <div class="pacer-stage compact" aria-hidden="true">
-          <div class="pacer-orb is-idle" id="pp-orb"></div>
-          <div class="pacer-readout">
-            <div class="breath-phase" id="pp-phase">Ready</div>
-            <div class="breath-count" id="pp-count">—</div>
+        <p class="muted small">Follows this pose's breath cue, or the sequence breath pattern when one is set, including gentle holds. Pause, Resume, and Reset work at any time. Breathe at your own pace. Drag the divider to resize this panel.</p>
+        <div class="session-visuals">
+          <div class="pacer-stage compact" aria-hidden="true">
+            <div class="pacer-orb is-idle" id="pp-orb"></div>
+            <div class="pacer-readout">
+              <div class="breath-phase" id="pp-phase">Ready</div>
+              <div class="breath-count" id="pp-count">—</div>
+            </div>
           </div>
+          <svg id="session-energy" class="session-energy" role="img" aria-label="Symbolic breath marker: seven chakra centers along a body outline. A gold dot rises on the inhale, rests at the crown during a gentle hold, and settles on the exhale. Traditional / symbolic, not anatomy."></svg>
         </div>
+        <p class="muted small session-flow-note"><strong>Breath marker</strong> <span class="badge badge-traditional">Traditional / symbolic</span> The gold dot rises on the inhale, rests at the crown during a gentle hold, and settles on the exhale. Active nodes on the pose brighten with the same breath.</p>
         <div class="side-row" id="pp-side-row" hidden>
           <span class="side-pill" id="pp-side-label">Left side</span>
           <button type="button" id="pp-switch-side">Switch to right side</button>
@@ -1236,17 +1523,21 @@ function renderStage(): void {
       </aside>
     </section>`;
 
+  overlayRefs.clear();
   host.querySelectorAll<HTMLElement>(".pose-slide").forEach((slide, i) => {
     const pose = slidePoses[i];
     const svg = slide.querySelector<SVGSVGElement>("svg.overlay");
     const img = slide.querySelector<HTMLImageElement>("img.pose-photo");
     if (!pose || !svg || !img) return;
     const setup = (): void => {
-      if (img.naturalWidth > 0) drawOverlay(svg, pose, img.naturalWidth, img.naturalHeight);
+      if (img.naturalWidth > 0) drawOverlay(svg, pose, img.naturalWidth, img.naturalHeight, i);
     };
     if (img.complete) setup();
     else img.addEventListener("load", setup, { once: true });
   });
+
+  const sessionEnergySvg = document.getElementById("session-energy") as SVGSVGElement | null;
+  if (sessionEnergySvg) mountBreathEnergyDiagram(sessionEnergySvg);
 
   const dotsHost = document.getElementById("slide-dots")!;
   dotsHost.innerHTML = slidePoses
@@ -1305,6 +1596,16 @@ function renderStage(): void {
     breathsPerPose = Number(breathSel.value);
     updateAutoUi();
   });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((btn) => {
+    btn.addEventListener("click", () => setPracticeView(btn.dataset.view as PracticeViewId));
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-textsize]").forEach((btn) => {
+    btn.addEventListener("click", () => setTextSize(btn.dataset.textsize === "large"));
+  });
+  applyViewUi();
+  applyTextSizeUi();
+  initResizeHandle();
 
   const viewport = document.getElementById("slide-viewport")!;
   viewport.addEventListener("keydown", (ev) => {
@@ -1392,6 +1693,7 @@ function exitPractice(): void {
 }
 
 function render(): void {
+  readSessionPrefs();
   const app = document.getElementById("app")!;
   app.innerHTML = `
     <a class="skip" href="#practice-stage">Skip to guided practice</a>
@@ -1407,14 +1709,17 @@ function render(): void {
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
-      <h1>Guided Practice — Sequences with Auto-Advance and a Side Breath Timer</h1>
+      <h1>Guided Practice — Sequences with Pose Slides and a Side Breath Session</h1>
       <p class="mission-line"><strong>Mission:</strong> ${esc(MISSION)}</p>
       <p class="muted">
-        Pick a practice style and a sequence, then press Start. The breath timer stays on the side and
-        follows each pose's breath cue, or the sequence breath pattern when one is set. Pose cards advance
-        on their own after the breath count; you can set the get-into-pose time and breaths per pose, pause
-        or resume at any time, or swipe and use Previous/Next by hand.         Crystal bowl chimes mark each breath
-        phase, pose change, and side change. One-sided poses alternate left and right so you cover both sides.
+        Pick a practice style and a sequence, then press Start. This is one session: pose slides on one side, and a
+        breath circle, gold breath marker, and timer on the other. Drag the divider to resize the breath panel,
+        enlarge the text, or choose a Practice view (Standard, Chair and seated, or Wall and props). The breath timer
+        follows each pose's breath cue, or the sequence breath pattern when one is set, and the active nodes on the
+        pose photo brighten with your breath. Pose cards advance on their own after the breath count; you can set the
+        get-into-pose time and breaths per pose, pause or resume at any time, or swipe and use Previous/Next by hand.
+        Crystal bowl chimes mark each breath phase, pose change, and side change. One-sided poses alternate left and right
+        so you cover both sides.
         For a seated session with no poses, open <a href="/meditation.html">Guided meditation</a>.
         For Tantric Hatha context, open the <a href="/tantra.html">Tantra guide</a>.
         To search by muscle, organ, or aim and get a custom guide, open <a href="/find.html">Find a practice</a>. Breathe at your own pace.
@@ -1436,26 +1741,34 @@ function render(): void {
     <section class="panel" aria-label="About the sequences and tradition">
       <div>
         <h2>How these sequences work</h2>
-        <p class="small">Each sequence is a curated order of existing poses from the 75-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. A custom guide from the <a href="/find.html">Find a practice</a> page opens here with a rule-based label and uses poses chosen from the same library. Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses such as Child's Pose and Corpse Pose at the end of a flow). Kundalini and Tantra sequences pair shared library shapes with a gentle traditional pranayama hold. When a sequence sets its own breath pattern, the timer follows that sequence pattern instead, including any gentle holds. The timer resets to the new pose's first inhale when the pose changes and has Start/Pause/Resume, Reset, and Exit practice controls.</p>
+        <p class="small">Each sequence is a curated order of existing poses from the 109-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. A custom guide from the <a href="/find.html">Find a practice</a> page opens here with a rule-based label and uses poses chosen from the same library. Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses such as Child's Pose and Corpse Pose at the end of a flow). The Kemetic sequence uses the eight Kemetic Yoga poses in this library with a gentle Rule of Four breath pattern (each pause is 1 second and optional). Kundalini and Tantra sequences pair shared library shapes with a gentle traditional pranayama hold. When a sequence sets its own breath pattern, the timer follows that sequence pattern instead, including any gentle holds. The timer resets to the new pose's first inhale when the pose changes and has Start/Pause/Resume, Reset, and Exit practice controls.</p>
         <p class="small">Every slide's active energy points come from the same symbolic rule-based detector used on the pose cards and table (threshold 0.40). <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Energy points, energy flow, channel links, and emotions are traditional / symbolic maps, not measurements. Current evidence does not show meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019); <a href="/channels.html#research-findings">read the cited research notes</a>. Swipe or use the arrow keys to move through the slides; follow the breath only as much as feels comfortable.</p>
+        <p class="small"><strong>One session, your controls:</strong> The pose slides stay on one side and the breath circle, breath marker, and timer stay on the other. Drag the divider between them (or focus it and use the left and right arrow keys) to resize the breath panel; double-click the divider to reset it. Use <em>Text size → Large</em> for bigger words. On a phone held sideways, the breath panel stays beside the slides. Press Start to run the poses and the breath together, and Pause to stop both. The standalone <a href="/breath.html">Breathwork guide</a> has more breath presets.</p>
+        <p class="small"><strong>Why this pose?</strong> Each slide shows why the pose is in the plan. A custom guide from <a href="/find.html">Find a practice</a> shows the planner's own rule-based reason for that pose. A curated sequence shows a reason built from the pose's library data and its place in the flow (opening pose, rest shape, closing rest, or both-sides pose).</p>
+        <p class="small"><strong>Practice views:</strong> Standard shows each pose with its usual modifications. Chair and seated shows a seated or chair-supported option on every slide. Wall and props shows a wall, block, blanket, strap, or bolster option. In either view, shapes with no safe version (for example arm balances and inversions on a chair) show a clear <em>Skip in this view</em> note with a safer alternative. ${esc(PRACTICE_VIEW_NOTE)}</p>
+        ${glossaryBar(["kundalini", "prana", "nadi", "bandha", "dharana", "chakra", "subtle-body", "vital-force", "light-body", "kumbhaka"])}
       </div>
       <div>
         <h2>Styles and availability</h2>
-        <p class="small">Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses at the end of a flow).</p>
+        <p class="small">Hatha, Vinyasa, Yin, Restorative, and Kemetic sequences draw on poses with those style tags (with shared rest poses at the end of a flow).</p>
         <p class="small muted">${esc(KUNDALINI_NOTE)}</p>
         <p class="small muted">${esc(TANTRA_NOTE)}</p>
+        <p class="small muted">${esc(KEMETIC_NOTE)}</p>
       </div>
     </section>
     <footer class="credits">
       <h2>Credits and respect for the traditions</h2>
       <p>
         Yoga posture practice, pranayama, nadis, chakras, and the idea of channels that carry energy come from Indian traditions.
-        Meridian and acupoint theory comes from Chinese medicine. We credit both openly and do not claim to represent
-        any lineage or teacher's authority. These sequences are educational flows made from this library's own poses.
+        Meridian and acupoint theory comes from Chinese medicine. Kemetic Yoga is a modern tradition developed in the 1970s by
+        Dr. Asar Hapi and Yirser Ra Hotep from readings of ancient Egyptian temple images; historical continuity claims are
+        traditional and debated. We credit these traditions openly and do not claim to represent any lineage or teacher's authority.
+        These sequences are educational flows made from this library's own poses.
       </p>
       <p class="muted small">Code: MIT license. Pose data: CC BY 4.0 (credit "Yoga Visualizer contributors"). Photos keep their own credits shown on each slide. This is a non-commercial, open-benefit project.</p>
     </footer>
   `;
+  app.classList.toggle("text-large", textLarge);
 
   reduced.addEventListener("change", () => {
     updatePracticeReducedNote();
@@ -1506,4 +1819,5 @@ function render(): void {
   });
 }
 
+initGlossary();
 render();

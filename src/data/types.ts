@@ -18,7 +18,7 @@ export interface CenterDef {
   spineAnchor: number; // 0 = base of spine, 1 = crown
 }
 
-export type Style = "hatha" | "vinyasa" | "yin" | "kundalini" | "restorative" | "tantra";
+export type Style = "hatha" | "vinyasa" | "yin" | "kundalini" | "restorative" | "tantra" | "kemetic";
 
 // Practice aims used by the Find page to match curated guides and build a
 // custom plan. Aims are categories, not diagnoses or medical indications.
@@ -35,6 +35,41 @@ export type AimId =
   | "sleep"
   | "vital-force"
   | "light-body";
+
+// Find-page practice themes: plain-word topics (for example dreaming, altered
+// consciousness, grief) that expand a query into poses, guided meditations, and
+// sequences. A theme is a practice category, not a medical indication.
+export type ThemeId =
+  | "sleep-dreams"
+  | "altered-states"
+  | "pelvic-sacral"
+  | "grounding-safety"
+  | "stress-release"
+  | "grief-loss"
+  | "anger-fire"
+  | "heart-courage"
+  | "focus-clarity"
+  | "creativity-expression"
+  | "intuition-wisdom"
+  | "crown-spirituality"
+  | "intention-habits"
+  | "energy-vitality"
+  | "elements-moon-sun"
+  | "yin-stillness"
+  | "meditation-basics"
+  | "kundalini-tantra";
+
+// Guided meditation practices on /meditation.html (seated, no poses).
+export type MeditationId =
+  | "settle-breath"
+  | "long-exhale-wind-down"
+  | "guided-rest"
+  | "root-sacral-grounding"
+  | "heart-center-gratitude"
+  | "third-eye-focus"
+  | "throat-expression"
+  | "stillness-intention"
+  | "morning-wake";
 
 // Muscle groups and organ / body areas for the body-target layer. Muscle
 // roles are modern anatomy labels for the shape of the pose. Organ notes are
@@ -167,6 +202,9 @@ export interface SpineLine {
 export interface PoseImage {
   src: string;
   alt: string;
+  // Default "photo". Set "illustration" for manuscript or project-made artwork
+  // so every screen labels the image honestly as an illustration.
+  kind?: "photo" | "illustration";
   license: ImageLicense;
   licenseUrl?: string;
   creator: string;
@@ -325,6 +363,6 @@ export interface PracticeSequence {
   summary: string;
   suggestedBreaths: number; // suggested slow breaths per pose, if comfortable
   breathPattern?: SequenceBreathPattern; // optional override for every pose in this sequence
-  poses: string[]; // pose ids from the 75-pose library
+  poses: string[]; // pose ids from the pose library
   aims?: AimId[]; // optional Find-page categories this sequence fits
 }

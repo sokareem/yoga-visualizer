@@ -4,19 +4,24 @@ import { FLOOR_POSES } from "./floor";
 import { SEATED_POSES } from "./seated";
 import { EXTENSION_POSES } from "./extension";
 import { EXPANSION_POSES } from "./expansion";
+import { ASANA_LIST_POSES } from "./asanasList";
+import { KEMETIC_POSES } from "./kemetic";
 import { MERIDIAN_PROFILES } from "../meridianProfiles";
 import { BODY_TARGETS } from "../bodyTargets";
 import { refineEnergyCenters } from "../../energyDetection";
 
-// The 75-pose library: standing, floor, seated, and expansion Hatha shapes.
-// Base pose files hold the measured/traditional fields. Traditional channel
-// and emotion links live in meridianProfiles.ts and are attached by pose id.
+// The 109-pose library: standing, floor, seated, expansion, asana-list, and
+// Kemetic Yoga shapes. Base pose files hold the measured/traditional fields.
+// Traditional channel and emotion links live in meridianProfiles.ts and are
+// attached by pose id.
 const BASE_POSES: PoseBase[] = [
   ...STANDING_POSES,
   ...FLOOR_POSES,
   ...SEATED_POSES,
   ...EXTENSION_POSES,
   ...EXPANSION_POSES,
+  ...ASANA_LIST_POSES,
+  ...KEMETIC_POSES,
 ];
 
 // Poses that are practiced on the left and right sides. All other poses are
@@ -39,6 +44,16 @@ const TWO_SIDED_POSES = new Set([
   "eka-pada-rajakapotasana",
   "janu-sirsasana",
   "gomukhasana",
+  "anantasana",
+  "bhairavasana",
+  "durvasasana",
+  "jathara-parivartanasana",
+  "kraunchasana",
+  "marichyasana",
+  "parighasana",
+  "supta-padangusthasana",
+  "trivikramasana",
+  "viparita-virabhadrasana",
 ]);
 
 const attach = (pose: PoseBase): Pose => {

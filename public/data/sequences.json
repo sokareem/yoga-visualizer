@@ -1,8 +1,15 @@
 {
   "license": "CC-BY-4.0",
-  "note": "Curated practice sequences made from existing pose ids. They use each pose's breath cue unless a sequence sets its own breathPattern (for example a gentle traditional pranayama hold), and they are not a teacher-training course or a new lineage. The Kundalini sequence is breath-led, uses shared library shapes, and does not claim any pose is sourced or tagged as a Kundalini posture. The Tantra sequences use safe, non-sexual practices from Tantric Hatha and subtle-body traditions, use shared library shapes, and are not a lineage initiation or ritual. Optional aims are Find-page categories; they are not medical indications.",
-  "kundaliniNote": "Kundalini here means a breath-led practice sequence that uses shared shapes already in this 75-pose library with traditional pranayama breathing (4 in / 2 hold / 6 out). No pose in this library is sourced or tagged as a Kundalini posture, and this is not a lineage-specific Kundalini class or kriya. Move gently, keep holds short and optional, and skip anything that does not feel safe.",
+  "note": "Curated practice sequences made from existing pose ids. They use each pose's breath cue unless a sequence sets its own breathPattern (for example a gentle traditional pranayama hold), and they are not a teacher-training course or a new lineage. The Kundalini sequence is breath-led, uses shared library shapes, and does not claim any pose is sourced or tagged as a Kundalini posture. The Tantra sequences use safe, non-sexual practices from Tantric Hatha and subtle-body traditions, use shared library shapes, and are not a lineage initiation or ritual. The Kemetic sequence uses eight modern Kemetic Yoga poses with a gentle Rule of Four breath pattern (each pause is 1 second and optional). Kemetic Yoga is a modern 1970s tradition inspired by ancient Egyptian temple images; claims of an unbroken ancient lineage are traditional and debated. Optional aims are Find-page categories; they are not medical indications.",
+  "kundaliniNote": "Kundalini here means a breath-led practice sequence that uses shared shapes already in this 109-pose library with traditional pranayama breathing (4 in / 2 hold / 6 out). No pose in this library is sourced or tagged as a Kundalini posture, and this is not a lineage-specific Kundalini class or kriya. Move gently, keep holds short and optional, and skip anything that does not feel safe.",
   "tantraNote": "Tantra here means safe, non-sexual practices drawn from Tantric Hatha and subtle-body traditions: shared asana shapes, gentle pranayama, symbolic attention to the chakras, and simple mantra or gazing. No pose in this library is sourced or tagged as a Tantric posture. These are educational sequences, not a lineage initiation, ritual, or teacher training. Move gently, keep holds short and optional, and skip anything that does not feel safe.",
+  "kemeticNote": "Kemetic Yoga is a modern system developed in the 1970s by Dr. Asar Hapi and Yirser Ra Hotep in Chicago from their reading of ancient Egyptian temple images and hieroglyphic texts. Claims that it preserves an unbroken tradition older than Indian yoga are traditional and debated (SAGE Encyclopedia of African Cultural Heritage in North America, 2015; Wikipedia, 'Kemetic yoga', accessed 19 December 2026). This app presents it as a living modern tradition inspired by ancient Egypt. The eight Kemetic poses here are project illustrations of modern Kemetic Yoga shapes. Energy and channel language is a traditional / symbolic cross-map, not measured anatomy or medical advice.",
+  "kemeticSources": {
+    "tradition": "Modern Kemetic Yoga tradition (Dr. Asar Hapi and Yirser Ra Hotep, Chicago, 1970s; Yirser Ra Hotep, 'Kemetic Yoga: Resurrection of an African Legacy', Gaia 2016; 'Kemetic Yoga Origins', YogaSkills 2022)",
+    "history": "SAGE Encyclopedia of African Cultural Heritage in North America, 'Yoga, Kemetic' (2015); Wikipedia, 'Kemetic yoga' (accessed 19 December 2026; accuracy disputed); Yirser Ra Hotep, Gaia 2016",
+    "poses": "Modern Kemetic Yoga pose descriptions: Yirser Ra Hotep, 'Pose of Immortality', Yoga Chicago (2004); Gaia (2016); yogajala.com Kemetic Yoga guide; goodnet.org Kemetic Yoga overview (2021). These are modern interpretations, not ancient instructions.",
+    "crossMap": "Traditional / symbolic cross-map: the app's shared chakra and TCM channel layers applied to Kemetic Yoga poses for display; not classical Kemetic teaching and not measured anatomy."
+  },
   "sequences": [
     {
       "id": "hatha-foundations",
@@ -511,6 +518,76 @@
         "supta-matsyendrasana",
         "viparita-karani",
         "savasana"
+      ]
+    },
+    {
+      "id": "surya-namaskar-basics",
+      "style": "vinyasa",
+      "title": "Sun Salutation, Step by Step",
+      "level": "beginner",
+      "suggestedBreaths": 2,
+      "summary": "A slow, step-by-step Sun Salutation (Surya Namaskar) round built from library shapes. Each pose is shown once so you can learn the order; in a flowing round you return through the same shapes to Mountain Pose. Step instead of jumping and rest whenever you need.",
+      "aims": [
+        "warm-up",
+        "flexibility",
+        "balance"
+      ],
+      "poses": [
+        "tadasana",
+        "urdhva-hastasana",
+        "uttanasana",
+        "anjaneyasana",
+        "adho-mukha-svanasana",
+        "ashtanga-namaskara",
+        "bhujangasana",
+        "savasana"
+      ]
+    },
+    {
+      "id": "kemetic-temple-series",
+      "style": "kemetic",
+      "title": "Kemetic Yoga — Temple Series",
+      "level": "mixed",
+      "suggestedBreaths": 4,
+      "summary": "A gentle eight-shape series in the modern Kemetic Yoga tradition: standing breath, chest opening, seated and kneeling twists, and a quiet lotus seat. Move slowly, keep every pause soft and optional, and skip anything that does not feel safe. Kemetic Yoga was developed in the 1970s by Dr. Asar Hapi and Yirser Ra Hotep from readings of ancient Egyptian temple images; claims of an unbroken ancient lineage are traditional and debated.",
+      "aims": [
+        "flexibility",
+        "calm"
+      ],
+      "breathPattern": {
+        "id": "kemetic-rule-of-four-gentle",
+        "name": "Rule of Four (gentle)",
+        "label": "traditional",
+        "description": "The Kemetic Yoga Rule of Four Breathing divides each breath into inhale, pause, exhale, and pause. This app keeps each pause to 1 second, and both pauses are optional; breathe out sooner if you feel any strain.",
+        "phases": [
+          {
+            "kind": "inhale",
+            "seconds": 4
+          },
+          {
+            "kind": "hold-in",
+            "seconds": 1
+          },
+          {
+            "kind": "exhale",
+            "seconds": 6
+          },
+          {
+            "kind": "hold-out",
+            "seconds": 1
+          }
+        ],
+        "sourceRef": "Kemetic Yoga Rule of Four Breathing (Yirser Ra Hotep, Gaia 2016; yogajala.com Kemetic Yoga guide); pauses shortened to 1 second for safety"
+      },
+      "poses": [
+        "pose-of-selkhet",
+        "pose-of-ka",
+        "pose-of-ausar",
+        "geb-pose",
+        "maat-pose",
+        "pose-of-immortality",
+        "pose-of-anpu",
+        "nefertem-lotus"
       ]
     }
   ]

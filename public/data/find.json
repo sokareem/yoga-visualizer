@@ -4,7 +4,7 @@
   "bodyTargetNote": "Muscle roles are modern anatomy labels based on the shape of the pose. Organ notes describe pressure, stretch, or breath effects in that region. No pose detoxifies, heals, or treats an organ. Traditional organ links are symbolic.",
   "bodyTargetShortNote": "Muscle roles are modern anatomy labels for the pose shape. Organ notes do not claim treatment or detox. Traditional links are symbolic.",
   "findHonestyNote": "Prana, vital force, the light (etheric) body, chakras, and nadis are traditional / symbolic ideas. They are not measured anatomy. Research notes on slow breathing and yoga are separate and labelled. No pose or practice here detoxifies, heals, or treats an organ or a disease.",
-  "plannerNote": "The custom guide comes from a rule-based planner. It reads your query and filters as keywords, picks poses only from this 75-pose library, and explains each pick. It is not AI, not a diagnosis, and not a personal yoga or medical prescription. Check with a teacher or doctor if you are unsure.",
+  "plannerNote": "The custom guide comes from a rule-based planner. It reads your query and filters as keywords, picks poses only from this 109-pose library, and explains each pick. It is not AI, not a diagnosis, and not a personal yoga or medical prescription. Check with a teacher or doctor if you are unsure.",
   "muscleRoleLabels": {
     "stretch": "Stretch",
     "strengthen": "Strengthen",
@@ -440,11 +440,14 @@
         "marjaryasana-bitilasana",
         "adho-mukha-svanasana",
         "anjaneyasana",
+        "parighasana",
         "virabhadrasana-i",
         "virabhadrasana-ii",
         "utkatasana",
         "balasana",
-        "savasana"
+        "savasana",
+        "viparita-virabhadrasana",
+        "jathara-parivartanasana"
       ],
       "planStyle": "vinyasa",
       "breaths": 3,
@@ -455,11 +458,14 @@
         "marjaryasana-bitilasana",
         "adho-mukha-svanasana",
         "anjaneyasana",
+        "parighasana",
         "virabhadrasana-i",
         "virabhadrasana-ii",
         "utkatasana",
         "balasana",
-        "savasana"
+        "savasana",
+        "viparita-virabhadrasana",
+        "jathara-parivartanasana"
       ]
     },
     {
@@ -489,11 +495,15 @@
         "uttanasana",
         "anjaneyasana",
         "setu-bandhasana",
+        "jathara-parivartanasana",
         "supta-matsyendrasana",
         "viparita-karani",
         "baddha-konasana",
         "savasana",
-        "makarasana"
+        "makarasana",
+        "anantasana",
+        "supta-padangusthasana",
+        "siddhasana"
       ],
       "planStyle": "hatha",
       "breaths": 5,
@@ -504,11 +514,15 @@
         "uttanasana",
         "anjaneyasana",
         "setu-bandhasana",
+        "jathara-parivartanasana",
         "supta-matsyendrasana",
         "viparita-karani",
         "baddha-konasana",
         "savasana",
-        "makarasana"
+        "makarasana",
+        "anantasana",
+        "supta-padangusthasana",
+        "siddhasana"
       ]
     },
     {
@@ -539,7 +553,11 @@
         "vasisthasana",
         "bhujangasana",
         "dhanurasana",
-        "balasana"
+        "balasana",
+        "bakasana",
+        "tittibhasana",
+        "adho-mukha-vrksasana",
+        "vrischikasana"
       ],
       "planStyle": "hatha",
       "breaths": 4,
@@ -556,7 +574,11 @@
         "vasisthasana",
         "bhujangasana",
         "dhanurasana",
-        "balasana"
+        "balasana",
+        "bakasana",
+        "tittibhasana",
+        "adho-mukha-vrksasana",
+        "vrischikasana"
       ]
     },
     {
@@ -582,13 +604,28 @@
         "janu-sirsasana",
         "paschimottanasana",
         "baddha-konasana",
+        "supta-padangusthasana",
         "upavistha-konasana",
         "gomukhasana",
         "parsvottanasana",
         "trikonasana",
         "anjaneyasana",
         "supta-virasana",
-        "savasana"
+        "savasana",
+        "kraunchasana",
+        "parighasana",
+        "bhekasana",
+        "kapotasana",
+        "samakonasana",
+        "trivikramasana",
+        "pose-of-selkhet",
+        "pose-of-ka",
+        "pose-of-ausar",
+        "geb-pose",
+        "maat-pose",
+        "pose-of-immortality",
+        "pose-of-anpu",
+        "nefertem-lotus"
       ],
       "planStyle": "hatha",
       "breaths": 5,
@@ -599,13 +636,28 @@
         "janu-sirsasana",
         "paschimottanasana",
         "baddha-konasana",
+        "supta-padangusthasana",
         "upavistha-konasana",
         "gomukhasana",
         "parsvottanasana",
         "trikonasana",
         "anjaneyasana",
         "supta-virasana",
-        "savasana"
+        "savasana",
+        "kraunchasana",
+        "parighasana",
+        "bhekasana",
+        "kapotasana",
+        "samakonasana",
+        "trivikramasana",
+        "pose-of-selkhet",
+        "pose-of-ka",
+        "pose-of-ausar",
+        "geb-pose",
+        "maat-pose",
+        "pose-of-immortality",
+        "pose-of-anpu",
+        "nefertem-lotus"
       ]
     },
     {
@@ -633,7 +685,10 @@
         "parsvottanasana",
         "vasisthasana",
         "balasana",
-        "savasana"
+        "savasana",
+        "trivikramasana",
+        "durvasasana",
+        "adho-mukha-vrksasana"
       ],
       "planStyle": "hatha",
       "breaths": 4,
@@ -649,7 +704,10 @@
         "parsvottanasana",
         "vasisthasana",
         "balasana",
-        "savasana"
+        "savasana",
+        "trivikramasana",
+        "durvasasana",
+        "adho-mukha-vrksasana"
       ]
     },
     {
@@ -677,7 +735,10 @@
         "utkatasana",
         "lolasana",
         "balasana",
-        "savasana"
+        "savasana",
+        "bakasana",
+        "tittibhasana",
+        "adho-mukha-vrksasana"
       ],
       "planStyle": "hatha",
       "breaths": 4,
@@ -694,7 +755,10 @@
         "utkatasana",
         "lolasana",
         "balasana",
-        "savasana"
+        "savasana",
+        "bakasana",
+        "tittibhasana",
+        "adho-mukha-vrksasana"
       ]
     },
     {
@@ -720,13 +784,17 @@
         "urdhva-hastasana",
         "bhujangasana",
         "salabhasana",
+        "marichyasana",
         "ardha-salabhasana",
         "supta-matsyendrasana",
         "ardha-matsyendrasana",
         "setu-bandhasana",
         "balasana",
         "makarasana",
-        "savasana"
+        "savasana",
+        "jathara-parivartanasana",
+        "siddhasana",
+        "parighasana"
       ],
       "planStyle": "hatha",
       "breaths": 4,
@@ -737,13 +805,17 @@
         "urdhva-hastasana",
         "bhujangasana",
         "salabhasana",
+        "marichyasana",
         "ardha-salabhasana",
         "supta-matsyendrasana",
         "ardha-matsyendrasana",
         "setu-bandhasana",
         "balasana",
         "makarasana",
-        "savasana"
+        "savasana",
+        "jathara-parivartanasana",
+        "siddhasana",
+        "parighasana"
       ]
     },
     {
@@ -769,12 +841,16 @@
         "tadasana",
         "urdhva-hastasana",
         "garudasana",
+        "simhasana",
         "marjaryasana-bitilasana",
         "bhujangasana",
         "ardha-matsyendrasana",
         "supta-matsyendrasana",
         "balasana",
-        "savasana"
+        "savasana",
+        "parighasana",
+        "marichyasana",
+        "siddhasana"
       ],
       "planStyle": "hatha",
       "breaths": 4,
@@ -784,12 +860,16 @@
         "tadasana",
         "urdhva-hastasana",
         "garudasana",
+        "simhasana",
         "marjaryasana-bitilasana",
         "bhujangasana",
         "ardha-matsyendrasana",
         "supta-matsyendrasana",
         "balasana",
-        "savasana"
+        "savasana",
+        "parighasana",
+        "marichyasana",
+        "siddhasana"
       ]
     },
     {
@@ -824,6 +904,7 @@
         "viparita-karani",
         "supta-baddha-konasana",
         "supta-matsyendrasana",
+        "siddhasana",
         "makarasana",
         "uttanasana",
         "paschimottanasana",
@@ -832,7 +913,20 @@
         "baddha-konasana",
         "vajrasana",
         "virasana",
-        "tadasana"
+        "tadasana",
+        "svastikasana",
+        "muktasana",
+        "gorakshasana",
+        "supta-padangusthasana",
+        "anantasana",
+        "pose-of-selkhet",
+        "pose-of-ka",
+        "pose-of-ausar",
+        "geb-pose",
+        "maat-pose",
+        "pose-of-immortality",
+        "pose-of-anpu",
+        "nefertem-lotus"
       ],
       "planStyle": "restorative",
       "breaths": 6,
@@ -843,6 +937,7 @@
         "viparita-karani",
         "supta-baddha-konasana",
         "supta-matsyendrasana",
+        "siddhasana",
         "makarasana",
         "uttanasana",
         "paschimottanasana",
@@ -851,7 +946,20 @@
         "baddha-konasana",
         "vajrasana",
         "virasana",
-        "tadasana"
+        "tadasana",
+        "svastikasana",
+        "muktasana",
+        "gorakshasana",
+        "supta-padangusthasana",
+        "anantasana",
+        "pose-of-selkhet",
+        "pose-of-ka",
+        "pose-of-ausar",
+        "geb-pose",
+        "maat-pose",
+        "pose-of-immortality",
+        "pose-of-anpu",
+        "nefertem-lotus"
       ]
     },
     {
@@ -878,12 +986,15 @@
         "supta-baddha-konasana",
         "supta-matsyendrasana",
         "viparita-karani",
+        "supta-padangusthasana",
         "savasana",
         "makarasana",
         "janu-sirsasana",
         "paschimottanasana",
         "baddha-konasana",
-        "sukhasana"
+        "sukhasana",
+        "anantasana",
+        "siddhasana"
       ],
       "planStyle": "restorative",
       "breaths": 6,
@@ -893,12 +1004,15 @@
         "supta-baddha-konasana",
         "supta-matsyendrasana",
         "viparita-karani",
+        "supta-padangusthasana",
         "savasana",
         "makarasana",
         "janu-sirsasana",
         "paschimottanasana",
         "baddha-konasana",
-        "sukhasana"
+        "sukhasana",
+        "anantasana",
+        "siddhasana"
       ]
     },
     {
@@ -930,6 +1044,7 @@
       "seedGuide": "prana-vital-force",
       "pool": [
         "sukhasana",
+        "siddhasana",
         "marjaryasana-bitilasana",
         "salabhasana",
         "matsyasana",
@@ -938,13 +1053,17 @@
         "ardha-matsyendrasana",
         "supta-baddha-konasana",
         "viparita-karani",
-        "savasana"
+        "savasana",
+        "svastikasana",
+        "muktasana",
+        "gorakshasana"
       ],
       "planStyle": "kundalini",
       "breaths": 3,
       "honestyLabel": "Traditional / symbolic",
       "plannerPool": [
         "sukhasana",
+        "siddhasana",
         "marjaryasana-bitilasana",
         "salabhasana",
         "matsyasana",
@@ -953,7 +1072,10 @@
         "ardha-matsyendrasana",
         "supta-baddha-konasana",
         "viparita-karani",
-        "savasana"
+        "savasana",
+        "svastikasana",
+        "muktasana",
+        "gorakshasana"
       ]
     },
     {
@@ -982,6 +1104,7 @@
       "seedGuide": "subtle-body-light-body",
       "pool": [
         "sukhasana",
+        "svastikasana",
         "dandasana",
         "baddha-konasana",
         "bhujangasana",
@@ -989,13 +1112,16 @@
         "viparita-karani",
         "supta-baddha-konasana",
         "janu-sirsasana",
-        "savasana"
+        "savasana",
+        "siddhasana",
+        "muktasana"
       ],
       "planStyle": "tantra",
       "breaths": 4,
       "honestyLabel": "Traditional / symbolic",
       "plannerPool": [
         "sukhasana",
+        "svastikasana",
         "dandasana",
         "baddha-konasana",
         "bhujangasana",
@@ -1003,7 +1129,9 @@
         "viparita-karani",
         "supta-baddha-konasana",
         "janu-sirsasana",
-        "savasana"
+        "savasana",
+        "siddhasana",
+        "muktasana"
       ]
     }
   ],
@@ -1041,6 +1169,24 @@
     "tight hamstrings",
     "wind down for sleep",
     "core strength",
-    "hip openers"
+    "hip openers",
+    "dreaming",
+    "altered consciousness",
+    "sexual health",
+    "sexual health, dreaming, altered consciousness"
+  ],
+  "themeSearchNote": "Themes are keyword rules, not AI. A theme expands your words only into practices in this library. It does not diagnose or treat any condition. Where a theme touches health, sex, grief, or altered states, the plain limit is shown beside the practices.",
+  "themeHonestyLabels": {
+    "modern": "Modern technique",
+    "mixed": "Traditional + modern practice",
+    "traditional-symbolic": "Traditional / symbolic",
+    "context-only": "Context only"
+  },
+  "practiceLengthOptions": [
+    5,
+    10,
+    15,
+    20,
+    30
   ]
 }

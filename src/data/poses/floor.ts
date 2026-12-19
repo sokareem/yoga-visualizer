@@ -491,6 +491,7 @@ export const FLOOR_POSES: PoseBase[] = [
     image: {
       src: "/poses/supta-matsyendrasana.jpg",
       alt: "Illustration: a figure rests in Supine Twist (Supta Matsyendrasana) on a mat, lying on the back with arms wide, one leg straight, and the other knee bent across the body to the side.",
+      kind: "illustration",
       license: "own",
       creator: "Yoga Visualizer project",
       changes: "Original flat illustration made for this project; resized to fit within 900 px.",

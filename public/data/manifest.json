@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.7.0",
+  "schemaVersion": "1.11.0",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Yoga Visualizer contributors, with respect to the traditions these practices come from.",
@@ -17,19 +17,33 @@
     "unproven": "Not supported by current evidence, or not established as anatomy."
   },
   "counts": {
-    "poses": 75,
+    "poses": 109,
     "centers": 7,
     "breathPatterns": 4,
     "channels": 14,
     "acupoints": 33,
     "channelResearchNotes": 13,
-    "sequences": 19,
+    "sequences": 21,
     "aims": 12,
     "muscleGroups": 20,
-    "organAreas": 12
+    "organAreas": 12,
+    "glossaryTerms": 12,
+    "practiceViews": 3,
+    "themes": 18,
+    "meditations": 9
+  },
+  "session": {
+    "sharedBreathMarker": "The Breathwork page and the guided-practice session share one symbolic breath marker and breath envelope (src/breathEnergy.ts). The gold dot rises on the inhale, rests at the crown during a gentle hold, and settles on the exhale. Traditional / symbolic, not measured.",
+    "whyThisPose": "Custom guides carry a plain-text planner reason per pose in the practice link (?why=pose-id=reason); curated sequences derive a reason from pose data and sequence position. Reasons are escaped and never executed.",
+    "practiceViews": [
+      "standard",
+      "chair",
+      "supported"
+    ],
+    "glossaryTerms": 12
   },
   "find": {
-    "method": "Keyword and facet search over names, body targets, aims, benefits, styles, breath cues, and symbolic energy/channel labels, with weighted sorting, curated-guide matching, and a deterministic rule-based custom-guide planner.",
+    "method": "Keyword and facet search over names, body targets, aims, benefits, styles, breath cues, and symbolic energy/channel labels, plus a theme layer for plain and obscure words (grief, dreaming, altered consciousness, sexual health), close spelling matches, a chosen practice length, guided-meditation matching, curated-guide matching, and a deterministic rule-based custom-guide planner. Duration estimates assume about 10 s per slow breath (12 s with the gentle 4 in / 2 hold / 6 out pattern) plus entry time per pose, and breath counts per guided meditation use the practice breath cycle.",
     "plannerUsesOnlyLibraryPoses": true,
     "honesty": "Prana, vital force, the light (etheric) body, chakras, and nadis are traditional / symbolic ideas. They are not measured anatomy. Research notes on slow breathing and yoga are separate and labelled. No pose or practice here detoxifies, heals, or treats an organ or a disease.",
     "sortOptions": [
@@ -60,6 +74,10 @@
     "channels.json",
     "sequences.json",
     "find.json",
-    "evidence.json"
+    "glossary.json",
+    "access.json",
+    "evidence.json",
+    "themes.json",
+    "meditations.json"
   ]
 }

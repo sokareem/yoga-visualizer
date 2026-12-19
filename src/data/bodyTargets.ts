@@ -679,4 +679,265 @@ export const BODY_TARGETS: Record<string, PoseBodyTargets> = {
       ["liver-gallbladder", "traditional", TWIST_LIVER_NOTE],
     ],
   ),
+  // ---------- Added from the Wikipedia List of asanas ----------
+  "adho-mukha-vrksasana": t(
+    [["shoulders", "strengthen"], ["upper-arms", "strengthen"], ["forearms-wrists", "strengthen"], ["deep-core", "strengthen"], ["glutes", "stabilize"], ["quads", "stabilize"]],
+    [
+      ["eyes", "research", INVERTED_EYE_NOTE],
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["brain-head", "mechanical", "Upside-down balance changes pressure at the head and trains focus."],
+    ],
+  ),
+  anantasana: t(
+    [["obliques", "stretch"], ["adductors", "stretch"], ["hamstrings", "stretch"], ["hip-rotators", "stretch"], ["glutes", "strengthen"], ["shoulders", "stabilize"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["lungs-airways", "mechanical", "The side-lying position and lifted arm open one side of the rib cage."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  "ashtanga-namaskara": t(
+    [["upper-arms", "strengthen"], ["chest", "strengthen"], ["shoulders", "stabilize"], ["deep-core", "stabilize"], ["quads", "strengthen"], ["hip-flexors", "stretch"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["lungs-airways", "mechanical", "The low position with the chest near the floor limits full rib movement."],
+    ],
+  ),
+  bakasana: t(
+    [["shoulders", "strengthen"], ["upper-arms", "strengthen"], ["forearms-wrists", "strengthen"], ["deep-core", "strengthen"], ["abdominals", "strengthen"], ["hip-flexors", "stretch"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["stomach", "mechanical", "The tucked shape presses the belly."],
+      ["brain-head", "mechanical", "Balance on straight arms trains focus."],
+    ],
+  ),
+  bhairavasana: t(
+    [["hip-rotators", "stretch"], ["glutes", "stretch"], ["hamstrings", "stretch"], ["obliques", "stretch"], ["lower-back", "stretch"], ["deep-core", "stabilize"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["intestines", "mechanical", "The reclining twist moves the abdomen; no detox claim."],
+      ["liver-gallbladder", "traditional", TWIST_LIVER_NOTE],
+    ],
+  ),
+  bhekasana: t(
+    [["quads", "stretch"], ["hip-flexors", "stretch"], ["chest", "stretch"], ["shoulders", "stretch"], ["upper-back", "strengthen"], ["glutes", "strengthen"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["lungs-airways", "mechanical", "The lifted chest opens the front ribs."],
+      ["stomach", "mechanical", "The front body arches and lengthens the belly."],
+    ],
+  ),
+  durvasasana: t(
+    [["hip-rotators", "stretch"], ["hamstrings", "stretch"], ["adductors", "stretch"], ["quads", "strengthen"], ["glutes", "stabilize"], ["deep-core", "strengthen"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["brain-head", "mechanical", "Standing balance with a high leg trains focus."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  gorakshasana: t(
+    [["hip-rotators", "stretch"], ["adductors", "stretch"], ["glutes", "stretch"], ["deep-core", "stabilize"], ["pelvic-floor", "stabilize"], ["lower-back", "stabilize"]],
+    [
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+      ["reproductive-pelvis", "traditional", "Seated root seals are traditionally linked with the pelvic floor; symbolic only, not a measured effect."],
+      ["lungs-airways", "mechanical", "Upright seated posture lets the diaphragm move freely."],
+    ],
+  ),
+  "jathara-parivartanasana": t(
+    [["obliques", "stretch"], ["hip-rotators", "stretch"], ["glutes", "stretch"], ["lower-back", "stretch"], ["abdominals", "stretch"], ["deep-core", "stabilize"]],
+    [
+      ["intestines", "mechanical", "Rotation moves the abdomen; no detox claim."],
+      ["liver-gallbladder", "traditional", TWIST_LIVER_NOTE],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  kapotasana: t(
+    [["hip-flexors", "stretch"], ["quads", "stretch"], ["chest", "stretch"], ["abdominals", "stretch"], ["upper-back", "strengthen"], ["glutes", "strengthen"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["lungs-airways", "mechanical", "The deep arch opens the front ribs and chest."],
+      ["throat", "mechanical", "The dropped head stretches the front of the throat; no thyroid claim."],
+    ],
+  ),
+  karnapidasana: t(
+    [["neck", "stretch"], ["upper-back", "stretch"], ["lower-back", "stretch"], ["hamstrings", "stretch"], ["glutes", "stretch"], ["shoulders", "strengthen"]],
+    [
+      ["eyes", "research", INVERTED_EYE_NOTE],
+      ["brain-head", "mechanical", "The inverted fold increases pressure at the head."],
+      ["throat", "mechanical", "The folded neck and chin press the throat region; no thyroid claim."],
+    ],
+  ),
+  kraunchasana: t(
+    [["hamstrings", "stretch"], ["hip-flexors", "stretch"], ["glutes", "stretch"], ["adductors", "stretch"], ["lower-back", "strengthen"], ["deep-core", "strengthen"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["intestines", "mechanical", "The seated forward fold presses the belly."],
+    ],
+  ),
+  mandukasana: t(
+    [["hip-rotators", "stretch"], ["adductors", "stretch"], ["ankles-feet", "stretch"], ["quads", "stretch"], ["chest", "stretch"], ["shoulders", "stretch"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["stomach", "mechanical", "The upright kneeling shape lengthens the front of the torso."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  marichyasana: t(
+    [["obliques", "stretch"], ["hip-rotators", "stretch"], ["glutes", "stretch"], ["hamstrings", "stretch"], ["lower-back", "strengthen"], ["shoulders", "stretch"]],
+    [
+      ["intestines", "mechanical", "The seated twist moves the abdomen; no detox claim."],
+      ["liver-gallbladder", "traditional", TWIST_LIVER_NOTE],
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+    ],
+  ),
+  muktasana: t(
+    [["hip-rotators", "stretch"], ["adductors", "stretch"], ["glutes", "stretch"], ["lower-back", "stabilize"], ["deep-core", "stabilize"], ["pelvic-floor", "stabilize"]],
+    [
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+      ["lungs-airways", "mechanical", "Upright seated posture lets the diaphragm move freely."],
+      ["reproductive-pelvis", "traditional", "Cross-legged seats are traditionally linked with the pelvic floor; symbolic only."],
+    ],
+  ),
+  parighasana: t(
+    [["obliques", "stretch"], ["lats", "stretch"], ["adductors", "stretch"], ["hamstrings", "stretch"], ["quads", "stabilize"], ["shoulders", "stabilize"]],
+    [
+      ["lungs-airways", "mechanical", "The lifted arm and open side widen one side of the rib cage."],
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+    ],
+  ),
+  samakonasana: t(
+    [["adductors", "stretch"], ["hamstrings", "stretch"], ["hip-rotators", "stretch"], ["glutes", "stretch"], ["deep-core", "stabilize"], ["lower-back", "stabilize"]],
+    [
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+      ["reproductive-pelvis", "traditional", "Deep hip opening is traditionally linked with the pelvic region; symbolic only."],
+    ],
+  ),
+  siddhasana: t(
+    [["hip-rotators", "stretch"], ["adductors", "stretch"], ["glutes", "stretch"], ["lower-back", "stabilize"], ["deep-core", "stabilize"], ["pelvic-floor", "stabilize"]],
+    [
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+      ["brain-head", "mechanical", "Steady seated posture and slow breath train attention."],
+      ["reproductive-pelvis", "traditional", "Seated meditation seats are traditionally linked with the pelvic floor and root center; symbolic only."],
+    ],
+  ),
+  simhasana: t(
+    [["neck", "strengthen"], ["chest", "stretch"], ["shoulders", "stabilize"], ["hip-rotators", "stretch"], ["glutes", "stretch"], ["deep-core", "stabilize"]],
+    [
+      ["throat", "mechanical", "The open mouth and strong exhale engage the throat and face; no thyroid claim."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+      ["lungs-airways", "mechanical", "A clear exhale empties the lungs before the next slow breath."],
+    ],
+  ),
+  "supta-padangusthasana": t(
+    [["hamstrings", "stretch"], ["calves", "stretch"], ["glutes", "stretch"], ["hip-flexors", "stretch"], ["adductors", "stretch"], ["deep-core", "stabilize"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  svastikasana: t(
+    [["hip-rotators", "stretch"], ["adductors", "stretch"], ["glutes", "stretch"], ["lower-back", "stabilize"], ["deep-core", "stabilize"], ["pelvic-floor", "stabilize"]],
+    [
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+      ["lungs-airways", "mechanical", "Upright cross-legged posture lets the diaphragm move freely."],
+      ["reproductive-pelvis", "traditional", "Seated poses are traditionally linked with the pelvic floor; symbolic only."],
+    ],
+  ),
+  tittibhasana: t(
+    [["shoulders", "strengthen"], ["upper-arms", "strengthen"], ["forearms-wrists", "strengthen"], ["deep-core", "strengthen"], ["hamstrings", "stretch"], ["adductors", "stretch"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["stomach", "mechanical", "The folded legs press the belly."],
+      ["brain-head", "mechanical", "Balance with legs extended trains focus."],
+    ],
+  ),
+  trivikramasana: t(
+    [["hamstrings", "stretch"], ["hip-flexors", "stretch"], ["adductors", "stretch"], ["glutes", "stretch"], ["quads", "stabilize"], ["deep-core", "stabilize"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["brain-head", "mechanical", "Standing balance with a high leg trains focus."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  "viparita-dandasana": t(
+    [["chest", "stretch"], ["shoulders", "stretch"], ["upper-back", "strengthen"], ["upper-arms", "strengthen"], ["hip-flexors", "stretch"], ["quads", "stretch"]],
+    [
+      ["eyes", "research", INVERTED_EYE_NOTE],
+      ["brain-head", "mechanical", "The head-down arch increases pressure at the head."],
+      ["lungs-airways", "mechanical", "The arched chest opens the front ribs."],
+    ],
+  ),
+  "viparita-virabhadrasana": t(
+    [["obliques", "stretch"], ["lats", "stretch"], ["chest", "stretch"], ["hip-flexors", "stretch"], ["quads", "strengthen"], ["glutes", "strengthen"]],
+    [
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+      ["lungs-airways", "mechanical", "The lifted arm and gentle backbend open the chest."],
+    ],
+  ),
+  vrischikasana: t(
+    [["shoulders", "strengthen"], ["upper-arms", "strengthen"], ["deep-core", "strengthen"], ["upper-back", "strengthen"], ["chest", "stretch"], ["hip-flexors", "stretch"]],
+    [
+      ["eyes", "research", INVERTED_EYE_NOTE],
+      ["brain-head", "mechanical", "Head-down balance increases pressure at the head."],
+      ["heart-circulation", "research", MUSCLE_WORK_HEART_NOTE],
+    ],
+  ),
+  // ---------- Kemetic Yoga ----------
+  "pose-of-selkhet": t(
+    [["shoulders", "stabilize"], ["upper-back", "stabilize"], ["chest", "stretch"], ["quads", "stabilize"], ["ankles-feet", "strengthen"]],
+    [
+      ["lungs-airways", "mechanical", "Standing tall with open arms lets the rib cage move with the breath."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  "pose-of-ka": t(
+    [["chest", "stretch"], ["shoulders", "stretch"], ["upper-back", "strengthen"], ["quads", "stabilize"], ["lower-back", "stabilize"]],
+    [
+      ["lungs-airways", "mechanical", "Open arms and a lifted chest stretch the front rib cage."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  "pose-of-ausar": t(
+    [["obliques", "stretch"], ["chest", "stretch"], ["shoulders", "stretch"], ["upper-back", "stretch"], ["lower-back", "stabilize"]],
+    [
+      ["lungs-airways", "mechanical", "The gentle standing turn moves the rib cage around a tall spine."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  "geb-pose": t(
+    [["obliques", "stretch"], ["hip-rotators", "stretch"], ["glutes", "stretch"], ["lower-back", "stretch"], ["shoulders", "stretch"]],
+    [
+      ["stomach", "mechanical", "The seated twist gently presses and moves the belly."],
+      ["intestines", "mechanical", "Movement in the abdomen is mechanical; no detox claim."],
+      ["liver-gallbladder", "traditional", TWIST_LIVER_NOTE],
+    ],
+  ),
+  "maat-pose": t(
+    [["chest", "stretch"], ["shoulders", "stretch"], ["obliques", "stretch"], ["hip-rotators", "stretch"], ["adductors", "stretch"]],
+    [
+      ["lungs-airways", "mechanical", "Open arms and a tall seat let the front ribs widen."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  "pose-of-immortality": t(
+    [["hip-flexors", "stretch"], ["quads", "stretch"], ["glutes", "stretch"], ["obliques", "stretch"], ["shoulders", "stretch"]],
+    [
+      ["stomach", "mechanical", "The low lunge and gentle turn move the belly."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  "pose-of-anpu": t(
+    [["chest", "stretch"], ["shoulders", "stretch"], ["upper-back", "strengthen"], ["hip-flexors", "stretch"], ["quads", "stretch"], ["deep-core", "stabilize"]],
+    [
+      ["lungs-airways", "mechanical", "Lifting one arm and opening the chest widens the front ribs."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
+  "nefertem-lotus": t(
+    [["hip-rotators", "stretch"], ["adductors", "stretch"], ["lower-back", "stabilize"], ["deep-core", "stabilize"]],
+    [
+      ["lungs-airways", "mechanical", "An upright cross-legged seat lets the belly and ribs move with the breath."],
+      ["nervous-system", "research", SLOW_BREATH_HRV_NOTE],
+    ],
+  ),
 };

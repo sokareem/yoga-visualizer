@@ -1,11 +1,17 @@
 import type { CenterDef, BreathPatternDef, Pose, PracticeSequence, CenterId } from "./data/types";
+import type { ThemeDef } from "./data/themes";
+import type { MeditationPractice } from "./data/meditations";
+import { MEDITATION_BREATHS, MEDITATION_DURATIONS } from "./data/meditations";
 import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH } from "./data/channels";
 import { MERIDIAN_PROFILES } from "./data/meridianProfiles";
 import { BODY_TARGETS, MUSCLE_GROUPS, ORGAN_AREAS } from "./data/bodyTargets";
 import { AIM_IDS } from "./data/aims";
+import { POSE_ACCESS } from "./data/accessViews";
+import { GLOSSARY_TERMS } from "./data/glossary";
 import { ACTIVE_THRESHOLD, MAX_ACTIVE_POINTS, SUBTLE_THRESHOLD } from "./energyDetection";
+import { CENTERS } from "./data/centers";
 
-const STYLES = new Set(["hatha", "vinyasa", "yin", "kundalini", "restorative", "tantra"]);
+const STYLES = new Set(["hatha", "vinyasa", "yin", "kundalini", "restorative", "tantra", "kemetic"]);
 const DIFFICULTIES = new Set(["beginner", "intermediate", "advanced"]);
 const SOURCE_TYPES = new Set(["traditional", "research"]);
 const DIRECTIONS = new Set(["increase", "decrease", "steady"]);
@@ -128,6 +134,15 @@ export function validatePoses(
       if (img.license !== "own") {
         if (!nonEmpty(img.licenseUrl) || !/^https?:\/\//.test(img.licenseUrl!)) errors.push(`${tag}: image.licenseUrl is required for sourced photos`);
         if (!nonEmpty(img.sourceUrl) || !/^https?:\/\//.test(img.sourceUrl!)) errors.push(`${tag}: image.sourceUrl is required for sourced photos`);
+      }
+      if (img.kind !== undefined && img.kind !== "photo" && img.kind !== "illustration") {
+        errors.push(`${tag}: image.kind must be "photo" or "illustration"`);
+      }
+      if (img.kind === "illustration" && /^Photo:/i.test(img.alt || "")) {
+        errors.push(`${tag}: illustration alt text must not start with "Photo:"`);
+      }
+      if (img.license === "own" && img.kind !== "illustration") {
+        errors.push(`${tag}: own-work images must set image.kind "illustration"`);
       }
       if (!nonEmpty(img.alt)) errors.push(`${tag}: image.alt is empty`);
       if (!VIEWS.has(img.view)) errors.push(`${tag}: invalid image view "${img.view}"`);
@@ -272,6 +287,8 @@ export function validatePoses(
           if (te.sourceType !== "traditional") errors.push(`${tag}: emotion sourceType must be "traditional"`);
           if (!nonEmpty(te.sourceRef)) errors.push(`${tag}: emotion sourceRef is empty`);
         }
+        const frameworks = new Set(emo.traditional.map((te) => te.framework));
+        if (frameworks.size < 2) errors.push(`${tag}: emotions.traditional must use two different frameworks`);
       }
       const r = emo.research;
       if (!r || r.sourceType !== "research" || !nonEmpty(r.note) || !nonEmpty(r.sourceRef)) {
@@ -381,10 +398,196 @@ export function validateSequences(poses: Pose[], sequences: PracticeSequence[]):
   return errors;
 }
 
+// Practice views (chair and seated, wall and props): every pose needs both
+// options, and no option may point at an unknown pose.
+export function validateAccessViews(poses: Pose[]): string[] {
+  const errors: string[] = [];
+  const poseIds = new Set(poses.map((p) => p.id));
+  for (const pose of poses) {
+    const entry = POSE_ACCESS[pose.id];
+    if (!entry) {
+      errors.push(`accessViews: missing practice view options for pose "${pose.id}"`);
+      continue;
+    }
+    for (const view of ["chair", "supported"] as const) {
+      const opt = entry[view];
+      if (!opt || !nonEmpty(opt.cue)) {
+        errors.push(`accessViews: ${pose.id}.${view} needs a cue`);
+        continue;
+      }
+      // A cue that tells the user to skip must carry skip: true (so coverage
+      // and sorting count only real options), and a skip flag needs a cue
+      // that starts with "Skip".
+      const skipText = /^skip\b/i.test(opt.cue.trim());
+      if (Boolean(opt.skip) !== skipText) {
+        errors.push(`accessViews: ${pose.id}.${view} cue and skip flag must match (skip cues start with "Skip")`);
+      }
+    }
+  }
+  for (const id of Object.keys(POSE_ACCESS)) {
+    if (!poseIds.has(id)) errors.push(`accessViews: options for unknown pose "${id}"`);
+  }
+  return errors;
+}
+
+// Energy-word glossary: unique kebab-case ids with plain-language fields.
+export function validateGlossary(): string[] {
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  for (const t of GLOSSARY_TERMS) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id)) errors.push(`glossary ${t.id}: id is not kebab-case`);
+    if (seen.has(t.id)) errors.push(`glossary ${t.id}: duplicate id`);
+    seen.add(t.id);
+    for (const key of ["term", "short", "meaning", "research", "linkHref", "linkText"] as const) {
+      if (!nonEmpty(t[key])) errors.push(`glossary ${t.id}: ${key} is empty`);
+    }
+    if (!t.linkHref.startsWith("/")) errors.push(`glossary ${t.id}: linkHref must be a local path`);
+  }
+  return errors;
+}
+
 export function countByCenter(poses: Pose[]): Record<CenterId, number> {
   const out = {} as Record<CenterId, number>;
   for (const p of poses) {
     for (const ec of p.energyCenters) out[ec.center] = (out[ec.center] ?? 0) + 1;
   }
   return out;
+}
+
+const THEME_HONESTY = new Set(["modern", "mixed", "traditional-symbolic", "context-only"]);
+const MEDITATION_HONESTY = new Set(["traditional-symbolic", "modern", "context-only"]);
+
+// Practice themes: plain-word and obscure-query rules that expand to real
+// library poses, sequences, and guided meditations. No new claims allowed.
+export function validateThemes(
+  poses: Pose[],
+  sequences: PracticeSequence[],
+  meditations: MeditationPractice[],
+  themes: ThemeDef[],
+): string[] {
+  const errors: string[] = [];
+  const poseIds = new Set(poses.map((p) => p.id));
+  const seqIds = new Set(sequences.map((sq) => sq.id));
+  const medIds = new Set(meditations.map((m) => m.id));
+  const centerIds = new Set<string>(CENTERS.map((c) => c.id));
+  const seen = new Set<string>();
+  for (const t of themes) {
+    const tag = t.id || "(missing id)";
+    if (!nonEmpty(t.id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id ?? "")) errors.push(`theme ${tag}: id is missing or not kebab-case`);
+    if (seen.has(t.id)) errors.push(`theme ${tag}: duplicate id`);
+    seen.add(t.id);
+    if (!THEME_HONESTY.has(t.honesty)) errors.push(`theme ${tag}: invalid honesty "${t.honesty}"`);
+    for (const key of ["label", "short", "description", "contextNote", "researchNote"] as const) {
+      if (!nonEmpty(t[key])) errors.push(`theme ${tag}: ${key} is empty`);
+    }
+    if (!Array.isArray(t.keywords) || t.keywords.length === 0 || !t.keywords.every(nonEmpty)) {
+      errors.push(`theme ${tag}: keywords must be a non-empty string array`);
+    } else if (new Set(t.keywords.map((k) => k.toLowerCase())).size !== t.keywords.length) {
+      errors.push(`theme ${tag}: duplicate keyword`);
+    }
+    if (!Array.isArray(t.aims) || t.aims.length === 0) {
+      errors.push(`theme ${tag}: aims must be a non-empty array`);
+    } else {
+      for (const a of t.aims) if (!AIM_SET.has(a)) errors.push(`theme ${tag}: invalid aim "${a}"`);
+    }
+    if (t.centers !== undefined) {
+      if (!Array.isArray(t.centers) || t.centers.length === 0) errors.push(`theme ${tag}: centers must be a non-empty array when present`);
+      else for (const c of t.centers) if (!centerIds.has(c)) errors.push(`theme ${tag}: invalid center "${c}"`);
+    }
+    if (t.styles !== undefined) {
+      if (!Array.isArray(t.styles) || t.styles.length === 0) errors.push(`theme ${tag}: styles must be a non-empty array when present`);
+      else for (const st of t.styles) if (!STYLES.has(st)) errors.push(`theme ${tag}: invalid style "${st}"`);
+    }
+    if (!Array.isArray(t.posePool) || t.posePool.length === 0) {
+      errors.push(`theme ${tag}: posePool needs at least one pose`);
+    } else {
+      const seenPoses = new Set<string>();
+      for (const id of t.posePool) {
+        if (!poseIds.has(id)) errors.push(`theme ${tag}: unknown pose "${id}"`);
+        if (seenPoses.has(id)) errors.push(`theme ${tag}: duplicate pose "${id}"`);
+        seenPoses.add(id);
+      }
+    }
+    if (t.sequenceIds !== undefined) {
+      if (!Array.isArray(t.sequenceIds) || t.sequenceIds.length === 0) errors.push(`theme ${tag}: sequenceIds must be a non-empty array when present`);
+      else for (const id of t.sequenceIds) if (!seqIds.has(id)) errors.push(`theme ${tag}: unknown sequence "${id}"`);
+    }
+    if (!Array.isArray(t.meditationIds) || t.meditationIds.length === 0) {
+      errors.push(`theme ${tag}: meditationIds needs at least one guided meditation`);
+    } else {
+      for (const id of t.meditationIds) if (!medIds.has(id)) errors.push(`theme ${tag}: unknown meditation "${id}"`);
+    }
+    if (t.gentleMeditationId !== undefined) {
+      if (!medIds.has(t.gentleMeditationId)) {
+        errors.push(`theme ${tag}: unknown gentleMeditationId "${t.gentleMeditationId}"`);
+      } else if (Array.isArray(t.meditationIds) && !t.meditationIds.includes(t.gentleMeditationId)) {
+        errors.push(`theme ${tag}: gentleMeditationId must be listed in meditationIds`);
+      }
+    }
+  }
+  return errors;
+}
+
+// Guided meditations: seated breath practices with stage scripts and honest limits.
+export function validateMeditations(meditations: MeditationPractice[], themes: ThemeDef[]): string[] {
+  const errors: string[] = [];
+  const themeIds = new Set(themes.map((t) => t.id));
+  const seen = new Set<string>();
+  for (const m of meditations) {
+    const tag = m.id || "(missing id)";
+    if (!nonEmpty(m.id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(m.id ?? "")) errors.push(`meditation ${tag}: id is missing or not kebab-case`);
+    if (seen.has(m.id)) errors.push(`meditation ${tag}: duplicate id`);
+    seen.add(m.id);
+    if (!MEDITATION_HONESTY.has(m.honesty)) errors.push(`meditation ${tag}: invalid honesty "${m.honesty}"`);
+    for (const key of ["title", "short", "summary", "contextNote", "researchNote", "safetyNote"] as const) {
+      if (!nonEmpty(m[key])) errors.push(`meditation ${tag}: ${key} is empty`);
+    }
+    if (!Array.isArray(m.sourceRefs) || m.sourceRefs.length === 0 || !m.sourceRefs.every(nonEmpty)) {
+      errors.push(`meditation ${tag}: sourceRefs must be a non-empty string array`);
+    }
+    if (!(m.breath in MEDITATION_BREATHS)) errors.push(`meditation ${tag}: unknown breath pattern "${m.breath}"`);
+    if (!MEDITATION_DURATIONS.includes(m.defaultMinutes)) errors.push(`meditation ${tag}: defaultMinutes must be one of ${MEDITATION_DURATIONS.join(", ")}`);
+    if (!Array.isArray(m.themes) || m.themes.length === 0) {
+      errors.push(`meditation ${tag}: themes must be a non-empty array`);
+    } else {
+      for (const t of m.themes) if (!themeIds.has(t)) errors.push(`meditation ${tag}: unknown theme "${t}"`);
+    }
+    if (!Array.isArray(m.aims) || m.aims.length === 0) {
+      errors.push(`meditation ${tag}: aims must be a non-empty array`);
+    } else {
+      for (const a of m.aims) if (!AIM_SET.has(a)) errors.push(`meditation ${tag}: invalid aim "${a}"`);
+    }
+    if (!Array.isArray(m.stages) || m.stages.length < 2) {
+      errors.push(`meditation ${tag}: needs at least 2 stages`);
+    } else {
+      let sum = 0;
+      for (const st of m.stages) {
+        if (!nonEmpty(st.name) || !nonEmpty(st.text)) errors.push(`meditation ${tag}: stage name and text must not be empty`);
+        if (typeof st.share !== "number" || !(st.share > 0)) errors.push(`meditation ${tag}: stage share must be > 0`);
+        sum += typeof st.share === "number" ? st.share : 0;
+      }
+      if (Math.abs(sum - 1) > 0.01) errors.push(`meditation ${tag}: stage shares must sum to 1 (got ${sum.toFixed(3)})`);
+    }
+  }
+  // The theme-meditation link must agree in both directions: theme.meditationIds
+  // and meditations.themes describe one relation.
+  const themeById = new Map(themes.map((t) => [t.id, t]));
+  const medById = new Map(meditations.map((m) => [m.id, m]));
+  for (const t of themes) {
+    for (const id of t.meditationIds ?? []) {
+      const m = medById.get(id);
+      if (m && !m.themes.includes(t.id)) {
+        errors.push(`theme ${t.id}: meditation "${id}" must list "${t.id}" in its themes`);
+      }
+    }
+  }
+  for (const m of meditations) {
+    for (const tid of m.themes ?? []) {
+      const t = themeById.get(tid);
+      if (t && !t.meditationIds.includes(m.id)) {
+        errors.push(`meditation ${m.id}: theme "${tid}" must list "${m.id}" in its meditationIds`);
+      }
+    }
+  }
+  return errors;
 }

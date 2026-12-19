@@ -2,6 +2,19 @@ import "./styles.css";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { SLOW_BREATHING_AUTONOMIC, SLOW_BREATHING_PHYSIOLOGY } from "./data/sources";
 import { isSoundEnabled, playCue, setSoundEnabled, unlockAudio } from "./audio";
+import { glossaryBar, initGlossary } from "./glossaryUI";
+import type { MeditationId } from "./data/types";
+import {
+  MEDITATION_BREATHS,
+  MEDITATION_BY_ID,
+  MEDITATION_DURATIONS,
+  MEDITATION_HONESTY_LABELS,
+  MEDITATION_NOTE,
+  MEDITATION_SAFETY_NOTE,
+  MEDITATIONS,
+  type MeditationPractice,
+  type MeditationStage,
+} from "./data/meditations";
 
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -16,54 +29,99 @@ interface MedPhase {
   announce: string;
 }
 
-// A short seated breath meditation. No poses. Gentle traditional hold.
-const PHASES: MedPhase[] = [
-  {
-    kind: "inhale",
-    seconds: 4,
+const KIND_HINTS: Record<MedPhaseKind, { label: string; hint: string; verb: string }> = {
+  inhale: {
     label: "Breathe in",
     hint: "Let the breath come in softly through the nose. Let the belly and ribs widen.",
-    announce: "Breathe in for 4 seconds.",
+    verb: "Breathe in",
   },
-  {
-    kind: "hold-in",
-    seconds: 2,
+  "hold-in": {
     label: "Hold gently",
     hint: "Stay soft at the top. Keep the hold short and easy. Breathe out sooner if you need to.",
-    announce: "Hold gently for 2 seconds. Breathe out sooner if you need to.",
+    verb: "Hold gently",
   },
-  {
-    kind: "exhale",
-    seconds: 6,
+  exhale: {
     label: "Breathe out",
     hint: "Let the breath leave slowly and softly. Let the shoulders soften.",
-    announce: "Breathe out for 6 seconds.",
+    verb: "Breathe out",
   },
-];
+};
 
-const CYCLE_MS = PHASES.reduce((sum, p) => sum + p.seconds * 1000, 0);
-const DURATION_OPTIONS = [1, 3, 5];
+const DURATION_OPTIONS = MEDITATION_DURATIONS;
 const DEFAULT_MINUTES = 3;
+const DEFAULT_PRACTICE: MeditationId = "settle-breath";
 
-function readInitialMinutes(): number {
-  const raw = new URLSearchParams(window.location.search).get("minutes");
-  const n = Number(raw);
-  return DURATION_OPTIONS.includes(n) ? n : DEFAULT_MINUTES;
+function readUrl(): { practice: MeditationId; minutes: number } {
+  const p = new URLSearchParams(window.location.search);
+  const rawPractice = p.get("practice") ?? "";
+  const practice = MEDITATION_BY_ID.has(rawPractice as MeditationId)
+    ? (rawPractice as MeditationId)
+    : DEFAULT_PRACTICE;
+  const n = Number(p.get("minutes"));
+  const minutes = DURATION_OPTIONS.includes(n) ? n : DEFAULT_MINUTES;
+  return { practice, minutes };
 }
+
+const initial = readUrl();
 
 // ---------- State ----------
 
-let sessionMinutes = readInitialMinutes();
+let practiceId: MeditationId = initial.practice;
+let sessionMinutes = initial.minutes;
 let started = false;
 let playing = false;
 let complete = false;
 let elapsedMs = 0;
 let lastNow = performance.now();
 let lastLive = "";
+let lastStageKey = "";
 let soundOn = isSoundEnabled();
 let lastAudioKey = "";
+let loopStarted = false;
+let reducedBound = false;
+let pendingFocus: string | null = null;
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// ---------- Practice helpers ----------
+
+function currentMeditation(): MeditationPractice {
+  return MEDITATION_BY_ID.get(practiceId) ?? MEDITATIONS[0];
+}
+
+function currentPhases(): MedPhase[] {
+  const med = currentMeditation();
+  return MEDITATION_BREATHS[med.breath].phases.map((ph) => {
+    const kind: MedPhaseKind = ph.kind === "inhale" ? "inhale" : ph.kind === "exhale" ? "exhale" : "hold-in";
+    const info = KIND_HINTS[kind];
+    return {
+      kind,
+      seconds: ph.seconds,
+      label: info.label,
+      hint: info.hint,
+      announce: `${info.verb} for ${ph.seconds} seconds.${kind === "hold-in" ? " Breathe out sooner if you need to." : ""}`,
+    };
+  });
+}
+
+function cycleMs(): number {
+  return currentPhases().reduce((sum, p) => sum + p.seconds * 1000, 0);
+}
+
+function patternShort(): string {
+  return MEDITATION_BREATHS[currentMeditation().breath].shortLabel;
+}
+
+function writeUrl(): void {
+  const p = new URLSearchParams();
+  p.set("practice", practiceId);
+  p.set("minutes", String(sessionMinutes));
+  try {
+    window.history.replaceState(null, "", `${window.location.pathname}?${p.toString()}`);
+  } catch {
+    /* ignore URL update failures */
+  }
+}
 
 // ---------- Timing ----------
 
@@ -82,14 +140,16 @@ function sessionMs(): number {
 }
 
 function totalCycles(): number {
-  return Math.max(1, Math.round(sessionMs() / CYCLE_MS));
+  return Math.max(1, Math.round(sessionMs() / Math.max(1, cycleMs())));
 }
 
 function phaseAt(ms: number): PhaseInfo {
-  const p = CYCLE_MS > 0 ? ms % CYCLE_MS : 0;
+  const phases = currentPhases();
+  const cycle = phases.reduce((sum, p) => sum + p.seconds * 1000, 0);
+  const p = cycle > 0 ? ms % cycle : 0;
   let acc = 0;
-  for (let i = 0; i < PHASES.length; i++) {
-    const phase = PHASES[i];
+  for (let i = 0; i < phases.length; i++) {
+    const phase = phases[i];
     const dur = phase.seconds * 1000;
     if (p < acc + dur) {
       return {
@@ -102,13 +162,59 @@ function phaseAt(ms: number): PhaseInfo {
     }
     acc += dur;
   }
-  const last = PHASES[PHASES.length - 1];
+  const last = phases[phases.length - 1];
   return {
     phase: last,
     elapsedMs: last.seconds * 1000,
     durationMs: last.seconds * 1000,
     progress: 1,
-    index: PHASES.length - 1,
+    index: phases.length - 1,
+  };
+}
+
+interface StageInfo {
+  index: number;
+  count: number;
+  stage: MeditationStage;
+  startMs: number;
+  endMs: number;
+  remainingMs: number;
+  durationMs: number;
+}
+
+function stageBounds(): { startMs: number; endMs: number }[] {
+  const med = currentMeditation();
+  const total = sessionMs();
+  const out: { startMs: number; endMs: number }[] = [];
+  let acc = 0;
+  med.stages.forEach((st, i) => {
+    const start = acc;
+    const end = i === med.stages.length - 1 ? 1 : acc + st.share;
+    out.push({ startMs: start * total, endMs: end * total });
+    acc = end;
+  });
+  return out;
+}
+
+function stageAt(ms: number): StageInfo {
+  const med = currentMeditation();
+  const bounds = stageBounds();
+  let idx = med.stages.length - 1;
+  for (let i = 0; i < bounds.length; i++) {
+    if (ms < bounds[i].endMs) {
+      idx = i;
+      break;
+    }
+  }
+  const b = bounds[idx];
+  return {
+    index: idx,
+    count: med.stages.length,
+    stage: med.stages[idx],
+    startMs: b.startMs,
+    endMs: b.endMs,
+    remainingMs: Math.max(0, b.endMs - Math.max(ms, b.startMs)),
+    durationMs: Math.max(1, b.endMs - b.startMs),
   };
 }
 
@@ -152,6 +258,11 @@ function announce(text: string): void {
   if (el) el.textContent = text;
 }
 
+function announceStage(text: string): void {
+  const el = document.getElementById("med-stage-live");
+  if (el && el.textContent !== text) el.textContent = text;
+}
+
 // ---------- UI state ----------
 
 function updatePlayUi(): void {
@@ -160,15 +271,18 @@ function updatePlayUi(): void {
   btn.textContent = complete ? "Restart" : playing ? "Pause" : started ? "Resume" : "Start";
 }
 
+function durationNoteText(): string {
+  const med = currentMeditation();
+  const breath = MEDITATION_BREATHS[med.breath];
+  const cycles = totalCycles();
+  return `${sessionMinutes} minute${sessionMinutes === 1 ? "" : "s"} · ${cycles} breath${cycles === 1 ? "" : "s"} · ${breath.shortLabel} (${breath.label})`;
+}
+
 function updateDurationUi(): void {
   document.querySelectorAll<HTMLButtonElement>("[data-minutes]").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(Number(btn.dataset.minutes) === sessionMinutes));
   });
-  const cycles = totalCycles();
-  setText(
-    "med-duration-note",
-    `${sessionMinutes} minute${sessionMinutes === 1 ? "" : "s"} · ${cycles} breath${cycles === 1 ? "" : "s"} · 4 in / 2 hold / 6 out`,
-  );
+  setText("med-duration-note", durationNoteText());
 }
 
 function updateReducedNote(): void {
@@ -176,51 +290,91 @@ function updateReducedNote(): void {
   if (note) note.hidden = !reduced.matches;
 }
 
+function highlightStage(index: number): void {
+  document.querySelectorAll<HTMLElement>("#med-stage-list li[data-stage-index]").forEach((li) => {
+    li.classList.toggle("is-active", Number(li.dataset.stageIndex) === index);
+  });
+}
+
+function stageLabel(st: StageInfo): string {
+  return `Stage ${st.index + 1} of ${st.count}: ${st.stage.name}`;
+}
+
 function updateFrame(): void {
   const orb = document.getElementById("med-orb") as HTMLElement | null;
   if (!orb) return;
 
+  const med = currentMeditation();
   const totalMs = sessionMs();
   const cycles = totalCycles();
+  const cycle = Math.max(1, cycleMs());
   const fill = document.getElementById("med-progress-fill");
 
   if (complete) {
+    const lastIdx = med.stages.length - 1;
     setText("med-phase", "Complete");
     setText("med-count", "✓");
     setText("med-hint", "Session complete. Rest as long as you like. Press Restart to sit again.");
+    setText("med-stage-name", "Session complete");
+    setText("med-stage-text", "Rest as long as you like. Press Restart to sit again.");
+    setText("med-stage-remaining", `${esc(med.stages[lastIdx]?.name ?? "Return")} finished`);
+    highlightStage(lastIdx);
     orb.className = "pacer-orb is-idle";
     orb.style.setProperty("--pacer-scale", "0.74");
     if (fill) fill.style.width = "100%";
     setText("med-remaining", "0:00 left");
     setText("med-breaths", `Breath ${cycles} of ${cycles}`);
     announce("Session complete. Rest as long as you like.");
+    if (lastStageKey !== "complete") {
+      lastStageKey = "complete";
+      announceStage("Session complete. Rest as long as you like.");
+    }
     return;
   }
 
   if (!started) {
+    const stg = stageAt(0);
     setText("med-phase", "Ready");
     setText("med-count", "—");
     setText(
       "med-hint",
-      `Sit comfortably. Press Start when you are ready. About ${sessionMinutes} minute${sessionMinutes === 1 ? "" : "s"}: ${cycles} breath${cycles === 1 ? "" : "s"} at 4 in / 2 hold / 6 out. Breathe at your own pace.`,
+      `Sit comfortably. Press Start when you are ready. About ${sessionMinutes} minute${sessionMinutes === 1 ? "" : "s"}: ${cycles} breath${cycles === 1 ? "" : "s"} at ${MEDITATION_BREATHS[med.breath].shortLabel}. Breathe at your own pace.`,
     );
+    setText("med-stage-name", stageLabel(stg));
+    setText("med-stage-text", stg.stage.text);
+    setText("med-stage-remaining", `${formatClock(stg.durationMs)} in this stage`);
+    highlightStage(0);
     orb.className = "pacer-orb is-idle";
     orb.style.setProperty("--pacer-scale", "0.74");
     if (fill) fill.style.width = "0%";
     setText("med-remaining", `${formatClock(totalMs)} left`);
     setText("med-breaths", `Breath 0 of ${cycles}`);
-    announce(`Ready. Guided meditation, ${sessionMinutes} minute${sessionMinutes === 1 ? "" : "s"}. Press Start when you are ready.`);
+    announce(
+      `Ready. ${med.title}. ${sessionMinutes} minute${sessionMinutes === 1 ? "" : "s"}. Press Start when you are ready.`,
+    );
     return;
   }
 
   const info = phaseAt(elapsedMs);
   const ph = info.phase;
+  const stg = stageAt(elapsedMs);
   const remaining = Math.max(1, Math.ceil((info.durationMs - info.elapsedMs) / 1000));
   const kindClass = ph.kind === "inhale" ? "is-inhale" : ph.kind === "exhale" ? "is-exhale" : "is-hold";
 
   setText("med-phase", playing ? ph.label : "Paused");
   setText("med-count", String(remaining));
   setText("med-hint", playing ? ph.hint : "Paused. Press Resume to continue when you are ready.");
+  setText("med-stage-name", stageLabel(stg));
+  setText("med-stage-text", stg.stage.text);
+  setText("med-stage-remaining", `${formatClock(stg.remainingMs)} in this stage`);
+  highlightStage(stg.index);
+
+  const stageKey = `${med.id}:${stg.index}`;
+  if (playing && stageKey !== lastStageKey) {
+    lastStageKey = stageKey;
+    announceStage(`${stageLabel(stg)}. ${stg.stage.text}`);
+  }
+
   orb.className = `pacer-orb ${kindClass}`;
 
   if (!reduced.matches) {
@@ -234,7 +388,7 @@ function updateFrame(): void {
 
   if (fill) fill.style.width = `${Math.min(100, (elapsedMs / totalMs) * 100)}%`;
   setText("med-remaining", `${formatClock(Math.max(0, totalMs - elapsedMs))} left`);
-  const breathNo = Math.min(cycles, Math.floor(elapsedMs / CYCLE_MS) + 1);
+  const breathNo = Math.min(cycles, Math.floor(elapsedMs / cycle) + 1);
   setText("med-breaths", `Breath ${breathNo} of ${cycles}`);
   announce(playing ? ph.announce : "Paused. Press Resume to continue when you are ready.");
 }
@@ -249,6 +403,8 @@ function resetSession(): void {
   lastNow = performance.now();
   lastLive = "";
   lastAudioKey = "";
+  lastStageKey = "";
+  announceStage("");
   updatePlayUi();
   updateFrame();
 }
@@ -263,6 +419,7 @@ function toggleSession(): void {
     elapsedMs = 0;
     lastNow = performance.now();
     lastAudioKey = "";
+    lastStageKey = "";
     cueCurrentPhase();
   } else {
     playing = !playing;
@@ -281,18 +438,45 @@ function toggleSession(): void {
 function selectMinutes(minutes: number): void {
   if (!DURATION_OPTIONS.includes(minutes)) return;
   sessionMinutes = minutes;
-  updateDurationUi();
-  resetSession();
+  pendingFocus = `[data-minutes="${minutes}"]`;
+  writeUrl();
+  render();
+}
+
+function selectPractice(id: string): void {
+  if (!MEDITATION_BY_ID.has(id as MeditationId) || id === practiceId) return;
+  practiceId = id as MeditationId;
+  pendingFocus = "#med-practice";
+  writeUrl();
+  render();
 }
 
 // ---------- Render ----------
 
+function practiceOptions(): string {
+  return MEDITATIONS.map(
+    (m) => `<option value="${esc(m.id)}"${m.id === practiceId ? " selected" : ""}>${esc(m.title)} — ${esc(m.short)}</option>`,
+  ).join("");
+}
+
 function render(): void {
   const app = document.getElementById("app")!;
+  const med = currentMeditation();
+  const breath = MEDITATION_BREATHS[med.breath];
+  const honestyClass = med.honesty === "traditional-symbolic" ? "badge-traditional" : "badge-diff";
   const durationButtons = DURATION_OPTIONS.map(
-    (m) =>
-      `<button type="button" data-minutes="${m}" aria-pressed="${m === sessionMinutes}">${m} min</button>`,
+    (m) => `<button type="button" data-minutes="${m}" aria-pressed="${m === sessionMinutes}">${m} min</button>`,
   ).join("");
+  const bounds = stageBounds();
+  const stageItems = med.stages
+    .map((st, i) => {
+      const dur = bounds[i].endMs - bounds[i].startMs;
+      return `<li data-stage-index="${i}">
+        <strong>${esc(st.name)}</strong> <span class="muted small">${formatClock(dur)}</span>
+        <div class="muted small">${esc(st.text)}</div>
+      </li>`;
+    })
+    .join("");
 
   app.innerHTML = `
     <a class="skip" href="#meditation-guide">Skip to guided meditation</a>
@@ -311,26 +495,32 @@ function render(): void {
       <h1>Guided Meditation — Sit and Follow the Breath</h1>
       <p class="mission-line"><strong>Mission:</strong> ${esc(MISSION)}</p>
       <p class="muted">
-        A short seated meditation with no poses. Sit comfortably, let the breath be gentle, and follow the
-        circle, the words, or the crystal bowl chimes. The session uses a soft 4 in / 2 hold / 6 out rhythm.
-        Holds are optional and short. Breathe at your own pace.
+        ${MEDITATIONS.length} guided seated meditations with no poses. Choose a practice and a length from
+        ${DURATION_OPTIONS[0]} to ${DURATION_OPTIONS[DURATION_OPTIONS.length - 1]} minutes. Each practice has its own
+        slow breath pattern and short stage script. Sit comfortably, let the breath be gentle, and follow the
+        circle, the words, or the crystal bowl chimes. Holds are optional and short. Breathe at your own pace.
       </p>
+      ${glossaryBar(["prana", "kumbhaka", "chakra"], "Energy words on this page — open any word:")}
     </header>
 
     <section class="safety compact" role="note" aria-label="Safety notice">
-      <p><strong>Educational tool only — not medical advice.</strong> Breathe at your own pace. Breath holds are
-      optional: keep them short and gentle and never force or strain. Breathe normally and stop if you feel dizzy,
-      lightheaded, anxious, chest pressure, or short of breath. Talk to a doctor first if you are pregnant, have high
-      or low blood pressure, a heart, breathing, eye, or seizure condition, or a history of fainting or panic.
-      Fast breathing is not included.</p>
+      <p><strong>Educational tool only — not medical advice.</strong> ${esc(MEDITATION_SAFETY_NOTE)} Fast breathing is not included.</p>
     </section>
 
     <section id="meditation-guide" class="breath-layout" aria-label="Guided meditation breath timer">
       <div class="diagram-panel breath-panel">
-        <h2>Sit and follow the breath</h2>
-        <p class="muted small">No poses. Find a seat or lie down. Let the breath move softly. Follow the circle, the words, or the chimes.</p>
+        <h2>${esc(med.title)}</h2>
+        <p class="muted small">${esc(med.summary)}</p>
+        <div class="med-practice-row">
+          <label for="med-practice" class="find-label">Guided meditation</label>
+          <select id="med-practice">${practiceOptions()}</select>
+        </div>
+        <p class="muted small" id="med-practice-meta">
+          <span class="badge ${honestyClass}">${esc(MEDITATION_HONESTY_LABELS[med.honesty])}</span>
+          · ${esc(breath.name)} · ${esc(breath.shortLabel)} (${esc(breath.label)})
+        </p>
         <div class="pattern-row meditation-duration" role="group" aria-label="Session length">${durationButtons}</div>
-        <p id="med-duration-note" class="muted small pattern-note">${sessionMinutes} minute${sessionMinutes === 1 ? "" : "s"} · ${totalCycles()} breath${totalCycles() === 1 ? "" : "s"} · 4 in / 2 hold / 6 out</p>
+        <p id="med-duration-note" class="muted small pattern-note">${esc(durationNoteText())}</p>
 
         <div class="pacer-stage" aria-hidden="true">
           <div class="pacer-orb is-idle" id="med-orb"></div>
@@ -339,6 +529,13 @@ function render(): void {
             <div class="breath-count" id="med-count">—</div>
           </div>
         </div>
+
+        <div class="med-stage-card">
+          <p class="small muted" id="med-stage-name"></p>
+          <p class="small" id="med-stage-text"></p>
+          <p class="small muted" id="med-stage-remaining"></p>
+        </div>
+        <p id="med-stage-live" class="sr-only" aria-live="polite"></p>
 
         <div class="meditation-progress">
           <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="med-progress-fill"></div></div>
@@ -362,10 +559,22 @@ function render(): void {
         <p id="med-reduced" class="muted small" hidden>
           Reduced motion is on. The circle stays still; follow the words, the count, and the chimes instead.
         </p>
+
+        <h3>Stages for ${sessionMinutes} minute${sessionMinutes === 1 ? "" : "s"}</h3>
+        <ol class="med-stage-list" id="med-stage-list" aria-label="Session stages">
+          ${stageItems}
+        </ol>
       </div>
 
       <div class="explain-panel breath-side">
-        <h2>Sit and settle</h2>
+        <h2>About this practice <span class="badge ${honestyClass}">${esc(MEDITATION_HONESTY_LABELS[med.honesty])}</span></h2>
+        <p class="small">${esc(med.summary)}</p>
+        <p class="small"><strong>Honest limit:</strong> ${esc(med.contextNote)}</p>
+        <p class="small muted"><strong>Research note:</strong> ${esc(med.researchNote)}</p>
+        <p class="small muted"><strong>Safety:</strong> ${esc(med.safetyNote)}</p>
+        <p class="small muted"><strong>Breath pattern:</strong> ${esc(breath.name)} (${esc(breath.shortLabel)}, ${esc(breath.label)}). ${esc(breath.description)}</p>
+
+        <h3>Sit and settle</h3>
         <ul class="plain small">
           <li>Sit on a chair or cushion, or lie down. Let the back be easy and long.</li>
           <li>Let the shoulders, jaw, and belly soften.</li>
@@ -395,6 +604,7 @@ function render(): void {
         </ul>
 
         <p class="small">
+          <a href="/find.html">Find a practice</a> ·
           <a href="/breath.html">Breathwork visual guide</a> ·
           <a href="/practice.html">Guided practice</a> ·
           <a href="/journey.html">Energy journey</a> ·
@@ -420,6 +630,7 @@ function render(): void {
           Slow breathing is a practice aid, not a treatment or cure. The count is a guide, not a target.
           This app does not replace a teacher, doctor, or therapist.
         </p>
+        <p class="small muted">${esc(MEDITATION_NOTE)}</p>
       </div>
       <div>
         <h2>Meridians, tradition, and research</h2>
@@ -443,6 +654,10 @@ function render(): void {
   document.querySelectorAll<HTMLButtonElement>("[data-minutes]").forEach((btn) => {
     btn.addEventListener("click", () => selectMinutes(Number(btn.dataset.minutes)));
   });
+  const practiceSelect = document.getElementById("med-practice") as HTMLSelectElement | null;
+  if (practiceSelect) {
+    practiceSelect.addEventListener("change", () => selectPractice(practiceSelect.value));
+  }
 
   document.getElementById("med-toggle")!.addEventListener("click", toggleSession);
   document.getElementById("med-reset")!.addEventListener("click", resetSession);
@@ -467,33 +682,45 @@ function render(): void {
     playCue("test");
   });
 
-  reduced.addEventListener("change", () => {
-    updateReducedNote();
-    updateFrame();
-  });
+  if (!reducedBound) {
+    reducedBound = true;
+    reduced.addEventListener("change", () => {
+      updateReducedNote();
+      updateFrame();
+    });
+  }
 
   updateDurationUi();
   updateReducedNote();
   resetSession();
+  if (pendingFocus) {
+    const target = document.querySelector<HTMLElement>(pendingFocus);
+    pendingFocus = null;
+    if (target) target.focus();
+  }
   lastNow = performance.now();
-  requestAnimationFrame(function loop(now: number) {
-    const dt = Math.min(now - lastNow, 100);
-    lastNow = now;
-    if (playing && !complete) {
-      elapsedMs += dt;
-      if (elapsedMs >= sessionMs()) {
-        elapsedMs = sessionMs();
-        complete = true;
-        playing = false;
-        lastAudioKey = "complete";
-        playCue("complete");
-        updatePlayUi();
+  if (!loopStarted) {
+    loopStarted = true;
+    requestAnimationFrame(function loop(now: number) {
+      const dt = Math.min(now - lastNow, 100);
+      lastNow = now;
+      if (playing && !complete) {
+        elapsedMs += dt;
+        if (elapsedMs >= sessionMs()) {
+          elapsedMs = sessionMs();
+          complete = true;
+          playing = false;
+          lastAudioKey = "complete";
+          playCue("complete");
+          updatePlayUi();
+        }
       }
-    }
-    maybePlayPhaseCue();
-    updateFrame();
-    requestAnimationFrame(loop);
-  });
+      maybePlayPhaseCue();
+      updateFrame();
+      requestAnimationFrame(loop);
+    });
+  }
 }
 
+initGlossary();
 render();

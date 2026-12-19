@@ -1,8 +1,9 @@
 import "./styles.css";
-import { CENTERS } from "./data/centers";
 import { SLOW_BREATHING_AUTONOMIC, SLOW_BREATHING_PHYSIOLOGY } from "./data/sources";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { isSoundEnabled, playCue, setSoundEnabled, unlockAudio } from "./audio";
+import { mountBreathEnergyDiagram, setBreathEnergyDot, breathEnvelope } from "./breathEnergy";
+import { term, glossaryBar, initGlossary } from "./glossaryUI";
 
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -573,95 +574,15 @@ let lastAudioKey = "";
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // ---------- Symbolic energy diagram (synchronised with the breath) ----------
-
-const SVG_NS = "http://www.w3.org/2000/svg";
-const BASE: [number, number] = [96, 282];
-const CROWN: [number, number] = [96, 66];
-
-function svgEl(tag: string, attrs: Record<string, string | number>): SVGElement {
-  const el = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
-  return el;
-}
-
-function spinePoint(t: number): [number, number] {
-  const u = Math.max(0, Math.min(1, t));
-  return [BASE[0] + (CROWN[0] - BASE[0]) * u, BASE[1] + (CROWN[1] - BASE[1]) * u];
-}
-
-function buildEnergyDiagram(svg: SVGSVGElement): void {
-  svg.setAttribute("viewBox", "0 0 192 330");
-  svg.replaceChildren();
-
-  const g = svgEl("g", {
-    class: "body-outline",
-    fill: "none",
-    stroke: "#c7c7d4",
-    "stroke-width": 7,
-    "stroke-linecap": "round",
-    opacity: 0.95,
-  });
-  g.appendChild(svgEl("circle", { cx: 96, cy: 40, r: 22 }));
-  g.appendChild(svgEl("path", { d: "M96 62 L96 78" }));
-  g.appendChild(svgEl("path", { d: "M96 78 C72 80 66 114 70 154 C74 196 74 220 76 250 L116 250 C118 220 118 196 122 154 C126 114 120 80 96 78" }));
-  g.appendChild(svgEl("path", { d: "M72 94 L48 162" }));
-  g.appendChild(svgEl("path", { d: "M120 94 L144 162" }));
-  g.appendChild(svgEl("path", { d: "M82 250 L74 310" }));
-  g.appendChild(svgEl("path", { d: "M110 250 L118 310" }));
-  svg.appendChild(g);
-
-  // Central channel (spine line), dashed.
-  svg.appendChild(
-    svgEl("line", {
-      x1: BASE[0], y1: BASE[1], x2: CROWN[0], y2: CROWN[1],
-      stroke: "#8a86a8", "stroke-width": 2.5, "stroke-dasharray": "6 6",
-    }),
-  );
-
-  // Seven chakras along the central channel.
-  for (const c of CENTERS) {
-    const [x, y] = spinePoint(c.spineAnchor);
-    const gNode = svgEl("g", {});
-    const title = svgEl("title", {});
-    title.textContent = `${c.english} (${c.sanskrit}) — traditional / symbolic`;
-    gNode.appendChild(title);
-    gNode.appendChild(
-      svgEl("circle", {
-        cx: x, cy: y, r: 5,
-        fill: `hsl(${c.hue} 75% 55%)`,
-        stroke: "rgba(255,255,255,0.95)",
-        "stroke-width": 1.5,
-      }),
-    );
-    svg.appendChild(gNode);
-  }
-
-  // Gold dot: symbolic energy movement, paced by the breath.
-  const [x0, y0] = spinePoint(0.5);
-  svg.appendChild(
-    svgEl("circle", {
-      id: "energy-dot",
-      cx: x0, cy: y0, r: 7,
-      fill: "#ffd56b",
-      stroke: "#8a6d1a",
-      "stroke-width": 1.5,
-      "pointer-events": "none",
-      "aria-hidden": "true",
-    }),
-  );
-}
+// The body outline, seven centers, and gold dot come from src/breathEnergy.ts,
+// which is shared with the guided-practice session.
 
 function setEnergyDot(t: number): void {
-  const el = document.getElementById("energy-dot");
-  if (!el) return;
-  const [x, y] = spinePoint(t);
-  el.setAttribute("cx", x.toFixed(1));
-  el.setAttribute("cy", y.toFixed(1));
+  const svg = document.getElementById("breath-energy");
+  if (svg) setBreathEnergyDot(svg, t);
 }
 
 // ---------- Breath timing ----------
-
-const smooth = (t: number): number => t * t * (3 - 2 * t);
 
 interface PhaseInfo {
   phase: BreathPhase;
@@ -761,26 +682,11 @@ function updateFrame(): void {
   orb.className = `pacer-orb ${kindClass}`;
 
   if (!reduced.matches) {
-    const eased = smooth(info.progress);
-    let scale = 1;
-    let dotT = 0.5;
-    if (ph.kind === "inhale") {
-      scale = 0.64 + 0.36 * eased;
-      dotT = eased;
-    } else if (ph.kind === "hold-in") {
-      scale = 1;
-      dotT = 1;
-    } else if (ph.kind === "exhale") {
-      scale = 1 - 0.36 * eased;
-      dotT = 1 - eased;
-    } else {
-      scale = 0.64;
-      dotT = 0;
-    }
-    orb.style.setProperty("--pacer-scale", scale.toFixed(3));
+    const visual = breathEnvelope(ph.kind, info.progress);
+    orb.style.setProperty("--pacer-scale", visual.scale.toFixed(3));
     // Inhale: the gold dot rises along the central channel. Hold: it rests.
     // Exhale: it settles back down. Hold out: it rests at the base.
-    setEnergyDot(dotT);
+    setEnergyDot(visual.dotT);
   }
 
   announce(playing ? ph.announce : "Paused. Press Resume to continue.");
@@ -945,7 +851,7 @@ function render(): void {
       </div>
 
       <div class="explain-panel breath-side">
-        <h2>Energy and the breath <span class="badge badge-traditional">Traditional / symbolic</span></h2>
+        <h2>Energy and the breath ${term("prana")} <span class="badge badge-traditional">Traditional / symbolic</span></h2>
         <div class="breath-energy-wrap">
           <svg id="breath-energy" role="img" aria-label="Symbolic body diagram: seven chakra centers along the spine, with a gold dot that rises on the inhale, rests at the crown during a gentle hold, and settles down on the exhale. Traditional and symbolic, not anatomy."></svg>
           <p class="small">
@@ -983,6 +889,7 @@ function render(): void {
           texts describe kumbhaka (breath retention) as part of the practice. The versions here use simple
           counts and are educational only. They are not a teacher training and do not replace a qualified teacher.
         </p>
+        ${glossaryBar(["prana", "nadi", "kumbhaka", "bandha", "kundalini", "chakra"], "Energy words in this guide:")}
       </div>
       <div class="pranayama-summary">
         <div>
@@ -1019,7 +926,7 @@ function render(): void {
 
     <section id="bandhas" class="panel pranayama-panel bandhas-panel" aria-label="Bandhas guide">
       <div class="pranayama-head">
-        <h2>Bandhas — traditional locks <span class="badge badge-traditional">Traditional practice</span></h2>
+        <h2>Bandhas — traditional locks <span class="badge badge-traditional">Traditional practice</span> ${term("bandha")}</h2>
         <p>
           Bandhas are the yogic locks, from Indian Hatha traditions. They pair a gentle muscle hold with a breath
           hold. The app does not time these locks. This guide explains them so you can learn safely with a
@@ -1095,7 +1002,7 @@ function render(): void {
   `;
 
   const svg = document.getElementById("breath-energy") as unknown as SVGSVGElement;
-  buildEnergyDiagram(svg);
+  mountBreathEnergyDiagram(svg);
 
   document.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1177,4 +1084,5 @@ function render(): void {
   });
 }
 
+initGlossary();
 render();

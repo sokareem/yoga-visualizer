@@ -871,7 +871,7 @@ export const EXPANSION_POSES: PoseBase[] = [
   },
   {
     id: "garbhasana",
-    names: { english: "Fetus Pose", sanskrit: "Garbhasana" },
+    names: { english: "Fetus Pose", sanskrit: "Garbhasana (Garbha Pindasana)" },
     image: {
       src: "/poses/garbhasana.jpg",
       alt: "Photo: a person holds Fetus Pose (Garbhasana), balanced in a compact shape with arms threaded through the legs and hands near the face.",

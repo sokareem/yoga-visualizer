@@ -40,3 +40,16 @@ export const INVERSION_IOP =
   "Baskaran et al. 2006, Ophthalmology, headstand and intraocular pressure; Jasien et al. 2015, PLOS ONE, four inverted yoga poses and intraocular pressure";
 export const YOGA_ADVERSE_EVENTS =
   "Cramer, Krucoff & Dobos 2013, PLOS ONE, 'Adverse events associated with yoga: a systematic review'";
+export const MEDITATION_ADVERSE_EVENTS =
+  "Farias et al. 2020, Acta Psychiatr Scand 142(5):374-393, 'Adverse events in meditation practices and meditation-based therapies: a systematic review'";
+
+// Kemetic Yoga layer: a modern tradition (1970s) inspired by ancient Egyptian
+// temple images. Historical continuity claims are traditional and debated.
+export const KEMETIC_YOGA_TRADITION =
+  "Modern Kemetic Yoga tradition (Dr. Asar Hapi and Yirser Ra Hotep, Chicago, 1970s; Yirser Ra Hotep, 'Kemetic Yoga: Resurrection of an African Legacy', Gaia 2016; 'Kemetic Yoga Origins', YogaSkills 2022)";
+export const KEMETIC_YOGA_HISTORY =
+  "SAGE Encyclopedia of African Cultural Heritage in North America, 'Yoga, Kemetic' (2015); Wikipedia, 'Kemetic yoga' (accessed 19 December 2026; accuracy disputed); Yirser Ra Hotep, Gaia 2016";
+export const KEMETIC_YOGA_POSES =
+  "Modern Kemetic Yoga pose descriptions: Yirser Ra Hotep, 'Pose of Immortality', Yoga Chicago (2004); Gaia (2016); yogajala.com Kemetic Yoga guide; goodnet.org Kemetic Yoga overview (2021). These are modern interpretations, not ancient instructions.";
+export const KEMETIC_TRADITIONAL_CROSSMAP =
+  "Traditional / symbolic cross-map: the app's shared chakra and TCM channel layers applied to Kemetic Yoga poses for display; not classical Kemetic teaching and not measured anatomy.";

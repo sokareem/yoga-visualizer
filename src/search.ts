@@ -2,6 +2,7 @@ import type {
   AimId,
   CenterId,
   Difficulty,
+  MeditationId,
   MuscleGroupId,
   MuscleTarget,
   OrganAreaId,
@@ -10,8 +11,21 @@ import type {
   PracticeSequence,
   SequenceLevel,
   Style,
+  ThemeId,
 } from "./data/types";
 import { AIMS, AIM_BY_ID, AIM_HONESTY_LABELS, PLANNER_NOTE } from "./data/aims";
+import { THEMES, THEME_BY_ID, THEME_HONESTY_LABELS, type ThemeDef } from "./data/themes";
+import {
+  MEDITATIONS,
+  MEDITATION_BREATHS,
+  MEDITATION_DURATIONS,
+  MEDITATION_HONESTY_LABELS,
+  meditationBreathsFor,
+  meditationCycleSeconds,
+  nearestMeditationMinutes,
+  type MeditationPractice,
+} from "./data/meditations";
+import { POSES } from "./data/poses";
 import {
   MUSCLE_GROUPS,
   ORGAN_AREAS,
@@ -21,7 +35,7 @@ import {
 } from "./data/bodyTargets";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { CENTERS } from "./data/centers";
-import { STYLE_LABELS, GENTLE_KUMBHAKA_ID } from "./data/sequences";
+import { STYLE_LABELS, STYLE_ORDER, GENTLE_KUMBHAKA_ID, PRACTICE_SEQUENCES } from "./data/sequences";
 import { detectEnergyPoints } from "./energyDetection";
 
 // Find engine: keyword interpretation, facet filtering, weighted sorting, curated
@@ -54,7 +68,19 @@ export interface FindFilters {
   style: Style | "";
   level: Difficulty | "";
   sort: FindSort;
+  minutes: number; // chosen practice length in minutes; 0 = any length
 }
+
+// Practice length options on the Find page. The custom-guide planner fits the
+// plan (pose count and breaths per pose) and guided meditations to this length.
+export const PRACTICE_LENGTH_OPTIONS: { minutes: number; label: string }[] = [
+  { minutes: 0, label: "Any length" },
+  { minutes: 5, label: "About 5 minutes" },
+  { minutes: 10, label: "About 10 minutes" },
+  { minutes: 15, label: "About 15 minutes" },
+  { minutes: 20, label: "About 20 minutes" },
+  { minutes: 30, label: "About 30 minutes" },
+];
 
 export interface InterpretedQuery {
   raw: string;
@@ -66,6 +92,11 @@ export interface InterpretedQuery {
   symptoms: string[]; // health or symptom words: no custom treatment plan is made
   symbolicCenter: boolean; // query names a chakra / energy center
   centers: CenterId[]; // named energy centers found in the query
+  themes: ThemeId[]; // practice themes matched by plain or obscure words
+  themeHits: { theme: ThemeId; phrase: string }[]; // exact keyword hits
+  corrections: { from: string; to: string }[]; // close spelling matches
+  unmatchedTokens: string[]; // words with no library match
+  minutes: number | null; // length parsed from words such as "20 minutes"
   summary: string[];
 }
 
@@ -84,6 +115,16 @@ export interface SequenceMatch {
   score: number;
   reason: string;
   matchedPoseCount: number;
+  estimatedMinutes: number;
+}
+
+export interface MeditationMatch {
+  meditation: MeditationPractice;
+  score: number;
+  reasons: string[];
+  minutes: number;
+  breaths: number; // breaths in the chosen session length at the practice's pace
+  matchedThemes: ThemeId[]; // understood themes that include this practice
 }
 
 export interface CustomPlan {
@@ -93,7 +134,7 @@ export interface CustomPlan {
   level: SequenceLevel;
   summary: string;
   honesty: string;
-  mode: AimId | "targeted" | "general";
+  mode: AimId | "targeted" | "general" | "theme";
   poses: { id: string; reason: string }[];
   suggestedBreaths: number;
   breathPatternId?: string;
@@ -101,6 +142,10 @@ export interface CustomPlan {
   variant: number;
   maxVariants: number;
   notes: string[]; // planner notes shown under the guide (includes PLANNER_NOTE)
+  estimatedMinutes: number; // estimated time at the suggested breaths per pose
+  targetMinutes: number | null; // chosen or parsed practice length, if any
+  breathsPerPose: number; // same as suggestedBreaths; kept explicit for cards
+  themeIds: ThemeId[]; // themes that shaped a theme plan
 }
 
 export interface SearchResult {
@@ -111,6 +156,7 @@ export interface SearchResult {
   hasCriteria: boolean;
   poses: PoseMatch[];
   sequences: SequenceMatch[];
+  meditations: MeditationMatch[];
   plan: CustomPlan | null;
   planReason: string | null; // plain message when no custom guide was built
 }
@@ -151,7 +197,20 @@ export const EXAMPLE_QUERIES = [
   "wind down for sleep",
   "core strength",
   "hip openers",
+  "dreaming",
+  "altered consciousness",
+  "sexual health",
+  "sexual health, dreaming, altered consciousness",
 ];
+
+// Planning estimates. A plan fits a chosen length by adjusting the pose count
+// and breaths per pose. Times are plain estimates, not medical prescriptions.
+const PLAN_ENTRY_SEC = 20; // settle into each main pose
+const PLAN_CLOSER_ENTRY_SEC = 10;
+const PLAN_CYCLE_DEFAULT_SEC = 10; // about 4 in / 6 out at the pose's own cue
+const PLAN_CYCLE_KUMBHAKA_SEC = 12; // gentle hold 4 in / 2 hold / 6 out
+const PLAN_MAX_BREATHS = 14;
+const PLAN_MAX_MAINS = 10;
 
 // ---------- Text helpers ----------
 
@@ -176,7 +235,7 @@ const SYMPTOM_TERMS = [
   "disease", "disorder", "insomnia", "anxiety", "anxious", "depression",
   "depressed", "ptsd", "trauma", "migraine", "headache", "hypertension",
   "diabetes", "asthma", "glaucoma", "pregnant", "pregnancy", "surgery", "post-op",
-  "postop", "symptom", "symptoms", "diagnosis", "diagnose",
+  "postop", "symptom", "symptoms", "diagnosis", "diagnose", "health",
 ];
 
 const CENTER_PHRASES = [
@@ -266,6 +325,157 @@ const MUSCLE_ALIASES: { phrase: string; muscles: MuscleGroupId[] }[] = [
   { phrase: "arms", muscles: ["upper-arms", "forearms-wrists", "shoulders"] },
 ];
 
+// ---------- Theme index, fuzzy spelling match, and duration parsing ----------
+
+interface ThemeKeywordEntry {
+  id: ThemeId;
+  phrase: string;
+  words: string[];
+}
+
+const THEME_KEYWORDS: ThemeKeywordEntry[] = THEMES.flatMap((theme) =>
+  theme.keywords.map((keyword) => {
+    const phrase = normalizeText(keyword);
+    return { id: theme.id, phrase, words: phrase.split(" ") };
+  }),
+);
+
+// Single-word keywords that can be reached by a close spelling match.
+const THEME_SINGLE_WORDS = new Map<string, ThemeId[]>();
+for (const entry of THEME_KEYWORDS) {
+  if (entry.words.length !== 1) continue;
+  const list = THEME_SINGLE_WORDS.get(entry.phrase) ?? [];
+  if (!list.includes(entry.id)) list.push(entry.id);
+  THEME_SINGLE_WORDS.set(entry.phrase, list);
+}
+
+// Words that appear in pose names stay as free keywords when a theme also
+// uses them, so an exact pose name (for example "Half Moon Pose" or "Seated
+// Twist") still ranks first.
+const POSE_NAME_WORDS = new Set<string>();
+for (const p of POSES) {
+  for (const w of normalizeText(`${p.names.english} ${p.names.sanskrit}`).split(" ")) {
+    if (w.length >= 2) POSE_NAME_WORDS.add(w);
+  }
+}
+
+// Vocabulary for close spelling matches (common typos in obscure queries).
+const FUZZY_VOCAB = new Set<string>();
+const addVocab = (phrase: string) => {
+  for (const w of normalizeText(phrase).split(" ")) if (w.length >= 3) FUZZY_VOCAB.add(w);
+};
+for (const t of THEMES) {
+  addVocab(t.label);
+  addVocab(t.short);
+  addVocab(t.description);
+  for (const k of t.keywords) addVocab(k);
+  for (const a of t.aims) {
+    const def = AIM_BY_ID.get(a);
+    if (def) {
+      addVocab(def.label);
+      addVocab(def.short);
+    }
+  }
+}
+for (const m of MEDITATIONS) {
+  addVocab(m.title);
+  addVocab(m.short);
+  addVocab(m.summary);
+  for (const s of m.stages) addVocab(s.name);
+}
+for (const a of AIMS) {
+  addVocab(a.label);
+  addVocab(a.short);
+  for (const k of a.keywords) addVocab(k);
+}
+for (const p of POSES) {
+  addVocab(p.names.english);
+  addVocab(p.names.sanskrit);
+  for (const s of p.styles) addVocab(s);
+}
+for (const m of MUSCLE_GROUPS) {
+  addVocab(m.label);
+  for (const k of m.keywords) addVocab(k);
+}
+for (const o of ORGAN_AREAS) {
+  addVocab(o.label);
+  addVocab(o.short);
+  for (const k of o.keywords) addVocab(k);
+}
+for (const c of CENTERS) {
+  addVocab(c.english);
+  addVocab(c.sanskrit);
+}
+for (const s of PRACTICE_SEQUENCES) addVocab(s.title);
+for (const t of SYMPTOM_TERMS) addVocab(t);
+// Add common -ing forms so a dropped final letter (for example "dreamin")
+// still finds its word.
+const BASE_VOCAB = new Set(FUZZY_VOCAB);
+for (const w of [...FUZZY_VOCAB]) {
+  if (w.length < 4) continue;
+  FUZZY_VOCAB.add(w.endsWith("e") ? `${w.slice(0, -1)}ing` : `${w}ing`);
+}
+
+function hasDirectVocabMatch(token: string): boolean {
+  if (FUZZY_VOCAB.has(token)) return true;
+  const ts = stemWord(token);
+  for (const w of FUZZY_VOCAB) {
+    if (stemWord(w) === ts) return true;
+  }
+  return false;
+}
+
+function editDistance(a: string, b: string): number {
+  const m = a.length;
+  const n = b.length;
+  if (Math.abs(m - n) > 2) return 3;
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+// One or two edits for longer words. Returns the closest vocabulary word.
+function fuzzyCorrectToken(token: string): string | null {
+  if (token.length < 5) return null;
+  const max = token.length >= 8 ? 2 : 1;
+  let best: { word: string; d: number; priority: number } | null = null;
+  for (const w of FUZZY_VOCAB) {
+    if (Math.abs(w.length - token.length) > max) continue;
+    const d = editDistance(token, w);
+    // Prefer a real theme keyword or health word, then a base vocabulary
+    // word, then a generated -ing form. This picks "meditation" over
+    // "meditating" for "meditatin".
+    const priority = THEME_SINGLE_WORDS.has(w) || SYMPTOM_TERMS.includes(w) ? 0 : BASE_VOCAB.has(w) ? 1 : 2;
+    if (
+      d > 0 &&
+      d <= max &&
+      (!best ||
+        d < best.d ||
+        (d === best.d && (priority < best.priority || (priority === best.priority && w < best.word))))
+    ) {
+      best = { word: w, d, priority };
+    }
+  }
+  return best ? best.word : null;
+}
+
+// Parses lengths such as "20 minutes", "20 min", "20-minute", or "half an hour".
+function parseDurationMinutes(text: string): { minutes: number; words: string[] } | null {
+  const m = text.match(/\b(\d{1,2})\s*(min|mins|minute|minutes)\b/);
+  if (m) {
+    const n = Number(m[1]);
+    if (Number.isFinite(n) && n >= 1 && n <= 60) return { minutes: n, words: [m[1], m[2]] };
+  }
+  if (/\bhalf an hour\b/.test(text)) return { minutes: 30, words: ["half", "an", "hour"] };
+  return null;
+}
+
 export function interpretQuery(rawQuery: string): InterpretedQuery {
   const raw = rawQuery.trim();
   const text = normalizeText(raw);
@@ -277,6 +487,8 @@ export function interpretQuery(rawQuery: string): InterpretedQuery {
   let symptoms: string[] = [];
   let symbolicCenter = false;
   const centers: CenterId[] = [];
+  let minutes: number | null = null;
+  const themeRaw: { theme: ThemeId; phrase: string; weight: number }[] = [];
 
   const consumePhrase = (entry: KeywordEntry<unknown>) => {
     for (const w of entry.words) consumed.add(w);
@@ -286,6 +498,13 @@ export function interpretQuery(rawQuery: string): InterpretedQuery {
     symbolicCenter = CENTER_PHRASES.some((p) => hasPhrase(text, p));
     symptoms = SYMPTOM_TERMS.filter((t) => hasPhrase(text, t));
     for (const s of symptoms) consumed.add(s);
+
+    const duration = parseDurationMinutes(text);
+    if (duration) {
+      minutes = duration.minutes;
+      consumed.add(String(duration.minutes));
+      for (const w of duration.words) consumed.add(w);
+    }
 
     // For "heart chakra" or "energy centers", keep the center words as free
     // keywords and do not turn them into muscle or organ filters.
@@ -305,6 +524,17 @@ export function interpretQuery(rawQuery: string): InterpretedQuery {
       }
     }
 
+    // An exact pose name (for example "Yogic Sleep Pose" or "Seated Twist")
+    // skips keyword facets, so words inside the name ("sleep") do not filter
+    // the pose out. Themes still enrich the results.
+    const textNoPose = text.replace(/\bpose\b/g, " ").replace(/\s+/g, " ").trim();
+    const exactPoseQuery = POSES.some((p) => {
+      const en = normalizeText(p.names.english);
+      const enNoPose = en.replace(/\bpose\b/g, " ").replace(/\s+/g, " ").trim();
+      return en === text || (textNoPose.length > 0 && enNoPose === textNoPose);
+    });
+
+    if (!exactPoseQuery) {
     for (const entry of AIM_KEYWORDS) {
       if (hasPhrase(aimText, entry.phrase)) {
         consumePhrase(entry);
@@ -341,6 +571,15 @@ export function interpretQuery(rawQuery: string): InterpretedQuery {
         for (const w of alias.phrase.split(" ")) consumed.add(w);
       }
     }
+    }
+
+    // Theme keywords: plain and obscure words (dreaming, altered consciousness,
+    // grief, sexual health, and more) expand to poses, meditations, and guides.
+    for (const entry of THEME_KEYWORDS) {
+      if (!entry.phrase || !hasPhrase(text, entry.phrase)) continue;
+      themeRaw.push({ theme: entry.id, phrase: entry.phrase, weight: entry.words.length + entry.phrase.length * 0.05 });
+      for (const w of entry.words) if (!POSE_NAME_WORDS.has(w)) consumed.add(w);
+    }
   }
 
   const aimOrder = new Map(AIMS.map((a, i) => [a.id, i]));
@@ -348,9 +587,57 @@ export function interpretQuery(rawQuery: string): InterpretedQuery {
     .sort((a, b) => b[1] - a[1] || (aimOrder.get(a[0]) ?? 0) - (aimOrder.get(b[0]) ?? 0))
     .map(([id]) => id);
 
-  const freeTokens = unique(
+  // Free keywords left after aims, themes, duration, and health words.
+  const initialTokens = unique(
     tokens.filter((t) => t.length >= 2 && !STOPWORDS.has(t) && !consumed.has(t) && !symptoms.includes(t)),
   );
+  const corrections: { from: string; to: string }[] = [];
+  const unmatchedTokens: string[] = [];
+  const freeTokens: string[] = [];
+  const themeExtra: { theme: ThemeId; phrase: string; weight: number }[] = [];
+  for (const token of initialTokens) {
+    let fixed: string | null = null;
+    if (token.length >= 5) {
+      const candidate = fuzzyCorrectToken(token);
+      if (candidate) {
+        const candidateIsSymptom = SYMPTOM_TERMS.some(
+          (t) => hasPhrase(candidate, t) || stemWord(t) === stemWord(candidate),
+        );
+        // Correct a typo when there is no direct vocabulary match, or when the
+        // closest word is a health word (for example "headach" -> "headache",
+        // even when "headaches" is in the vocabulary).
+        if (!hasDirectVocabMatch(token) || candidateIsSymptom) fixed = candidate;
+      }
+    }
+    if (fixed) {
+      const word = fixed;
+      corrections.push({ from: token, to: word });
+      // A corrected health or symptom word keeps the safety rule: no plan.
+      const fixedSymptoms = SYMPTOM_TERMS.filter((t) => hasPhrase(word, t) || stemWord(t) === stemWord(word));
+      for (const sym of fixedSymptoms) if (!symptoms.includes(sym)) symptoms.push(sym);
+      // A corrected theme word can still open a theme (for example
+      // "anxety" -> "anxiety"), but a symptom word never becomes a free
+      // keyword and never builds a custom plan.
+      for (const tid of THEME_SINGLE_WORDS.get(word) ?? []) themeExtra.push({ theme: tid, phrase: word, weight: 1.2 });
+      if (!fixedSymptoms.length && !freeTokens.includes(word)) freeTokens.push(word);
+      continue;
+    }
+    if (token.length >= 5 && !hasDirectVocabMatch(token)) unmatchedTokens.push(token);
+    if (!freeTokens.includes(token)) freeTokens.push(token);
+  }
+
+  const themeWeight = new Map<ThemeId, number>();
+  const themeHits: { theme: ThemeId; phrase: string }[] = [];
+  for (const m of [...themeRaw, ...themeExtra]) {
+    themeWeight.set(m.theme, (themeWeight.get(m.theme) ?? 0) + m.weight);
+    if (!themeHits.some((h) => h.theme === m.theme && h.phrase === m.phrase)) {
+      themeHits.push({ theme: m.theme, phrase: m.phrase });
+    }
+  }
+  const themeOrder = new Map(THEMES.map((t, i) => [t.id, i]));
+  const themes = [...themeWeight.entries()]
+    .sort((a, b) => b[1] - a[1] || (themeOrder.get(a[0]) ?? 0) - (themeOrder.get(b[0]) ?? 0))
+    .map(([id]) => id);
 
   const summary: string[] = [];
   for (const a of aims) summary.push(`Aim: ${AIM_BY_ID.get(a)?.label ?? a}`);
@@ -363,10 +650,33 @@ export function interpretQuery(rawQuery: string): InterpretedQuery {
         : "Energy center / chakra search (traditional / symbolic)",
     );
   }
+  for (const tid of themes) {
+    const t = THEME_BY_ID.get(tid);
+    if (t) summary.push(`Theme: ${t.label} (${THEME_HONESTY_LABELS[t.honesty]})`);
+  }
+  if (minutes) summary.push(`Practice length: about ${minutes} min (from your words)`);
   if (freeTokens.length) summary.push(`Keywords: ${freeTokens.join(", ")}`);
+  for (const c of corrections) summary.push(`Close match: ${c.from} → ${c.to}`);
+  if (unmatchedTokens.length) summary.push(`No library match for: ${unmatchedTokens.join(", ")}`);
   if (symptoms.length) summary.push(`Health or symptom word: ${symptoms.join(", ")} (no treatment plan)`);
 
-  return { raw, tokens, freeTokens, aims, muscles, organs, symptoms, symbolicCenter, centers, summary };
+  return {
+    raw,
+    tokens,
+    freeTokens,
+    aims,
+    muscles,
+    organs,
+    symptoms,
+    symbolicCenter,
+    centers,
+    themes,
+    themeHits,
+    corrections,
+    unmatchedTokens,
+    minutes,
+    summary,
+  };
 }
 
 // ---------- Pose index + scoring ----------
@@ -525,6 +835,24 @@ export function poseAimFit(pose: Pose, aim: AimId): number {
   return 1 - i / (pool.length * 2);
 }
 
+// Theme fit for a pose: poses listed in the theme pool carry a boost and a
+// plain reason. Other poses get no theme boost, so theme-only searches stay
+// focused on the theme's own shapes.
+function themePoseBoost(pose: Pose, themeIds: ThemeId[]): { score: number; reasons: string[] } {
+  let score = 0;
+  const reasons: string[] = [];
+  for (const tid of themeIds) {
+    const t = THEME_BY_ID.get(tid);
+    if (!t) continue;
+    const idx = t.posePool.indexOf(pose.id);
+    if (idx < 0) continue;
+    score += Math.max(4, 12 - idx * 0.6);
+    if (t.centers?.some((c) => pose.energyCenters.some((ec) => ec.center === c))) score += 2;
+    reasons.push(`Theme: ${t.short} (${THEME_HONESTY_LABELS[t.honesty]})`);
+  }
+  return { score, reasons };
+}
+
 function activeFacets(filters: FindFilters, interpreted: InterpretedQuery) {
   return {
     muscles: unique([...filters.muscles, ...interpreted.muscles]),
@@ -578,6 +906,22 @@ function sequenceFacetLabels(muscles: MuscleGroupId[], organs: OrganAreaId[]): s
   return parts.join(", ");
 }
 
+export function sequenceEstimatedMinutes(sequence: PracticeSequence, poses: Pose[]): number {
+  const byId = new Map(poses.map((p) => [p.id, p]));
+  const overrideSeconds = sequence.breathPattern
+    ? sequence.breathPattern.phases.reduce((sum, p) => sum + p.seconds, 0)
+    : 0;
+  let seconds = 0;
+  for (const id of sequence.poses) {
+    const pose = byId.get(id);
+    if (!pose) continue;
+    const cycle = overrideSeconds || pose.breathCue.inhaleSeconds + pose.breathCue.exhaleSeconds || 10;
+    const sides = pose.sides === 2 ? 2 : 1;
+    seconds += sides * sequence.suggestedBreaths * cycle + 15;
+  }
+  return Math.max(1, Math.round(seconds / 60));
+}
+
 export function matchCuratedSequences(
   sequences: PracticeSequence[],
   poseMatches: PoseMatch[],
@@ -586,9 +930,14 @@ export function matchCuratedSequences(
   activeMuscles: MuscleGroupId[],
   activeOrgans: OrganAreaId[],
   activeAims: AimId[],
+  allPoses: Pose[],
+  effectiveMinutes: number,
 ): SequenceMatch[] {
   const matchedIds = new Set(poseMatches.filter((m) => m.score > 0).map((m) => m.pose.id));
   const tokens = interpreted.freeTokens;
+  const themeDefs = interpreted.themes
+    .map((t) => THEME_BY_ID.get(t))
+    .filter((t): t is ThemeDef => Boolean(t));
   const out: SequenceMatch[] = [];
 
   for (const sequence of sequences) {
@@ -612,6 +961,14 @@ export function matchCuratedSequences(
       score += 10;
       reasons.push(`Style: ${STYLE_LABELS[sequence.style]}`);
     }
+    const themeReasons: string[] = [];
+    for (const t of themeDefs) {
+      if (t.sequenceIds?.includes(sequence.id)) {
+        score += 10;
+        themeReasons.push(t.short);
+      }
+    }
+    if (themeReasons.length) reasons.push(`Fits theme: ${themeReasons.join(", ")}`);
 
     const seqText = normalizeText(
       `${sequence.title} ${sequence.summary} ${STYLE_LABELS[sequence.style]} ${seqAims
@@ -653,12 +1010,22 @@ export function matchCuratedSequences(
       reasons.push(`${matchedPoseCount} poses match your keywords`);
     }
 
+    const estimatedMinutes = sequenceEstimatedMinutes(sequence, allPoses);
+    if (effectiveMinutes > 0) {
+      const dist = Math.abs(estimatedMinutes - effectiveMinutes);
+      score += Math.max(0, 8 - dist * 1.5);
+      if (dist <= Math.max(3, Math.round(effectiveMinutes * 0.25))) {
+        reasons.push(`About ${estimatedMinutes} min, near your chosen ${effectiveMinutes} min`);
+      }
+    }
+
     if (score > 0 && reasons.length > 0) {
       out.push({
         sequence,
         score,
         reason: reasons.join(" · "),
         matchedPoseCount,
+        estimatedMinutes,
       });
     }
   }
@@ -666,6 +1033,120 @@ export function matchCuratedSequences(
   return out
     .sort((a, b) => b.score - a.score || a.sequence.title.localeCompare(b.sequence.title))
     .slice(0, 3);
+}
+
+function meditationText(m: MeditationPractice): string {
+  return normalizeText(
+    `${m.title} ${m.short} ${m.summary} ${MEDITATION_BREATHS[m.breath].name} ${m.stages
+      .map((s) => s.name)
+      .join(" ")}`,
+  );
+}
+
+// Guided meditation practices that fit the query, themes, aims, and chosen
+// length. Each match reports the breath count for the chosen session length.
+export function matchMeditations(
+  interpreted: InterpretedQuery,
+  filters: FindFilters,
+  activeAims: AimId[],
+  activeMuscles: MuscleGroupId[],
+  activeOrgans: OrganAreaId[],
+  effectiveMinutes: number,
+): MeditationMatch[] {
+  const hasQuery = interpreted.raw.trim().length > 0;
+  const hasContent =
+    interpreted.freeTokens.length > 0 ||
+    interpreted.themes.length > 0 ||
+    interpreted.corrections.length > 0;
+  // A query that only gives a length (for example "20 minutes") browses all
+  // guided meditations for that length.
+  const onlyLength =
+    effectiveMinutes > 0 && !hasContent && activeAims.length === 0 && activeMuscles.length === 0 && activeOrgans.length === 0;
+  if (
+    !hasQuery &&
+    activeAims.length === 0 &&
+    activeMuscles.length === 0 &&
+    activeOrgans.length === 0 &&
+    effectiveMinutes === 0 &&
+    !filters.style
+  ) {
+    return [];
+  }
+  const targetMinutes = effectiveMinutes > 0 ? nearestMeditationMinutes(effectiveMinutes) : null;
+  const out: MeditationMatch[] = [];
+
+  for (const m of MEDITATIONS) {
+    let score = 0;
+    const reasons: string[] = [];
+    const themeHits = interpreted.themes.filter((t) => m.themes.includes(t));
+    if (themeHits.length) {
+      score += 12 * themeHits.length;
+      reasons.push(`Fits theme: ${themeHits.map((t) => THEME_BY_ID.get(t)?.short ?? t).join(", ")}`);
+      const contextThemes = themeHits
+        .map((t) => THEME_BY_ID.get(t))
+        .filter((t): t is ThemeDef => Boolean(t) && t!.honesty === "context-only");
+      if (contextThemes.length) {
+        reasons.push(
+          `Context only theme: ${contextThemes.map((t) => t.short).join(", ")} (no altered-state claim)`,
+        );
+      }
+    }
+    const aimHits = activeAims.filter((a) => m.aims.includes(a));
+    if (aimHits.length) {
+      score += 10 * aimHits.length;
+      reasons.push(`Fits aim: ${aimHits.map((a) => AIM_BY_ID.get(a)?.short ?? a).join(", ")}`);
+    }
+    const text = meditationText(m);
+    const tokenHits = interpreted.freeTokens.filter(
+      (t) => t.length >= 3 && !POSE_NAME_WORDS.has(t) && matchesToken(text, t),
+    );
+    if (tokenHits.length) {
+      score += 4 * tokenHits.length;
+      reasons.push(`Mentions: ${tokenHits.join(", ")}`);
+    }
+    if (filters.style && m.themes.some((t) => THEME_BY_ID.get(t)?.styles?.includes(filters.style as Style))) {
+      score += 3;
+      reasons.push(`Fits ${STYLE_LABELS[filters.style]} themes`);
+    }
+    if (onlyLength) {
+      score += 2 + Math.max(0, 4 - Math.abs((targetMinutes ?? m.defaultMinutes) - m.defaultMinutes) * 0.4);
+      reasons.push(
+        targetMinutes === effectiveMinutes
+          ? `Guided meditations for a ${targetMinutes} min session`
+          : `Guided meditations: nearest offered length ${targetMinutes} min to your ${effectiveMinutes} min`,
+      );
+    }
+    if (targetMinutes !== null && !onlyLength) {
+      const breaths = meditationBreathsFor(m.id, targetMinutes);
+      const shortLabel = MEDITATION_BREATHS[m.breath].shortLabel;
+      reasons.push(
+        targetMinutes === effectiveMinutes
+          ? `Chosen length: ${targetMinutes} min (${breaths} breaths at ${shortLabel})`
+          : `Chosen length: ${effectiveMinutes} min → nearest offered length ${targetMinutes} min (${breaths} breaths at ${shortLabel})`,
+      );
+    }
+    if (score > 0 && reasons.length > 0) {
+      const minutes = targetMinutes ?? m.defaultMinutes;
+      out.push({
+        meditation: m,
+        score,
+        reasons,
+        minutes,
+        breaths: meditationBreathsFor(m.id, minutes),
+        matchedThemes: themeHits,
+      });
+    }
+  }
+
+  // Six cards cover every linked meditation when a query matches several themes;
+  // a length-only query browses all guided meditations.
+  return out
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        a.meditation.title.localeCompare(b.meditation.title),
+    )
+    .slice(0, onlyLength ? MEDITATIONS.length : 6);
 }
 
 export function searchLibrary(
@@ -680,6 +1161,7 @@ export function searchLibrary(
     interpreted,
   );
   const activeCenters = interpreted.centers;
+  const effectiveMinutes = filters.minutes > 0 ? filters.minutes : interpreted.minutes ?? 0;
   const hasCriteria =
     interpreted.raw.length > 0 ||
     activeMuscles.length > 0 ||
@@ -687,9 +1169,15 @@ export function searchLibrary(
     activeAims.length > 0 ||
     activeCenters.length > 0 ||
     interpreted.symbolicCenter ||
+    interpreted.themes.length > 0 ||
+    interpreted.corrections.length > 0 ||
+    filters.minutes > 0 ||
     filters.style !== "" ||
     filters.level !== "";
 
+  const queryPhrase = normalizeText(interpreted.freeTokens.join(" "));
+  const queryStyle = queryStyleFor(interpreted, poses);
+  const styleConstraint: Style | "" = filters.style || queryStyle || "";
   const matches: PoseMatch[] = [];
   for (const pose of poses) {
     // Facet filters: AND across facet types, OR inside a facet.
@@ -703,7 +1191,7 @@ export function searchLibrary(
     if (activeAims.length && aimFits.length === 0) continue;
     const centerHits = pose.energyCenters.filter((ec) => activeCenters.includes(ec.center));
     if (activeCenters.length && centerHits.length === 0) continue;
-    if (filters.style && !pose.styles.includes(filters.style)) continue;
+    if (styleConstraint && !pose.styles.includes(styleConstraint)) continue;
     if (filters.level) {
       const max = filters.level === "beginner" ? 0 : filters.level === "intermediate" ? 1 : 2;
       if (POSE_LEVEL_RANK[pose.difficulty] > max) continue;
@@ -713,6 +1201,20 @@ export function searchLibrary(
     let score = ts.score;
     const labels: string[] = [...ts.labels];
     const reasons: string[] = [];
+    const themeBoost = themePoseBoost(pose, interpreted.themes);
+    score += themeBoost.score;
+    for (const r of themeBoost.reasons) {
+      if (!reasons.includes(r)) reasons.push(r);
+      if (!labels.includes(r)) labels.push(r);
+    }
+    // An exact pose name (with or without the word "pose") ranks above theme
+    // matches, so "Half Moon Pose" or "Seated Forward Fold" finds itself first.
+    const poseName = normalizeText(pose.names.english);
+    const poseNameNoPose = poseName.replace(/\bpose\b/g, " ").replace(/\s+/g, " ").trim();
+    if (queryPhrase && (poseName === queryPhrase || poseNameNoPose === queryPhrase)) {
+      score += 20;
+      labels.push("Exact pose name");
+    }
 
     for (const m of muscleHits) {
       const def = MUSCLE_GROUP_BY_ID.get(m.group);
@@ -763,6 +1265,8 @@ export function searchLibrary(
     activeCenters.length > 0;
   const wordSearchOnly =
     interpreted.freeTokens.length > 0 ||
+    interpreted.themes.length > 0 ||
+    interpreted.corrections.length > 0 ||
     (interpreted.symbolicCenter && activeCenters.length === 0) ||
     (interpreted.symptoms.length > 0 && !facetActive);
   const visibleMatches =
@@ -778,11 +1282,18 @@ export function searchLibrary(
         activeMuscles,
         activeOrgans,
         activeAims,
+        poses,
+        effectiveMinutes,
       )
+    : [];
+  const meditationMatches = hasCriteria
+    ? matchMeditations(interpreted, filters, activeAims, activeMuscles, activeOrgans, effectiveMinutes)
     : [];
 
   const plan =
-    hasCriteria && interpreted.symptoms.length === 0
+    hasCriteria &&
+    interpreted.symptoms.length === 0 &&
+    !(interpreted.symbolicCenter && interpreted.centers.length === 0)
       ? planCustomSequence(poses, filters, interpreted, variant)
       : null;
 
@@ -791,7 +1302,7 @@ export function searchLibrary(
     const facetActiveHere = activeAims.length > 0 || activeMuscles.length > 0 || activeOrgans.length > 0;
     if (interpreted.symptoms.length > 0) {
       planReason =
-        "This search includes a health or symptom word, so the app does not build a custom guide. It gives no treatment plan, diagnosis, or cure. Talk to a doctor or qualified teacher about symptoms. You can still browse the matching poses and gentle pre-curated guides below.";
+        "This search includes a health or symptom word, so the app does not build a custom guide. It gives no treatment plan, diagnosis, or cure. Talk to a doctor or qualified teacher about symptoms. You can still browse the matching themes, guided meditations, gentle pre-curated guides, and poses below.";
     } else if (interpreted.symbolicCenter && interpreted.centers.length === 0) {
       planReason =
         "Chakras and energy centers are traditional / symbolic labels, not measured anatomy. Name a center (for example \"heart chakra\"), or pick an aim or body target to build a custom guide. You can also start a pre-curated Tantra or Kundalini guide below.";
@@ -827,6 +1338,7 @@ export function searchLibrary(
     hasCriteria,
     poses: sortedMatches,
     sequences: sequenceMatches,
+    meditations: meditationMatches,
     plan,
     planReason,
   };
@@ -854,7 +1366,7 @@ export function buildPracticeUrl(plan: {
   style: Style;
   suggestedBreaths: number;
   breathPatternId?: string;
-  poses: { id: string }[];
+  poses: { id: string; reason?: string }[];
 }): string {
   const params = new URLSearchParams();
   params.set("plan", plan.poses.map((p) => p.id).join(","));
@@ -862,7 +1374,64 @@ export function buildPracticeUrl(plan: {
   params.set("style", plan.style);
   params.set("breaths", String(plan.suggestedBreaths));
   if (plan.breathPatternId) params.set("pattern", plan.breathPatternId);
+  // Carry the planner's reason for each pose so the practice slide can show
+  // "Why this pose?" beside the pose. Reasons are plain text, validated and
+  // escaped on the practice page; nothing is executed.
+  for (const p of plan.poses) {
+    const reason = (p.reason ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, 220);
+    if (reason) params.append("why", `${p.id}=${reason}`);
+  }
   return `/practice.html?${params.toString()}`;
+}
+
+// ---------- Duration fit ----------
+
+export function estimatePlanSeconds(mains: number, breaths: number, cycleSec: number, hasCloser: boolean): number {
+  const mainSeconds = mains * (breaths * cycleSec + PLAN_ENTRY_SEC);
+  const closerSeconds = hasCloser ? breaths * cycleSec + PLAN_CLOSER_ENTRY_SEC : 0;
+  return mainSeconds + closerSeconds;
+}
+
+interface DurationFit {
+  mains: number;
+  breaths: number;
+  seconds: number;
+}
+
+// Picks the pose count and breaths per pose that come closest to the chosen
+// length. Time fit comes first; a breath count near the aim's own pace breaks
+// ties, then a longer plan. Estimates are plain guides, not prescriptions.
+export function fitPlanDuration(
+  targetMinutes: number,
+  availableMains: number,
+  baseBreaths: number,
+  cycleSec: number,
+  hasCloser: boolean,
+): DurationFit {
+  const targetSec = Math.max(30, targetMinutes * 60);
+  const maxMains = Math.min(PLAN_MAX_MAINS, Math.max(1, availableMains));
+  let best: (DurationFit & { score: number }) | null = null;
+  for (let n = 1; n <= maxMains; n++) {
+    for (let b = 2; b <= PLAN_MAX_BREATHS; b++) {
+      const seconds = estimatePlanSeconds(n, b, cycleSec, hasCloser);
+      const score = Math.abs(seconds - targetSec) + Math.abs(b - baseBreaths) * 3;
+      if (!best || score < best.score || (score === best.score && n > best.mains)) {
+        best = { mains: n, breaths: b, seconds, score };
+      }
+    }
+  }
+  return { mains: best?.mains ?? 1, breaths: best?.breaths ?? baseBreaths, seconds: best?.seconds ?? 0 };
+}
+
+// A style named in the words of a free-text query (for example "kemetic")
+// constrains pose cards, custom-guide pools, and the guide style, but only
+// when at least one pose carries that style tag (Kundalini and Tantra do not).
+function queryStyleFor(interpreted: InterpretedQuery, poses: Pose[]): Style | null {
+  for (const t of interpreted.freeTokens) {
+    const style = STYLE_ORDER.find((s) => s === t || STYLE_LABELS[s].toLowerCase() === t);
+    if (style && poses.some((p) => p.styles.includes(style))) return style;
+  }
+  return null;
 }
 
 export function planCustomSequence(
@@ -876,6 +1445,11 @@ export function planCustomSequence(
   const activeOrgans = unique([...filters.organs, ...interpreted.organs]);
   const activeAims = unique([...filters.aims, ...interpreted.aims]);
   const activeCenters = interpreted.centers;
+  const themeDefs = interpreted.themes
+    .map((t) => THEME_BY_ID.get(t))
+    .filter((t): t is ThemeDef => Boolean(t));
+  const effectiveMinutes = filters.minutes > 0 ? filters.minutes : interpreted.minutes ?? 0;
+
   if (
     !query &&
     activeMuscles.length === 0 &&
@@ -885,10 +1459,17 @@ export function planCustomSequence(
   ) {
     return null;
   }
+  // Generic "chakras" / "energy centers" searches stay guide-only.
+  if (interpreted.symbolicCenter && activeCenters.length === 0) return null;
 
   const poseById = new Map(poses.map((p) => [p.id, p]));
   const ceiling = filters.level === "advanced" ? 2 : filters.level === "beginner" ? 0 : 1;
-  const allowed = (p: Pose) => POSE_LEVEL_RANK[p.difficulty] <= ceiling;
+  const queryStyle = queryStyleFor(interpreted, poses);
+  // A style filter and a different style word cannot both be satisfied.
+  if (filters.style && queryStyle && queryStyle !== filters.style) return null;
+  const constraintStyle: Style | null = filters.style || queryStyle || null;
+  const allowed = (p: Pose) =>
+    POSE_LEVEL_RANK[p.difficulty] <= ceiling && (!constraintStyle || p.styles.includes(constraintStyle));
 
   const muscleHitsFor = (pose: Pose): MuscleTarget[] =>
     pose.bodyTargets.muscles.filter((m) => activeMuscles.includes(m.group));
@@ -916,8 +1497,48 @@ export function planCustomSequence(
 
   const primaryAim: AimId | null = activeAims[0] ?? null;
   const isTargeted = primaryAim === null && hasTargets;
-  const mode: CustomPlan["mode"] = primaryAim ?? (isTargeted ? "targeted" : "general");
+  // A theme plan uses every theme the query matched, so a multi-theme query
+  // draws poses from all of them instead of only the first theme.
+  const themePlanDefs: ThemeDef[] = primaryAim === null && !hasTargets ? themeDefs : [];
+  const themeDef: ThemeDef | null = themePlanDefs[0] ?? null;
+  const aimDef = primaryAim ? AIM_BY_ID.get(primaryAim) ?? null : null;
+  const themeAimDef = themeDef ? AIM_BY_ID.get(themeDef.aims[0]) ?? null : null;
+
+  // Words with no aim, theme, or body target (for example only a length or
+  // only unknown words) do not get a filler guide.
+  if (!primaryAim && !hasTargets && !themeDef && interpreted.freeTokens.length === 0) return null;
+
+  const mode: CustomPlan["mode"] = primaryAim ?? (themeDef ? "theme" : isTargeted ? "targeted" : "general");
+  const breathPatternId =
+    (aimDef && TRADITIONAL_AIMS.includes(aimDef.id)) ||
+    (themeDef ? themeDef.aims.some((a) => TRADITIONAL_AIMS.includes(a)) : false)
+      ? GENTLE_KUMBHAKA_ID
+      : undefined;
+  const cycleSec = breathPatternId ? PLAN_CYCLE_KUMBHAKA_SEC : PLAN_CYCLE_DEFAULT_SEC;
+  const baseBreaths = aimDef ? AIM_BREATHS[aimDef.id] : themeAimDef ? AIM_BREATHS[themeAimDef.id] : 4;
+  const themeStyle: Style =
+    constraintStyle ||
+    (themeDef
+      ? themeDef.styles?.[0] || (themeAimDef ? AIM_PLAN_STYLE[themeAimDef.id] : "hatha")
+      : "hatha");
+  if (constraintStyle) {
+    planNotes.push(
+      filters.style
+        ? `Style filter: this guide uses only ${STYLE_LABELS[constraintStyle]} poses.`
+        : `Style word: this guide uses only ${STYLE_LABELS[constraintStyle]} poses.`,
+    );
+  }
+
   const selected: Pose[] = [];
+  let fit: DurationFit | null = null;
+  const chooseMains = (mainsRaw: Pose[], closer: Pose | null): { list: Pose[]; breaths: number } => {
+    const defaultMains = Math.max(1, MAX_PLAN_POSES - (closer ? 1 : 0));
+    if (effectiveMinutes > 0) {
+      fit = fitPlanDuration(effectiveMinutes, mainsRaw.length, baseBreaths, cycleSec, Boolean(closer));
+      return { list: mainsRaw.slice(0, Math.min(fit.mains, mainsRaw.length)), breaths: fit.breaths };
+    }
+    return { list: mainsRaw.slice(0, Math.min(defaultMains, mainsRaw.length)), breaths: baseBreaths };
+  };
 
   if (primaryAim) {
     // Pool is the union of active aim pools, in aim priority order.
@@ -956,8 +1577,45 @@ export function planCustomSequence(
       const r = variant % rest.length;
       mains = [...head, ...rest.slice(r), ...rest.slice(0, r)];
     }
-    const mainCount = Math.max(1, MAX_PLAN_POSES - (closer ? 1 : 0));
-    selected.push(...mains.slice(0, mainCount));
+    const chosen = chooseMains(mains, closer);
+    selected.push(...chosen.list);
+    if (closer) selected.push(closer);
+  } else if (themeDef) {
+    // Theme plan: interleave each matched theme's pose pool, then related aim
+    // pools, so every matched theme contributes poses to the plan.
+    const poolIds: string[] = [];
+    const addRoundRobin = (lists: string[][]): void => {
+      const max = Math.max(0, ...lists.map((l) => l.length));
+      for (let i = 0; i < max; i++) {
+        for (const list of lists) {
+          const id = list[i];
+          if (id && !poolIds.includes(id)) poolIds.push(id);
+        }
+      }
+    };
+    addRoundRobin(themePlanDefs.map((td) => td.posePool));
+    addRoundRobin(themePlanDefs.map((td) => td.aims.flatMap((aim) => AIM_POOLS[aim])));
+    const fullPool = poolIds
+      .map((id) => poseById.get(id))
+      .filter((p): p is Pose => Boolean(p) && allowed(p as Pose));
+    if (fullPool.length === 0) return null;
+    const mainsRaw = fullPool.filter((p) => !REST_CLOSERS.has(p.id) && (!hasTargets || fitsTargets(p)));
+    if (mainsRaw.length === 0) return null;
+    let closer: Pose | null =
+      fullPool.find((p) => p.id === "savasana") ?? fullPool.find((p) => REST_CLOSERS.has(p.id)) ?? null;
+    if (!closer) {
+      const rest = poseById.get("savasana");
+      if (rest && allowed(rest)) closer = rest;
+    }
+    let mains = mainsRaw;
+    if (variant > 0 && mainsRaw.length > 4) {
+      const head = mainsRaw.slice(0, 2);
+      const rest = mainsRaw.slice(2);
+      const r = variant % rest.length;
+      mains = [...head, ...rest.slice(r), ...rest.slice(0, r)];
+    }
+    const chosen = chooseMains(mains, closer);
+    selected.push(...chosen.list);
     if (closer) selected.push(closer);
   } else {
     // Targeted or free-text plan: start from every pose at or below the ceiling.
@@ -1002,15 +1660,14 @@ export function planCustomSequence(
 
     const restPoses = ordered.filter((p) => REST_CLOSERS.has(p.id));
     const mains = ordered.filter((p) => !REST_CLOSERS.has(p.id));
-    const closer = restPoses[0] ?? poseById.get("savasana") ?? null;
-    const mainCount = Math.max(1, MAX_PLAN_POSES - (closer ? 1 : 0));
-    const chosen = mains.slice(0, mainCount);
-
+    const closer = restPoses[0] ?? (constraintStyle ? null : poseById.get("savasana") ?? null);
+    if (mains.length === 0) return null;
+    const chosen = chooseMains(mains, closer);
     // Put familiar prep shapes first when they are present.
-    const prep = PREP_FIRST.map((id) => chosen.find((p) => p.id === id)).filter(
+    const prep = PREP_FIRST.map((id) => chosen.list.find((p) => p.id === id)).filter(
       (p): p is Pose => Boolean(p),
     );
-    const others = chosen.filter((p) => !prep.includes(p));
+    const others = chosen.list.filter((p) => !prep.includes(p));
     selected.push(...prep, ...others);
     if (closer && !selected.some((p) => p.id === closer.id)) selected.push(closer);
   }
@@ -1022,7 +1679,7 @@ export function planCustomSequence(
     seen.add(p.id);
     return true;
   });
-  if (finalPoses.length < 2) {
+  if (finalPoses.length < 2 && !constraintStyle) {
     for (const id of ["balasana", "savasana"]) {
       const extra = poseById.get(id);
       if (extra && !seen.has(id)) {
@@ -1034,11 +1691,18 @@ export function planCustomSequence(
   }
   if (finalPoses.length < 2) return null;
 
-  const aimDef = primaryAim ? AIM_BY_ID.get(primaryAim) ?? null : null;
-  const traditional = primaryAim ? TRADITIONAL_AIMS.includes(primaryAim) : false;
-  const breathPatternId = traditional ? GENTLE_KUMBHAKA_ID : undefined;
-  const style: Style = aimDef ? AIM_PLAN_STYLE[aimDef.id] : filters.style || "hatha";
-  const suggestedBreaths = aimDef ? AIM_BREATHS[aimDef.id] : 4;
+  const fitBreaths = (fit as DurationFit | null)?.breaths;
+  const suggestedBreaths = fitBreaths ?? baseBreaths;
+  const traditional = Boolean(breathPatternId);
+  const style: Style =
+    constraintStyle || (primaryAim ? (aimDef ? AIM_PLAN_STYLE[aimDef.id] : "hatha") : themeStyle);
+
+  // Estimate the practice length from the final pose list and pace.
+  const mainPoseCount = finalPoses.filter((p) => !REST_CLOSERS.has(p.id)).length;
+  const closerCount = finalPoses.length - mainPoseCount;
+  let estimatedSeconds = estimatePlanSeconds(mainPoseCount, suggestedBreaths, cycleSec, closerCount > 0);
+  if (closerCount > 1) estimatedSeconds += (closerCount - 1) * (suggestedBreaths * cycleSec + PLAN_CLOSER_ENTRY_SEC);
+  const estimatedMinutes = Math.max(1, Math.round(estimatedSeconds / 60));
 
   const centerFacetSummary = activeCenters
     .map((c) => `${CENTER_BY_ID.get(c)?.english ?? c} center`)
@@ -1051,6 +1715,10 @@ export function planCustomSequence(
     .join(", ");
   let title: string;
   if (aimDef) title = `Custom guide — ${aimDef.short}`;
+  else if (themeDef)
+    title = `Custom guide — ${
+      themePlanDefs.length > 1 ? themePlanDefs.map((t) => t.short).join(" + ") : themeDef.short
+    }`;
   else if (isTargeted) title = `Custom guide — ${facetSummary || "Body targets"}`;
   else title = `Custom guide — ${query || "General practice"}`;
   title = clampTitle(title);
@@ -1064,6 +1732,22 @@ export function planCustomSequence(
       `Slow-breathing research is shown beside the traditional framing.`;
   } else if (aimDef) {
     summary = `A rule-based custom plan built from this library: ${aimDef.label}. ${aimDef.description}`;
+  } else if (themeDef) {
+    if (themePlanDefs.length > 1) {
+      summary =
+        `A rule-based custom plan built from this library for ${themePlanDefs.length} matched themes: ` +
+        themePlanDefs.map((t) => `"${t.label}" (${THEME_HONESTY_LABELS[t.honesty]})`).join("; ") +
+        ". " +
+        themePlanDefs.map((t) => t.description).join(" ") +
+        " " +
+        themePlanDefs.map((t) => `${t.short}: ${t.contextNote}`).join(" ") +
+        (breathPatternId ? " It uses a gentle short hold after the inhale (4 in / 2 hold / 6 out), which is optional." : " It uses slow, easy breathing.");
+    } else {
+      summary =
+        `A rule-based custom plan built from this library for the theme "${themeDef.label}" (${THEME_HONESTY_LABELS[themeDef.honesty]}). ` +
+        `${themeDef.description} ${themeDef.contextNote}` +
+        (breathPatternId ? " It uses a gentle short hold after the inhale (4 in / 2 hold / 6 out), which is optional." : " It uses slow, easy breathing.");
+    }
   } else if (isTargeted) {
     summary =
       `A rule-based custom plan built from this library that matches ${facetSummary}. ` +
@@ -1077,11 +1761,17 @@ export function planCustomSequence(
 
   const honesty = aimDef
     ? AIM_HONESTY_LABELS[aimDef.honesty]
-    : activeCenters.length > 0
-      ? "Traditional / symbolic"
-      : isTargeted
-        ? "Modern anatomy labels"
-        : "Rule-based plan";
+    : themeDef
+      ? themePlanDefs.some((t) => t.honesty === "context-only")
+        ? THEME_HONESTY_LABELS["context-only"]
+        : themePlanDefs.length > 1
+          ? "Theme-based plan (labels in summary)"
+          : THEME_HONESTY_LABELS[themeDef.honesty]
+      : activeCenters.length > 0
+        ? "Traditional / symbolic"
+        : isTargeted
+          ? "Modern anatomy labels"
+          : "Rule-based plan";
 
   const planPoses = finalPoses.map((pose, index) => {
     const parts: string[] = [];
@@ -1103,13 +1793,35 @@ export function planCustomSequence(
         `Traditional / symbolic energy center: ${ch.map((c) => CENTER_BY_ID.get(c)?.english ?? c).join(", ")} (not measured anatomy).`,
       );
     }
+    const benefit = (pose.benefits[0] ?? "").replace(/\.$/, "");
     if (aimDef) {
-      parts.push(`${aimDef.short} practice${traditional ? " (traditional / symbolic framing)" : ""}.`);
+      if (parts.length === 0 && benefit) {
+        // Aim-only plans: give the pose's own benefit as the specific reason.
+        parts.push(`${aimDef.short} practice: ${benefit.charAt(0).toLowerCase()}${benefit.slice(1)}.`);
+      } else {
+        parts.push(`${aimDef.short} practice${traditional ? " (traditional / symbolic framing)" : ""}.`);
+      }
+    } else if (themeDef) {
+      if (themePlanDefs.length > 1) {
+        // A multi-theme plan names every matched theme on each pose reason.
+        parts.push(
+          `Fits themes: ${themePlanDefs
+            .map((t) => `${t.short} (${THEME_HONESTY_LABELS[t.honesty]})`)
+            .join(", ")}.`,
+        );
+        if (parts.length === 1 && benefit) {
+          parts.push(`${benefit.charAt(0).toUpperCase()}${benefit.slice(1)}.`);
+        }
+      } else if (parts.length === 0 && benefit) {
+        parts.push(`${themeDef.short} theme practice: ${benefit.charAt(0).toLowerCase()}${benefit.slice(1)}.`);
+      } else {
+        parts.push(`Fits theme: ${themeDef.short} (${THEME_HONESTY_LABELS[themeDef.honesty]}).`);
+      }
     }
     if (index === finalPoses.length - 1 && REST_CLOSERS.has(pose.id)) {
       parts.push("Closing rest shape.");
     }
-    if (parts.length === 0) parts.push(pose.benefits[0]);
+    if (parts.length === 0) parts.push(pose.benefits[0] ?? "");
     return { id: pose.id, reason: parts.join(" ") };
   });
 
@@ -1122,6 +1834,21 @@ export function planCustomSequence(
   if (activeCenters.length > 0) {
     notes.push(
       "Energy centers (chakras) are traditional / symbolic labels, not measured anatomy. The planner only matches poses that list this center; it makes no claim that a pose opens, balances, or heals a chakra.",
+    );
+  }
+  if (themeDef) {
+    for (const td of themePlanDefs) {
+      notes.push(
+        `${td.label}: ${td.contextNote}${td === themeDef ? ` Research note: ${td.researchNote}` : ""}`,
+      );
+    }
+  }
+  if (effectiveMinutes > 0) {
+    const pace = breathPatternId ? "the gentle hold (4 in / 2 hold / 6 out)" : "about 4 in / 6 out at the pose's own cue";
+    const far = Math.abs(estimatedMinutes - effectiveMinutes) > Math.max(2, effectiveMinutes * 0.15);
+    notes.push(
+      `Fitted to your chosen length: about ${estimatedMinutes} min at ${suggestedBreaths} slow breaths per pose (${mainPoseCount} main pose${mainPoseCount === 1 ? "" : "s"}${closerCount > 0 ? " plus closing rest" : ""}). The estimate assumes ${pace} plus about 20 s to settle into each pose. Move at your own pace.` +
+        (far ? " This is the closest fit the library can make for that length within the gentle breath limits." : ""),
     );
   }
   if (ceiling < 2) {
@@ -1151,5 +1878,9 @@ export function planCustomSequence(
     variant,
     maxVariants: 3,
     notes,
+    estimatedMinutes,
+    targetMinutes: effectiveMinutes > 0 ? effectiveMinutes : null,
+    breathsPerPose: suggestedBreaths,
+    themeIds: themePlanDefs.map((t) => t.id),
   };
 }

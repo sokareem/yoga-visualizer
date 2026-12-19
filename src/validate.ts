@@ -6,11 +6,29 @@ import { BREATH_PATTERNS } from "./data/breathPatterns";
 import { PRACTICE_SEQUENCES } from "./data/sequences";
 import { AIMS } from "./data/aims";
 import { MUSCLE_GROUPS, ORGAN_AREAS } from "./data/bodyTargets";
-import { validatePoses, validateSequences } from "./validation";
+import { PRACTICE_VIEWS } from "./data/accessViews";
+import { GLOSSARY_TERMS } from "./data/glossary";
+import { THEMES } from "./data/themes";
+import { MEDITATIONS } from "./data/meditations";
+import {
+  validateAccessViews,
+  validateGlossary,
+  validateMeditations,
+  validatePoses,
+  validateSequences,
+  validateThemes,
+} from "./validation";
 import { ACTIVE_THRESHOLD, detectEnergyPoints } from "./energyDetection";
 import { AIM_POOLS } from "./search";
 
-const errors = [...validatePoses(POSES, CENTERS, BREATH_PATTERNS), ...validateSequences(POSES, PRACTICE_SEQUENCES)];
+const errors = [
+  ...validatePoses(POSES, CENTERS, BREATH_PATTERNS),
+  ...validateSequences(POSES, PRACTICE_SEQUENCES),
+  ...validateAccessViews(POSES),
+  ...validateGlossary(),
+  ...validateMeditations(MEDITATIONS, THEMES),
+  ...validateThemes(POSES, PRACTICE_SEQUENCES, MEDITATIONS, THEMES),
+];
 
 // Check that every image file actually exists under public/.
 for (const pose of POSES) {
@@ -48,5 +66,5 @@ const breakdown = Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(", ")
 const activeTotal = POSES.reduce((sum, p) => sum + detectEnergyPoints(p).active.length, 0);
 const activeAvg = (activeTotal / POSES.length).toFixed(1);
 console.log(
-  `OK: ${POSES.length} poses (${breakdown}), ${CENTERS.length} centers, ${BREATH_PATTERNS.length} breath patterns, ${PRACTICE_SEQUENCES.length} practice sequences, ${AIMS.length} aims, ${MUSCLE_GROUPS.length} muscle groups, ${ORGAN_AREAS.length} organ areas, ${activeAvg} active points per pose on average (symbolic threshold ${ACTIVE_THRESHOLD}).`,
+  `OK: ${POSES.length} poses (${breakdown}), ${CENTERS.length} centers, ${BREATH_PATTERNS.length} breath patterns, ${PRACTICE_SEQUENCES.length} practice sequences, ${AIMS.length} aims, ${MUSCLE_GROUPS.length} muscle groups, ${ORGAN_AREAS.length} organ areas, ${PRACTICE_VIEWS.length} practice views, ${GLOSSARY_TERMS.length} glossary terms, ${THEMES.length} themes, ${MEDITATIONS.length} guided meditations, ${activeAvg} active points per pose on average (symbolic threshold ${ACTIVE_THRESHOLD}).`,
 );

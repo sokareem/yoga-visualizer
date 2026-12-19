@@ -1,0 +1,1322 @@
+{
+  "license": "CC-BY-4.0",
+  "note": "Themes are keyword rules, not AI. A theme expands your words only into practices in this library. It does not diagnose or treat any condition. Where a theme touches health, sex, grief, or altered states, the plain limit is shown beside the practices. Themes are practice categories, not diagnoses or treatment indications. Energy-center links are traditional / symbolic.",
+  "honestyLabels": {
+    "modern": "Modern technique",
+    "mixed": "Traditional + modern practice",
+    "traditional-symbolic": "Traditional / symbolic",
+    "context-only": "Context only"
+  },
+  "themes": [
+    {
+      "id": "sleep-dreams",
+      "label": "Sleep, dreams, and deep rest",
+      "short": "Sleep and dreams",
+      "description": "Gentle supine and seated shapes, a long-exhale breath, and short guided rests for the end of the day. The theme covers sleep, bedtime wind-down, dreaming, and the traditional practice of yoga nidra.",
+      "honesty": "mixed",
+      "keywords": [
+        "dreaming",
+        "dream",
+        "dreams",
+        "dream yoga",
+        "lucid dreaming",
+        "lucid dream",
+        "sleep",
+        "bedtime",
+        "before bed",
+        "sleep prep",
+        "night",
+        "nighttime",
+        "yoga nidra",
+        "nidra",
+        "nsdr",
+        "deep rest",
+        "deep relaxation",
+        "restful",
+        "winding down",
+        "dreamless",
+        "insomnia",
+        "cant sleep",
+        "trouble sleeping",
+        "sleeping",
+        "sleepless",
+        "nightmare",
+        "nightmares"
+      ],
+      "aims": [
+        "sleep",
+        "calm"
+      ],
+      "centers": [
+        "ajna",
+        "sahasrara"
+      ],
+      "styles": [
+        "restorative",
+        "yin",
+        "hatha"
+      ],
+      "posePool": [
+        "supta-baddha-konasana",
+        "balasana",
+        "supta-matsyendrasana",
+        "jathara-parivartanasana",
+        "viparita-karani",
+        "savasana",
+        "makarasana",
+        "supta-padangusthasana",
+        "anantasana",
+        "baddha-konasana",
+        "janu-sirsasana",
+        "paschimottanasana"
+      ],
+      "sequenceIds": [
+        "wind-down-for-rest",
+        "restorative-reset",
+        "yin-quiet-hold",
+        "tantra-seated-centering"
+      ],
+      "meditationIds": [
+        "long-exhale-wind-down",
+        "guided-rest",
+        "settle-breath"
+      ],
+      "contextNote": "Dream and sleep themes come from traditional yoga nidra and restorative practice. This app does not treat insomnia or any sleep disorder. These practices are general relaxation aids. If sleep problems persist, talk to a doctor.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. A systematic review found adverse events in about 8% of participants across 83 meditation studies, most often anxiety, depression, or cognitive changes. Gentle practice and good support matter."
+    },
+    {
+      "id": "altered-states",
+      "label": "Altered states of consciousness",
+      "short": "Meditation and awareness",
+      "description": "A careful entry point to trance, absorption, and mystical experience. Traditions describe many states of consciousness; this app offers only gentle seated breath and attention practices. It makes no claim that any practice here produces an altered state.",
+      "honesty": "context-only",
+      "keywords": [
+        "altered consciousness",
+        "altered state",
+        "altered states",
+        "altered",
+        "consciousness",
+        "awareness",
+        "trance",
+        "hypnotic",
+        "self hypnosis",
+        "psychedelic",
+        "entheogen",
+        "ego dissolution",
+        "ego death",
+        "nondual",
+        "non dual",
+        "transcendence",
+        "transcendent",
+        "expanded awareness",
+        "mystical experience",
+        "spiritual experience",
+        "visions",
+        "samadhi",
+        "dhyana",
+        "absorption",
+        "lucid",
+        "daydream",
+        "daydreaming",
+        "out of body",
+        "astral"
+      ],
+      "aims": [
+        "calm"
+      ],
+      "centers": [
+        "ajna",
+        "sahasrara"
+      ],
+      "styles": [
+        "hatha",
+        "restorative"
+      ],
+      "posePool": [
+        "sukhasana",
+        "siddhasana",
+        "svastikasana",
+        "muktasana",
+        "balasana",
+        "savasana",
+        "viparita-karani",
+        "makarasana",
+        "padmasana"
+      ],
+      "sequenceIds": [
+        "kundalini-gentle-breath-flow",
+        "tantra-seated-centering",
+        "subtle-body-light-body",
+        "tantra-subtle-body-hatha"
+      ],
+      "meditationIds": [
+        "third-eye-focus",
+        "guided-rest",
+        "stillness-intention",
+        "settle-breath"
+      ],
+      "contextNote": "Altered states, trance, and mystical experiences are reported in many traditions, but this app makes no claim that any pose or breath can produce them. It gives no instructions for fasting, sleep deprivation, intense breathwork, or psychoactive substances. If you feel spaced out or overwhelmed, stop, open your eyes, and ground yourself in the room.",
+      "researchNote": "A systematic review found adverse events in about 8% of participants across 83 meditation studies, most often anxiety, depression, or cognitive changes. Gentle practice and good support matter. Chakras, nadis, and kundalini are traditional / symbolic maps, not measured anatomy. Current evidence does not show them as discrete anatomical structures."
+    },
+    {
+      "id": "pelvic-sacral",
+      "label": "Hips, pelvis, and sacral center (non-medical)",
+      "short": "Hips, pelvis, and sacral center",
+      "description": "Gentle hip openers, pelvic-floor awareness, and seated breath with traditional root and sacral center themes. The practice is non-sexual. It is offered as gentle movement and symbolic attention only.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "sexual health",
+        "sexual",
+        "sexuality",
+        "sex",
+        "intimacy",
+        "libido",
+        "reproductive",
+        "pelvic health",
+        "pelvic floor",
+        "pelvic",
+        "pelvis",
+        "sacral",
+        "svadhisthana",
+        "sacrum",
+        "hips",
+        "hip tension",
+        "womb",
+        "menstrual",
+        "menstruation",
+        "menopause",
+        "fertility",
+        "sexual wellness"
+      ],
+      "aims": [
+        "flexibility",
+        "calm"
+      ],
+      "centers": [
+        "svadhisthana",
+        "muladhara"
+      ],
+      "styles": [
+        "hatha",
+        "restorative",
+        "yin"
+      ],
+      "posePool": [
+        "baddha-konasana",
+        "supta-baddha-konasana",
+        "upavistha-konasana",
+        "gomukhasana",
+        "janu-sirsasana",
+        "malasana",
+        "mandukasana",
+        "anantasana",
+        "supta-padangusthasana",
+        "jathara-parivartanasana",
+        "supta-matsyendrasana",
+        "siddhasana",
+        "viparita-karani",
+        "savasana"
+      ],
+      "sequenceIds": [
+        "hips-and-legs",
+        "yin-quiet-hold",
+        "restorative-reset",
+        "hatha-slow-open"
+      ],
+      "meditationIds": [
+        "root-sacral-grounding",
+        "settle-breath"
+      ],
+      "gentleMeditationId": "root-sacral-grounding",
+      "contextNote": "This practice is non-sexual. Sacral and root center themes are traditional / symbolic, not anatomy. The app gives no medical or sexual-health diagnosis, treatment, or advice. If you have pelvic pain, bleeding, prolapse, or another concern, talk to a doctor or pelvic health clinician.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. The app makes no claim about sexual function, hormones, fertility, or pelvic-floor treatment."
+    },
+    {
+      "id": "grounding-safety",
+      "label": "Grounding and feeling steady",
+      "short": "Grounding and steadiness",
+      "description": "Simple shapes, long exhales, and short seated breaths that help attention come back to the body and the room.",
+      "honesty": "mixed",
+      "keywords": [
+        "grounding",
+        "ground",
+        "grounded",
+        "earthing",
+        "safety",
+        "safe",
+        "secure",
+        "security",
+        "steadiness",
+        "steady",
+        "stability",
+        "stable",
+        "support",
+        "supported",
+        "calm down",
+        "soothe",
+        "soothing",
+        "self soothe",
+        "panic",
+        "anxious",
+        "anxiety",
+        "worry",
+        "worried",
+        "nervous",
+        "nervousness",
+        "overthinking",
+        "racing thoughts",
+        "scattered",
+        "spacey",
+        "dissociated",
+        "dissociation",
+        "freeze"
+      ],
+      "aims": [
+        "calm",
+        "sleep"
+      ],
+      "centers": [
+        "muladhara"
+      ],
+      "styles": [
+        "restorative",
+        "hatha",
+        "yin"
+      ],
+      "posePool": [
+        "tadasana",
+        "sukhasana",
+        "siddhasana",
+        "balasana",
+        "savasana",
+        "makarasana",
+        "viparita-karani",
+        "supta-baddha-konasana",
+        "baddha-konasana",
+        "vajrasana",
+        "virasana",
+        "supta-matsyendrasana"
+      ],
+      "sequenceIds": [
+        "restorative-reset",
+        "wind-down-for-rest",
+        "hatha-slow-open",
+        "cool-down-and-recover"
+      ],
+      "meditationIds": [
+        "settle-breath",
+        "root-sacral-grounding",
+        "long-exhale-wind-down"
+      ],
+      "contextNote": "Grounding practices are general calming and attention aids. This is not a treatment for anxiety, panic, dissociation, or trauma. If you feel overwhelmed or unsafe, stop, open your eyes, and contact a qualified professional or someone you trust.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. A systematic review found adverse events in about 8% of participants across 83 meditation studies, most often anxiety, depression, or cognitive changes. Gentle practice and good support matter."
+    },
+    {
+      "id": "stress-release",
+      "label": "Stress, tension, and letting go",
+      "short": "Stress and letting go",
+      "description": "Gentle folds, supported rests, and long exhales for days that feel full. Slow breathing research is shown beside the practice.",
+      "honesty": "mixed",
+      "keywords": [
+        "stress",
+        "stressed",
+        "stressful",
+        "overwhelm",
+        "overwhelmed",
+        "burnout",
+        "burnt out",
+        "tension",
+        "tense",
+        "muscle tension",
+        "relax",
+        "relaxation",
+        "unwind",
+        "decompress",
+        "let go",
+        "letting go",
+        "release",
+        "loosen",
+        "chill",
+        "chill out"
+      ],
+      "aims": [
+        "calm",
+        "cool-down",
+        "desk-reset"
+      ],
+      "centers": [
+        "anahata",
+        "manipura"
+      ],
+      "styles": [
+        "restorative",
+        "yin",
+        "hatha"
+      ],
+      "posePool": [
+        "balasana",
+        "marjaryasana-bitilasana",
+        "uttanasana",
+        "janu-sirsasana",
+        "paschimottanasana",
+        "baddha-konasana",
+        "supta-baddha-konasana",
+        "supta-matsyendrasana",
+        "jathara-parivartanasana",
+        "viparita-karani",
+        "setu-bandhasana",
+        "savasana",
+        "makarasana",
+        "ardha-matsyendrasana"
+      ],
+      "sequenceIds": [
+        "restorative-reset",
+        "wind-down-for-rest",
+        "cool-down-and-recover",
+        "desk-reset"
+      ],
+      "meditationIds": [
+        "long-exhale-wind-down",
+        "settle-breath",
+        "heart-center-gratitude",
+        "guided-rest"
+      ],
+      "contextNote": "Stress and relaxation practices are general wellness aids, not treatment for anxiety or stress-related disorders. Slow-breathing research is shown beside the traditional framing.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. A systematic review found adverse events in about 8% of participants across 83 meditation studies, most often anxiety, depression, or cognitive changes. Gentle practice and good support matter."
+    },
+    {
+      "id": "grief-loss",
+      "label": "Grief, loss, and consolation",
+      "short": "Grief and loss",
+      "description": "Soft supported shapes and a gentle heart-centered breath for grief, loss, and heartache. There is no demand to feel better quickly.",
+      "honesty": "mixed",
+      "keywords": [
+        "grief",
+        "grieving",
+        "bereaved",
+        "bereavement",
+        "loss",
+        "mourning",
+        "mourn",
+        "sad",
+        "sadness",
+        "sorrow",
+        "heartbreak",
+        "broken heart",
+        "missing someone",
+        "consolation",
+        "comfort",
+        "widowed",
+        "heartache"
+      ],
+      "aims": [
+        "calm"
+      ],
+      "centers": [
+        "anahata"
+      ],
+      "styles": [
+        "restorative",
+        "hatha",
+        "yin"
+      ],
+      "posePool": [
+        "balasana",
+        "supta-baddha-konasana",
+        "baddha-konasana",
+        "janu-sirsasana",
+        "paschimottanasana",
+        "supta-matsyendrasana",
+        "savasana",
+        "makarasana",
+        "setu-bandhasana",
+        "viparita-karani",
+        "sukhasana"
+      ],
+      "sequenceIds": [
+        "restorative-reset",
+        "wind-down-for-rest",
+        "hatha-slow-open"
+      ],
+      "meditationIds": [
+        "heart-center-gratitude",
+        "settle-breath",
+        "guided-rest"
+      ],
+      "contextNote": "Grief is not a problem to fix. These are gentle movement and breathing aids for a hard time, not grief therapy or medical care. If grief feels too heavy to carry alone, reach out to a doctor, counselor, or someone you trust.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. A systematic review found adverse events in about 8% of participants across 83 meditation studies, most often anxiety, depression, or cognitive changes. Gentle practice and good support matter."
+    },
+    {
+      "id": "anger-fire",
+      "label": "Anger, frustration, and fire",
+      "short": "Anger and frustration",
+      "description": "Strong, grounding shapes and long exhales to meet anger and frustration. Traditional Wood and Fire links are symbolic.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "anger",
+        "angry",
+        "rage",
+        "furious",
+        "frustration",
+        "frustrated",
+        "irritability",
+        "irritable",
+        "resentment",
+        "temper",
+        "mad",
+        "annoyed",
+        "anger release",
+        "fieriness"
+      ],
+      "aims": [
+        "calm",
+        "strength"
+      ],
+      "centers": [
+        "manipura",
+        "anahata"
+      ],
+      "styles": [
+        "hatha",
+        "vinyasa"
+      ],
+      "posePool": [
+        "marjaryasana-bitilasana",
+        "utkatasana",
+        "virabhadrasana-ii",
+        "trikonasana",
+        "parsvottanasana",
+        "bhujangasana",
+        "dhanurasana",
+        "navasana",
+        "malasana",
+        "uttanasana",
+        "balasana",
+        "savasana"
+      ],
+      "sequenceIds": [
+        "surya-namaskar-basics",
+        "vinyasa-strength-flow",
+        "strong-core-and-balance",
+        "cool-down-and-recover"
+      ],
+      "meditationIds": [
+        "long-exhale-wind-down",
+        "settle-breath",
+        "heart-center-gratitude"
+      ],
+      "contextNote": "In TCM and yogic tradition, anger is linked with Wood/Liver and the Fire center. These are symbolic maps, not measured findings. Strong movement can stir feelings. This is not anger-management therapy; seek professional support if anger harms you or others.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. The app makes no claim that poses or breath release anger from an organ."
+    },
+    {
+      "id": "heart-courage",
+      "label": "Heart, courage, and self-worth",
+      "short": "Heart and courage",
+      "description": "Chest-opening shapes, heart-centered breath, and gratitude for courage, self-worth, kindness, and forgiveness.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "courage",
+        "courageous",
+        "brave",
+        "bravery",
+        "confidence",
+        "confident",
+        "self confidence",
+        "self worth",
+        "worth",
+        "self esteem",
+        "self love",
+        "compassion",
+        "self compassion",
+        "loving kindness",
+        "metta",
+        "kindness",
+        "love",
+        "heart",
+        "heart opening",
+        "heart opener",
+        "anahata",
+        "forgiveness",
+        "forgive",
+        "trust",
+        "vulnerability",
+        "boundaries",
+        "boundary"
+      ],
+      "aims": [
+        "calm",
+        "flexibility"
+      ],
+      "centers": [
+        "anahata"
+      ],
+      "styles": [
+        "hatha",
+        "restorative"
+      ],
+      "posePool": [
+        "bhujangasana",
+        "ustrasana",
+        "setu-bandhasana",
+        "dhanurasana",
+        "matsyasana",
+        "supta-baddha-konasana",
+        "baddha-konasana",
+        "gomukhasana",
+        "anjaneyasana",
+        "virabhadrasana-i",
+        "virabhadrasana-ii",
+        "trikonasana",
+        "savasana"
+      ],
+      "sequenceIds": [
+        "hatha-foundations",
+        "hatha-slow-open",
+        "restorative-reset",
+        "vinyasa-basics"
+      ],
+      "meditationIds": [
+        "heart-center-gratitude",
+        "settle-breath"
+      ],
+      "contextNote": "Heart-center themes are traditional / symbolic. The app makes no claim that a pose releases emotions stored in the body or heals the heart. Chest-opening poses can strain the back or shoulders; move gently.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. There is no good evidence that specific emotions are stored in specific muscles or released by poses."
+    },
+    {
+      "id": "focus-clarity",
+      "label": "Focus, attention, and clarity",
+      "short": "Focus and clarity",
+      "description": "Steady standing shapes, seated attention, and one-point breath practice for study, work, and a clear mind.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "focus",
+        "focused",
+        "concentration",
+        "concentrate",
+        "clarity",
+        "clear mind",
+        "clarity of mind",
+        "attention",
+        "attentive",
+        "distract",
+        "distracted",
+        "distraction",
+        "memory",
+        "study",
+        "studying",
+        "exam",
+        "deep work",
+        "productivity",
+        "dharana",
+        "one pointed",
+        "one pointedness",
+        "steady mind",
+        "scattered mind"
+      ],
+      "aims": [
+        "calm",
+        "desk-reset",
+        "balance"
+      ],
+      "centers": [
+        "ajna"
+      ],
+      "styles": [
+        "hatha",
+        "tantra"
+      ],
+      "posePool": [
+        "tadasana",
+        "vrksasana",
+        "garudasana",
+        "sukhasana",
+        "siddhasana",
+        "svastikasana",
+        "dandasana",
+        "navasana",
+        "utkatasana",
+        "adho-mukha-svanasana",
+        "balasana",
+        "savasana"
+      ],
+      "sequenceIds": [
+        "hatha-balance-strength",
+        "desk-reset",
+        "tantra-seated-centering",
+        "hatha-foundations"
+      ],
+      "meditationIds": [
+        "third-eye-focus",
+        "settle-breath",
+        "morning-wake",
+        "throat-expression"
+      ],
+      "contextNote": "Dharana (concentration) is a traditional practice. Third Eye and chakra themes are symbolic. The app makes no claim to diagnose or treat attention problems. Meditation safety evidence shows some people can feel anxious or spaced out; stop if that happens.",
+      "researchNote": "A systematic review found adverse events in about 8% of participants across 83 meditation studies, most often anxiety, depression, or cognitive changes. Gentle practice and good support matter. Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited."
+    },
+    {
+      "id": "creativity-expression",
+      "label": "Creativity, voice, and expression",
+      "short": "Creativity and expression",
+      "description": "Throat and chest shapes, a soft exhale, and gentle humming for voice, writing, art, and self-expression.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "creativity",
+        "creative",
+        "expression",
+        "express",
+        "self expression",
+        "voice",
+        "speaking",
+        "public speaking",
+        "communication",
+        "communicate",
+        "throat",
+        "vishuddha",
+        "writing",
+        "writer",
+        "writers block",
+        "artist",
+        "art",
+        "singing",
+        "chant",
+        "chanting",
+        "mantra",
+        "music",
+        "dance",
+        "performance",
+        "stage fright"
+      ],
+      "aims": [
+        "calm"
+      ],
+      "centers": [
+        "vishuddha"
+      ],
+      "styles": [
+        "hatha",
+        "restorative"
+      ],
+      "posePool": [
+        "simhasana",
+        "matsyasana",
+        "ustrasana",
+        "bhujangasana",
+        "setu-bandhasana",
+        "supta-baddha-konasana",
+        "baddha-konasana",
+        "sukhasana",
+        "siddhasana",
+        "tadasana",
+        "garudasana",
+        "savasana"
+      ],
+      "sequenceIds": [
+        "hatha-slow-open",
+        "tantra-subtle-body-hatha",
+        "restorative-reset"
+      ],
+      "meditationIds": [
+        "throat-expression",
+        "settle-breath",
+        "stillness-intention",
+        "root-sacral-grounding"
+      ],
+      "contextNote": "Throat-center themes are traditional / symbolic. The app gives no treatment for speech, voice, or communication disorders; seek a qualified teacher or clinician for those concerns.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. The app makes no claim that these practices improve creativity or voice."
+    },
+    {
+      "id": "intuition-wisdom",
+      "label": "Intuition, insight, and purpose",
+      "short": "Intuition and insight",
+      "description": "Quiet seated shapes and brow-centered attention for inner knowing, insight, and questions of purpose. Themes are symbolic.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "intuition",
+        "intuitive",
+        "insight",
+        "inner wisdom",
+        "wisdom",
+        "inner knowing",
+        "gut feeling",
+        "purpose",
+        "dharma",
+        "meaning",
+        "meaning of life",
+        "life path",
+        "calling",
+        "third eye",
+        "ajna",
+        "pineal",
+        "inner voice",
+        "guidance",
+        "decision",
+        "decisions"
+      ],
+      "aims": [
+        "calm"
+      ],
+      "centers": [
+        "ajna"
+      ],
+      "styles": [
+        "hatha",
+        "tantra"
+      ],
+      "posePool": [
+        "sukhasana",
+        "siddhasana",
+        "svastikasana",
+        "muktasana",
+        "balasana",
+        "savasana",
+        "bhujangasana",
+        "matsyasana",
+        "paschimottanasana",
+        "janu-sirsasana",
+        "baddha-konasana",
+        "viparita-karani"
+      ],
+      "sequenceIds": [
+        "tantra-seated-centering",
+        "hatha-slow-open",
+        "yin-quiet-hold",
+        "subtle-body-light-body"
+      ],
+      "meditationIds": [
+        "third-eye-focus",
+        "stillness-intention",
+        "guided-rest"
+      ],
+      "contextNote": "Third Eye and intuition themes are traditional / symbolic. The app makes no claim about the pineal gland, psychic powers, or fortune telling. Gentle attention practices are not a substitute for professional advice.",
+      "researchNote": "A systematic review found adverse events in about 8% of participants across 83 meditation studies, most often anxiety, depression, or cognitive changes. Gentle practice and good support matter. Chakras, nadis, and kundalini are traditional / symbolic maps, not measured anatomy. Current evidence does not show them as discrete anatomical structures."
+    },
+    {
+      "id": "crown-spirituality",
+      "label": "Spirituality, devotion, and gratitude",
+      "short": "Spirituality and gratitude",
+      "description": "Seated stillness, gentle breath, and simple prayer or gratitude. Crown and light-body themes are symbolic. The app does not represent any religion or lineage.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "spiritual",
+        "spirituality",
+        "spirit",
+        "prayer",
+        "pray",
+        "god",
+        "divine",
+        "devotion",
+        "bhakti",
+        "faith",
+        "grace",
+        "gratitude",
+        "grateful",
+        "thankfulness",
+        "thankful",
+        "blessing",
+        "blessings",
+        "sacred",
+        "ritual",
+        "offering",
+        "religion",
+        "religious",
+        "oneness",
+        "unity",
+        "connection",
+        "sahasrara",
+        "crown",
+        "ishvara",
+        "worship"
+      ],
+      "aims": [
+        "light-body",
+        "calm",
+        "vital-force"
+      ],
+      "centers": [
+        "sahasrara",
+        "anahata"
+      ],
+      "styles": [
+        "hatha",
+        "tantra"
+      ],
+      "posePool": [
+        "sukhasana",
+        "siddhasana",
+        "svastikasana",
+        "muktasana",
+        "vajrasana",
+        "virasana",
+        "tadasana",
+        "urdhva-hastasana",
+        "balasana",
+        "savasana",
+        "viparita-karani",
+        "padmasana"
+      ],
+      "sequenceIds": [
+        "tantra-seated-centering",
+        "subtle-body-light-body",
+        "prana-vital-force",
+        "restorative-reset"
+      ],
+      "meditationIds": [
+        "stillness-intention",
+        "heart-center-gratitude",
+        "settle-breath"
+      ],
+      "contextNote": "Crown-center and light-body themes are traditional / symbolic, not measured. This app does not represent any religion or lineage and makes no claim of spiritual powers or altered states. Prayer and devotion belong to living traditions and need a qualified teacher for deeper practice.",
+      "researchNote": "A systematic review found adverse events in about 8% of participants across 83 meditation studies, most often anxiety, depression, or cognitive changes. Gentle practice and good support matter. Chakras, nadis, and kundalini are traditional / symbolic maps, not measured anatomy. Current evidence does not show them as discrete anatomical structures."
+    },
+    {
+      "id": "intention-habits",
+      "label": "Intention, discipline, and new beginnings",
+      "short": "Intention and habits",
+      "description": "Simple morning shapes, a short seated breath, and a one-line intention (sankalpa) for starting or restarting a practice.",
+      "honesty": "mixed",
+      "keywords": [
+        "intention",
+        "intentions",
+        "resolve",
+        "resolution",
+        "new year",
+        "fresh start",
+        "new beginning",
+        "new beginnings",
+        "morning routine",
+        "routine",
+        "habit",
+        "habits",
+        "consistency",
+        "discipline",
+        "willpower",
+        "commitment",
+        "goal",
+        "goals",
+        "sankalpa",
+        "promise",
+        "start again",
+        "restart",
+        "new start",
+        "begin"
+      ],
+      "aims": [
+        "warm-up",
+        "calm",
+        "vital-force"
+      ],
+      "centers": [
+        "manipura",
+        "ajna"
+      ],
+      "styles": [
+        "hatha",
+        "vinyasa"
+      ],
+      "posePool": [
+        "tadasana",
+        "urdhva-hastasana",
+        "marjaryasana-bitilasana",
+        "uttanasana",
+        "anjaneyasana",
+        "utkatasana",
+        "virabhadrasana-i",
+        "virabhadrasana-ii",
+        "sukhasana",
+        "siddhasana",
+        "balasana",
+        "savasana"
+      ],
+      "sequenceIds": [
+        "warm-up-before-exercise",
+        "hatha-foundations",
+        "vinyasa-basics",
+        "surya-namaskar-basics"
+      ],
+      "meditationIds": [
+        "stillness-intention",
+        "morning-wake",
+        "settle-breath"
+      ],
+      "contextNote": "Setting a short intention, or sankalpa, is a traditional yogic practice. It is a practice aid, not a promise that intentions will come true, and not a therapy for habits or behavior change.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. The app makes no claim about willpower or habit change."
+    },
+    {
+      "id": "energy-vitality",
+      "label": "Energy, vitality, and wake-up",
+      "short": "Energy and vitality",
+      "description": "Morning shapes and steady breaths for a sluggish start or an afternoon slump. Vital force (prana) is a traditional / symbolic idea, not a measured energy.",
+      "honesty": "mixed",
+      "keywords": [
+        "energy",
+        "vitality",
+        "vital",
+        "tired",
+        "fatigue",
+        "fatigued",
+        "exhausted",
+        "exhaustion",
+        "low energy",
+        "sluggish",
+        "sluggishness",
+        "sleepy",
+        "groggy",
+        "wake up",
+        "wake me up",
+        "wakeup",
+        "energize",
+        "energizing",
+        "energise",
+        "pick me up",
+        "afternoon slump",
+        "motivation",
+        "motivated",
+        "stimulate",
+        "stimulation"
+      ],
+      "aims": [
+        "warm-up",
+        "vital-force",
+        "strength"
+      ],
+      "centers": [
+        "manipura",
+        "svadhisthana"
+      ],
+      "styles": [
+        "hatha",
+        "vinyasa"
+      ],
+      "posePool": [
+        "tadasana",
+        "urdhva-hastasana",
+        "marjaryasana-bitilasana",
+        "uttanasana",
+        "adho-mukha-svanasana",
+        "anjaneyasana",
+        "virabhadrasana-i",
+        "virabhadrasana-ii",
+        "utkatasana",
+        "bhujangasana",
+        "setu-bandhasana",
+        "balasana",
+        "savasana"
+      ],
+      "sequenceIds": [
+        "warm-up-before-exercise",
+        "prana-vital-force",
+        "kundalini-gentle-breath-flow",
+        "vinyasa-basics"
+      ],
+      "meditationIds": [
+        "morning-wake",
+        "settle-breath",
+        "long-exhale-wind-down"
+      ],
+      "contextNote": "Vital force (prana) is a traditional / symbolic idea, not a measured energy. These are movement and breathing practices, not a treatment for fatigue or any medical condition. If tiredness persists, talk to a doctor.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. Chakras, nadis, and kundalini are traditional / symbolic maps, not measured anatomy. Current evidence does not show them as discrete anatomical structures."
+    },
+    {
+      "id": "elements-moon-sun",
+      "label": "Sun, moon, and the elements",
+      "short": "Sun, moon, and elements",
+      "description": "Sun salutation, grounding shapes, and slow rest with traditional sun, moon, and element themes. These themes are symbolic, not claims about nature or seasons.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "sun",
+        "solar",
+        "sunrise",
+        "sun salutation",
+        "surya",
+        "moon",
+        "lunar",
+        "moonlight",
+        "full moon",
+        "new moon",
+        "moon cycle",
+        "elements",
+        "element",
+        "earth",
+        "water",
+        "air",
+        "space",
+        "ether",
+        "akasha",
+        "nature",
+        "forest",
+        "ocean",
+        "mountain",
+        "river",
+        "sky",
+        "seasons",
+        "winter",
+        "seasonal",
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "aims": [
+        "warm-up",
+        "calm"
+      ],
+      "centers": [
+        "manipura",
+        "svadhisthana",
+        "anahata"
+      ],
+      "styles": [
+        "hatha",
+        "vinyasa",
+        "yin"
+      ],
+      "posePool": [
+        "tadasana",
+        "urdhva-hastasana",
+        "uttanasana",
+        "anjaneyasana",
+        "adho-mukha-svanasana",
+        "bhujangasana",
+        "marjaryasana-bitilasana",
+        "setu-bandhasana",
+        "balasana",
+        "savasana",
+        "baddha-konasana",
+        "supta-baddha-konasana",
+        "trikonasana"
+      ],
+      "sequenceIds": [
+        "surya-namaskar-basics",
+        "hatha-foundations",
+        "yin-quiet-hold",
+        "restorative-reset"
+      ],
+      "meditationIds": [
+        "morning-wake",
+        "stillness-intention",
+        "root-sacral-grounding"
+      ],
+      "contextNote": "Sun, moon, and element themes are traditional / symbolic. The app makes no claim that these practices affect the moon, seasons, or weather. Seasonal low mood can be serious; talk to a doctor if it affects daily life.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. The app makes no claim about seasonal or lunar effects."
+    },
+    {
+      "id": "yin-stillness",
+      "label": "Slow, held, and supported practice",
+      "short": "Slow and supported",
+      "description": "Long, gentle holds with props, soft folds, and quiet rest. Move slowly, use support, and never force a stretch.",
+      "honesty": "mixed",
+      "keywords": [
+        "yin",
+        "long hold",
+        "held",
+        "hold",
+        "slow",
+        "slow down",
+        "gentle",
+        "gentle yoga",
+        "restorative",
+        "supported",
+        "props",
+        "prop",
+        "bolster",
+        "blanket",
+        "block",
+        "passive",
+        "stillness",
+        "still",
+        "silence",
+        "silent",
+        "quiet",
+        "quiet practice",
+        "restful",
+        "ease",
+        "soften",
+        "deep stretch"
+      ],
+      "aims": [
+        "cool-down",
+        "flexibility",
+        "calm",
+        "sleep"
+      ],
+      "styles": [
+        "yin",
+        "restorative"
+      ],
+      "posePool": [
+        "balasana",
+        "supta-baddha-konasana",
+        "baddha-konasana",
+        "supta-matsyendrasana",
+        "jathara-parivartanasana",
+        "viparita-karani",
+        "setu-bandhasana",
+        "janu-sirsasana",
+        "paschimottanasana",
+        "uttanasana",
+        "gomukhasana",
+        "upavistha-konasana",
+        "savasana",
+        "makarasana"
+      ],
+      "sequenceIds": [
+        "yin-quiet-hold",
+        "restorative-reset",
+        "wind-down-for-rest",
+        "hatha-slow-open"
+      ],
+      "meditationIds": [
+        "settle-breath",
+        "long-exhale-wind-down",
+        "guided-rest"
+      ],
+      "contextNote": "Yin and restorative practice keep holds gentle and supported. Long holds are not a competition and should never hurt. The app gives no medical advice.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. The app makes no claim about connective tissue or fascia changes."
+    },
+    {
+      "id": "meditation-basics",
+      "label": "Meditation and breath awareness",
+      "short": "Meditation basics",
+      "description": "Start here if you want to learn to sit and watch the breath. Short seated sessions with a circle, words, and bowl cues. No poses and no experience needed.",
+      "honesty": "modern",
+      "keywords": [
+        "meditate",
+        "meditation",
+        "meditating",
+        "mindful",
+        "mindfulness",
+        "mindful breathing",
+        "breath awareness",
+        "watch the breath",
+        "breathwork",
+        "breathing",
+        "breath practice",
+        "sit",
+        "sitting",
+        "seated",
+        "quiet mind",
+        "calm mind",
+        "calm my mind",
+        "body scan",
+        "presence",
+        "present moment",
+        "witness",
+        "witness consciousness",
+        "prepare to meditate",
+        "meditation for beginners",
+        "learn to meditate",
+        "pranayama",
+        "breathing exercise"
+      ],
+      "aims": [
+        "calm",
+        "sleep",
+        "vital-force"
+      ],
+      "centers": [
+        "ajna"
+      ],
+      "styles": [
+        "hatha",
+        "restorative"
+      ],
+      "posePool": [
+        "sukhasana",
+        "siddhasana",
+        "svastikasana",
+        "muktasana",
+        "vajrasana",
+        "virasana",
+        "balasana",
+        "savasana",
+        "makarasana",
+        "viparita-karani"
+      ],
+      "sequenceIds": [
+        "restorative-reset",
+        "tantra-seated-centering",
+        "hatha-slow-open",
+        "wind-down-for-rest"
+      ],
+      "meditationIds": [
+        "settle-breath",
+        "guided-rest",
+        "morning-wake"
+      ],
+      "contextNote": "Meditation is a practice, not a cure. Some people feel anxious, spaced out, or emotional during meditation. Stop if that happens. People with trauma, psychosis, severe anxiety, or mania should work with a qualified teacher or clinician.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability in lab studies. Effect size varies, and evidence for specific techniques is limited. A systematic review found adverse events in about 8% of participants across 83 meditation studies, most often anxiety, depression, or cognitive changes. Gentle practice and good support matter."
+    },
+    {
+      "id": "kundalini-tantra",
+      "label": "Kundalini and Tantric practice (traditional / symbolic)",
+      "short": "Kundalini and tantra",
+      "description": "A careful, non-sexual entry point to subtle-body themes: seated shapes, gentle pranayama, and symbolic attention. The app does not teach kundalini awakening, forceful breathing, or kriya.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "kundalini",
+        "kundalini awakening",
+        "kundalini yoga",
+        "kriya",
+        "tantra",
+        "tantric",
+        "tantric hatha",
+        "chakra",
+        "chakras",
+        "subtle body",
+        "shakti",
+        "shiva",
+        "nadi",
+        "nadis",
+        "prana",
+        "bandha",
+        "mudra",
+        "yantra",
+        "mantra",
+        "sushumna",
+        "ida",
+        "pingala"
+      ],
+      "aims": [
+        "vital-force",
+        "light-body"
+      ],
+      "centers": [
+        "muladhara",
+        "sahasrara"
+      ],
+      "styles": [
+        "kundalini",
+        "tantra",
+        "hatha"
+      ],
+      "posePool": [
+        "sukhasana",
+        "siddhasana",
+        "svastikasana",
+        "muktasana",
+        "baddha-konasana",
+        "janu-sirsasana",
+        "paschimottanasana",
+        "bhujangasana",
+        "setu-bandhasana",
+        "viparita-karani",
+        "balasana",
+        "savasana"
+      ],
+      "sequenceIds": [
+        "kundalini-gentle-breath-flow",
+        "tantra-subtle-body-hatha",
+        "tantra-seated-centering",
+        "prana-vital-force",
+        "subtle-body-light-body"
+      ],
+      "meditationIds": [
+        "root-sacral-grounding",
+        "third-eye-focus",
+        "stillness-intention"
+      ],
+      "contextNote": "Kundalini, nadis, and chakras are traditional / symbolic maps, not measured anatomy. This app does not teach kundalini awakening, forceful breathing, or kriya. Intense practices can cause strong distress and need in-person guidance; choose the gentle practices here.",
+      "researchNote": "A systematic review found adverse events in about 8% of participants across 83 meditation studies, most often anxiety, depression, or cognitive changes. Gentle practice and good support matter. Chakras, nadis, and kundalini are traditional / symbolic maps, not measured anatomy. Current evidence does not show them as discrete anatomical structures."
+    }
+  ]
+}

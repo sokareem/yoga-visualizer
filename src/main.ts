@@ -6,8 +6,11 @@ import { validatePoses } from "./validation";
 import { evidenceForCenter, evidenceForEffect, evidenceForSourceRef } from "./data/evidence";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
+import { glossaryBar, initGlossary } from "./glossaryUI";
 import { renderBodyTargets } from "./bodyTargetsView";
 import { BODY_TARGET_NOTE } from "./data/bodyTargets";
+import { imageKindLabel } from "./imageCredit";
+import { STYLE_LABELS } from "./data/sequences";
 import {
   ACTIVE_THRESHOLD,
   BAND_LABELS,
@@ -137,14 +140,14 @@ function renderTable(poses: Pose[]): string {
         <th scope="row" class="col-pose">
           <div class="pose-cell">
             <div class="pose-thumb-wrap">
-              <img class="pose-thumb" src="${esc(pose.image.src)}" alt="${esc(pose.image.alt)}" title="${pose.image.license === "own" ? "Illustration" : "Photo"}: ${esc(pose.image.creator)} · ${esc(pose.image.license)}" />
+              <img class="pose-thumb" src="${esc(pose.image.src)}" alt="${esc(pose.image.alt)}" title="${imageKindLabel(pose.image)}: ${esc(pose.image.creator)} · ${esc(pose.image.license)}" />
             </div>
             <div class="pose-meta">
               <div class="pose-name">${esc(pose.names.english)}</div>
               <div class="sanskrit">${esc(pose.names.sanskrit)}</div>
               <code>${esc(pose.id)}</code>
               <div class="tags">
-                ${pose.styles.map((s) => `<span class="badge badge-style">${esc(s)}</span>`).join("")}
+                ${pose.styles.map((s) => `<span class="badge badge-style">${esc(STYLE_LABELS[s])}</span>`).join("")}
                 <span class="badge badge-diff">${esc(pose.difficulty)}</span>
               </div>
               <div class="flow-note small"><strong>Energy flow:</strong> ${esc(pose.energyFlow.name)} <span class="badge badge-traditional">Traditional / symbolic</span></div>
@@ -201,6 +204,7 @@ function renderLegend(): string {
         <h2>Seven energy points (chakras)</h2>
         <p class="muted small">Traditional and symbolic. Not measured. Active points are refined by a symbolic rule-based detector from each pose's energy flow, spine-line orientation, breath cue, and traditional channel links. Channel links and emotions are also traditional maps. Muscle groups and organ notes are separate modern anatomy labels: ${esc(BODY_TARGET_NOTE)} <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Current evidence: no high-quality study shows meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019). <a href="/channels.html#research-findings">Read the cited research notes</a>.</p>
         <ul class="plain legend-list">${centers}</ul>
+        ${glossaryBar(["chakra", "prana", "nadi", "subtle-body", "meridian", "acupoint"], "Energy words on this page — open any word:")}
       </div>
       <div>
         <h2>Breath patterns</h2>
@@ -254,7 +258,9 @@ function renderCredits(): string {
       <p>
         Yoga posture practice and the chakra system come from Indian traditions. We credit them openly.
         Sanskrit names are kept beside the English names. The energy layer is symbolic and credited to
-        classical Hatha teaching. We do not claim to represent any lineage or teacher's authority.
+        classical Hatha teaching. Kemetic Yoga is a modern tradition developed in the 1970s by Dr. Asar Hapi
+        and Yirser Ra Hotep from readings of ancient Egyptian temple images; claims of an unbroken ancient
+        lineage are traditional and debated. We do not claim to represent any lineage or teacher's authority.
       </p>
       <p class="muted small">
         Code: MIT license. Pose data: CC BY 4.0 (credit "Yoga Visualizer contributors").
@@ -312,4 +318,5 @@ function render(): void {
   `;
 }
 
+initGlossary();
 render();

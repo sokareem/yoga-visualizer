@@ -1,7 +1,7 @@
 import "./styles.css";
 import { POSES } from "./data/poses";
 import { PRACTICE_SEQUENCES, STYLE_ORDER, STYLE_LABELS } from "./data/sequences";
-import type { AimId, Difficulty, MuscleGroupId, OrganAreaId, Style } from "./data/types";
+import type { AimId, Difficulty, MuscleGroupId, OrganAreaId, Style, ThemeId } from "./data/types";
 import {
   AIMS,
   AIM_BY_ID,
@@ -19,20 +19,31 @@ import {
   BODY_TARGET_NOTE,
 } from "./data/bodyTargets";
 import { CENTERS } from "./data/centers";
+import { THEMES, THEME_BY_ID, THEME_HONESTY_LABELS, THEME_SEARCH_NOTE } from "./data/themes";
+import {
+  MEDITATION_BREATHS,
+  MEDITATION_DURATIONS,
+  MEDITATION_HONESTY_LABELS,
+  MEDITATION_NOTE,
+  MEDITATION_SAFETY_NOTE,
+} from "./data/meditations";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import {
   EXAMPLE_QUERIES,
+  PRACTICE_LENGTH_OPTIONS,
   POSE_LEVEL_RANK,
   SORT_OPTIONS,
   searchLibrary,
   type CustomPlan,
   type FindFilters,
+  type MeditationMatch,
   type FindSort,
   type PoseMatch,
   type SearchResult,
   type SequenceMatch,
 } from "./search";
 import { renderBodyTargets } from "./bodyTargetsView";
+import { glossaryBar, initGlossary } from "./glossaryUI";
 
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -57,6 +68,7 @@ const defaultFilters = (): FindFilters => ({
   style: "",
   level: "",
   sort: "best",
+  minutes: 0,
 });
 
 let state: FindFilters = defaultFilters();
@@ -78,6 +90,8 @@ function readUrl(): void {
   s.level = level === "beginner" || level === "intermediate" || level === "advanced" ? level : "";
   const sort = p.get("sort") ?? "";
   s.sort = SORT_OPTIONS.some((o) => o.id === sort) ? (sort as FindSort) : "best";
+  const minutes = Number(p.get("minutes"));
+  s.minutes = PRACTICE_LENGTH_OPTIONS.some((o) => o.minutes === minutes) ? minutes : 0;
   const v = Number(p.get("variant") ?? "0");
   variant = Number.isFinite(v) ? Math.min(2, Math.max(0, Math.round(v))) : 0;
   state = s;
@@ -92,6 +106,7 @@ function writeUrl(): void {
   if (state.style) p.set("style", state.style);
   if (state.level) p.set("level", state.level);
   if (state.sort !== "best") p.set("sort", state.sort);
+  if (state.minutes > 0) p.set("minutes", String(state.minutes));
   if (variant > 0) p.set("variant", String(variant));
   const query = p.toString();
   const url = `${window.location.pathname}${query ? `?${query}` : ""}`;
@@ -124,6 +139,12 @@ function sortOptions(): string {
   return SORT_OPTIONS.map((o) => `<option value="${o.id}">${esc(o.label)}</option>`).join("");
 }
 
+function minutesOptions(): string {
+  return PRACTICE_LENGTH_OPTIONS.map(
+    (o) => `<option value="${o.minutes}">${esc(o.label)}</option>`,
+  ).join("");
+}
+
 function renderShell(): void {
   const app = document.getElementById("app")!;
   app.innerHTML = `
@@ -143,10 +164,11 @@ function renderShell(): void {
       <h1>Find a Practice — Target Muscles, Organs, and Practice Aims</h1>
       <p class="mission-line"><strong>Mission:</strong> ${esc(MISSION)}</p>
       <p class="muted">
-        Search the 75-pose library by muscle group, organ or body area, and practice aim.
-        Get matching pre-curated guides, or a custom guide built by a rule-based planner from this library.
-        You can also ask for a goal in plain words, such as "warm up for a run", "build more vital force",
-        or "build my light body (etheric)". The planner reads keywords and rules only; it is not AI.
+        Search the 109-pose library by muscle group, organ or body area, practice aim, style, or practice theme.
+        Get matching pre-curated guides, guided meditations, or a custom guide built by a rule-based planner from this library.
+        You can also ask in plain words, such as "warm up for a run", "build more vital force", "dreaming",
+        "altered consciousness", or "sexual health". Add a length such as "20 minutes" to fit the practice to your time.
+        The planner reads keywords, themes, and rules only; it is not AI.
       </p>
       <p class="muted small">
         <strong>${esc(MERIDIAN_SHORT_LINE)}</strong>
@@ -155,6 +177,7 @@ function renderShell(): void {
         or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019).
         <a href="/channels.html#research-findings">Read the research notes</a>.
       </p>
+      ${glossaryBar(["kundalini", "prana", "vital-force", "nadi", "bandha", "dharana", "chakra", "subtle-body", "light-body", "kumbhaka", "meridian", "acupoint"], "Energy words on this page — open any word:")}
     </header>
     <section class="safety compact" role="note" aria-label="Safety notice">
       <p><strong>Educational tool only — not medical advice.</strong> Search results and custom guides are general movement ideas, not a diagnosis or treatment.
@@ -167,15 +190,16 @@ function renderShell(): void {
         <label for="find-query" class="find-label">What do you want to practice or target?</label>
         <div class="find-search-row">
           <input id="find-query" name="q" type="search" autocomplete="off"
-            placeholder="e.g. warm up for a run, build more vital force, tight hamstrings" />
+            placeholder="e.g. dreaming in 20 minutes, altered consciousness, tight hamstrings" />
           <button type="submit" class="find-submit">Find practice</button>
           <button type="button" id="find-clear" class="small-btn">Clear all</button>
         </div>
       </form>
       <p class="muted small">Keyword and filter matching only. No AI and no tracking. The query and filters stay in this page's URL so you can share or reload it.</p>
       <div class="example-row" id="example-row" aria-label="Example searches"></div>
+      <div class="example-row" id="theme-row" aria-label="Browse practice themes"></div>
       <details class="filter-details" open>
-        <summary>Filters — aim, muscle groups, organs, style, level, and sort</summary>
+        <summary>Filters — aim, muscle groups, organs, practice length, style, level, and sort</summary>
         <div class="filter-block">
           <h3>Practice aim or category</h3>
           <div class="chip-row" id="aim-chips"></div>
@@ -189,6 +213,7 @@ function renderShell(): void {
           <div class="chip-row" id="organ-chips"></div>
         </details>
         <div class="filter-selects">
+          <label>Practice length <select id="filter-minutes">${minutesOptions()}</select></label>
           <label>Style <select id="filter-style">${styleOptions()}</select></label>
           <label>Level <select id="filter-level">${levelOptions()}</select></label>
           <label>Sort by <select id="filter-sort">${sortOptions()}</select></label>
@@ -201,8 +226,10 @@ function renderShell(): void {
       <div>
         <h2>How the search and sorting work</h2>
         <p class="small">The search reads pose names, muscle groups, organ and body-area notes, benefits, styles, levels, breath cues, and traditional energy or channel labels. Within one filter type, any selected chip can match (OR). Across filter types, every type must match (AND). Example: aim "Warm up" plus muscle "Hamstrings" needs a warm-up pose that also lists the hamstrings.</p>
+        <p class="small"><strong>Theme layer:</strong> plain and obscure words such as "dreaming", "altered consciousness", "grief", or "sexual health" expand into practice themes. A theme adds poses, guided meditations, and pre-curated guides, with its honest limit shown. A close spelling match (for example "meditaton" to "meditation") is shown as "Close match". A theme is a keyword rule, not a diagnosis or treatment.</p>
+        <p class="small"><strong>Practice length:</strong> choose a length in the filter, or type it in words (for example "20 minutes"). The custom guide fits the number of poses and the breaths per pose to that length. Guided meditation cards show the breath count for the chosen length. Length estimates are plain guides, not targets.</p>
         <p class="small"><strong>Sort options:</strong> Best match uses a weighted score (name, muscle, organ, aim, benefit, style, breath, and symbolic fields). Easiest and Hardest use the pose level. Strongest symbolic energy score adds the active energy-point scores from the rule-based detector (traditional / symbolic, not measured). Most focused prefers poses with fewer muscle groups. Name A–Z is alphabetical.</p>
-        <p class="small">Pre-curated guides match when their aim or poses fit your search. The custom guide is built by a rule-based planner from this library. It uses beginner and intermediate poses unless you set Level to "All levels". Use "New version" to see another mix from the same search.</p>
+        <p class="small">Pre-curated guides match when their aim, theme, or poses fit your search. Guided meditations match by theme, aim, keywords, or chosen length. The custom guide is built by a rule-based planner from this library. It uses beginner and intermediate poses unless you set Level to "All levels". Use "New version" to see another mix from the same search. A style filter, or a style word such as "kemetic" or "hatha" in the query, limits the pose cards and the custom guide to poses with that style tag (Kundalini and Tantra guide matches are listed above because no single pose carries those tags).</p>
       </div>
       <div>
         <h2>Labels and honest limits</h2>
@@ -211,6 +238,7 @@ function renderShell(): void {
           <li><span class="badge badge-anatomy">Mechanical note</span> Pressure, stretch, or breath effect in an organ region. Not a treatment.</li>
           <li><span class="badge badge-well-studied">Research note</span> A cited research finding, with its limit stated.</li>
           <li><span class="badge badge-traditional">Traditional / symbolic</span> Chakra, channel, prana, vital force, or light-body framing. Not measured.</li>
+          <li><span class="badge badge-diff">Context only</span> A theme touches a health, sex, grief, or altered-state topic. It gives general practices and a plain limit, with no treatment claim.</li>
         </ul>
         <p class="small muted">${esc(BODY_TARGET_NOTE)}</p>
         <p class="small muted">${esc(FIND_HONESTY_NOTE)}</p>
@@ -234,6 +262,14 @@ function renderShell(): void {
   exampleRow.innerHTML = `<span class="muted small">Try:</span>${EXAMPLE_QUERIES.map(
     (q) => `<button type="button" class="example-btn" data-example="${esc(q)}">${esc(q)}</button>`,
   ).join("")}`;
+
+  const themeRow = document.getElementById("theme-row");
+  if (themeRow) {
+    themeRow.innerHTML = `<span class="muted small">Browse themes:</span>${THEMES.map(
+      (t) =>
+        `<button type="button" class="example-btn" data-example="${esc(t.keywords[0])}" title="${esc(t.label)} (${esc(THEME_HONESTY_LABELS[t.honesty])})">${esc(t.short)}</button>`,
+    ).join("")}`;
+  }
 
   // Form + clear.
   const form = document.getElementById("find-form") as HTMLFormElement;
@@ -304,6 +340,12 @@ function renderShell(): void {
     state.sort = sortSel.value as FindSort;
     update();
   });
+  const minutesSel = document.getElementById("filter-minutes") as HTMLSelectElement;
+  minutesSel.addEventListener("change", () => {
+    state.minutes = Number(minutesSel.value) || 0;
+    variant = 0;
+    update();
+  });
 }
 
 function toggleChip(group: string, id: string): void {
@@ -368,6 +410,8 @@ function renderChips(): void {
   if (levelSel) levelSel.value = state.level;
   const sortSel = document.getElementById("filter-sort") as HTMLSelectElement | null;
   if (sortSel) sortSel.value = state.sort;
+  const minutesSel = document.getElementById("filter-minutes") as HTMLSelectElement | null;
+  if (minutesSel) minutesSel.value = String(state.minutes);
 
   const activeLine = document.getElementById("active-filter-line");
   if (activeLine) {
@@ -378,6 +422,7 @@ function renderChips(): void {
     if (state.organs.length) parts.push(`organs: ${state.organs.map((o) => ORGAN_AREA_BY_ID.get(o)?.short ?? o).join(", ")}`);
     if (state.style) parts.push(`style: ${STYLE_LABELS[state.style]}`);
     if (state.level) parts.push(`level: ${state.level}`);
+    if (state.minutes > 0) parts.push(`practice length: about ${state.minutes} min`);
     activeLine.textContent = parts.length ? `Active: ${parts.join(" · ")}` : "";
   }
 }
@@ -392,7 +437,9 @@ function matchTags(m: PoseMatch): string {
 }
 
 function planCard(plan: CustomPlan): string {
-  const honestyClass = plan.honesty === "Traditional / symbolic" ? "badge-traditional" : "badge-diff";
+  const honestyClass =
+    plan.honesty === "Traditional / symbolic" || plan.honesty === "Context only" ? "badge-traditional" : "badge-diff";
+  const planBreaths = plan.breathsPerPose ?? plan.suggestedBreaths;
   return `
     <article class="result-card plan-card" aria-label="Custom guide">
       <div class="result-head">
@@ -402,8 +449,8 @@ function planCard(plan: CustomPlan): string {
       </div>
       <h3>${esc(plan.title)}</h3>
       <p class="small muted">
-        ${plan.poses.length} poses · ${esc(STYLE_LABELS[plan.style])} · ${esc(plan.level)} ·
-        suggested ${plan.suggestedBreaths} slow breaths per pose${plan.breathPatternId ? " · gentle hold pattern 4 in / 2 hold / 6 out (traditional practice, optional)" : ""}
+        ${plan.poses.length} poses · about ${plan.estimatedMinutes} min${plan.targetMinutes ? ` (chosen length: ${plan.targetMinutes} min)` : ""} · ${esc(STYLE_LABELS[plan.style])} · ${esc(plan.level)} ·
+        suggested ${planBreaths} slow breaths per pose${plan.breathPatternId ? " · gentle hold pattern 4 in / 2 hold / 6 out (traditional practice, optional)" : ""}
       </p>
       <p>${esc(plan.summary)}</p>
       <ol class="plan-pose-list">
@@ -440,7 +487,7 @@ function sequenceCard(sm: SequenceMatch): string {
         <span class="badge badge-diff">${esc(seq.level)}</span>
       </div>
       <p class="small match-reason"><strong>Why it matched:</strong> ${esc(sm.reason)}</p>
-      <p class="small muted">${seq.poses.length} poses · suggested ${seq.suggestedBreaths} slow breaths per pose${seq.breathPattern ? ` · breath pattern: ${esc(seq.breathPattern.name)}` : ""}</p>
+      <p class="small muted">${seq.poses.length} poses · about ${sm.estimatedMinutes} min · suggested ${seq.suggestedBreaths} slow breaths per pose${seq.breathPattern ? ` · breath pattern: ${esc(seq.breathPattern.name)}` : ""}</p>
       <p>${esc(seq.summary)}</p>
       <p class="small muted sequence-preview">${esc(names.join(" → "))}</p>
       <div class="result-actions">
@@ -471,6 +518,104 @@ function poseCard(m: PoseMatch): string {
     </article>`;
 }
 
+function honestyBadgeClass(honesty: keyof typeof THEME_HONESTY_LABELS): string {
+  return honesty === "traditional-symbolic" || honesty === "context-only" ? "badge-traditional" : "badge-diff";
+}
+
+function themeCard(themeId: ThemeId): string {
+  const t = THEME_BY_ID.get(themeId);
+  if (!t) return "";
+  const guideCount = t.sequenceIds?.length ?? 0;
+  return `
+    <article class="result-card theme-card" data-theme="${esc(t.id)}">
+      <div class="result-head">
+        <h3>Theme: ${esc(t.label)}</h3>
+        <span class="badge ${honestyBadgeClass(t.honesty)}">${esc(THEME_HONESTY_LABELS[t.honesty])}</span>
+      </div>
+      <p>${esc(t.description)}</p>
+      <p class="small muted">Theme size: ${t.posePool.length} poses · ${t.meditationIds.length} guided meditation${t.meditationIds.length === 1 ? "" : "s"}${guideCount ? ` · ${guideCount} pre-curated guide${guideCount === 1 ? "" : "s"}` : ""}.</p>
+      <p class="small muted"><strong>Honest limit:</strong> ${esc(t.contextNote)}</p>
+      <p class="small muted">${esc(t.researchNote)}</p>
+    </article>`;
+}
+
+function meditationCard(m: MeditationMatch): string {
+  const med = m.meditation;
+  const breath = MEDITATION_BREATHS[med.breath];
+  const lengthLinks = MEDITATION_DURATIONS.map(
+    (d) =>
+      `<a class="med-length-link${d === m.minutes ? " is-chosen" : ""}" href="/meditation.html?practice=${esc(med.id)}&minutes=${d}">${d} min</a>`,
+  ).join(" ");
+  const matchedThemeBadges = m.matchedThemes
+    .map((tid) => {
+      const t = THEME_BY_ID.get(tid);
+      if (!t) return "";
+      return `<span class="med-theme-tag" data-theme="${esc(t.id)}"><span class="badge ${honestyBadgeClass(t.honesty)}">${esc(THEME_HONESTY_LABELS[t.honesty])}</span> ${esc(t.short)}</span>`;
+    })
+    .filter(Boolean)
+    .join(" ");
+  const hasContextOnly = m.matchedThemes.some((tid) => THEME_BY_ID.get(tid)?.honesty === "context-only");
+  return `
+    <article class="result-card meditation-card" data-meditation="${esc(med.id)}">
+      <div class="result-head">
+        <h3>${esc(med.title)}</h3>
+        <span class="badge ${honestyBadgeClass(med.honesty)}">${esc(MEDITATION_HONESTY_LABELS[med.honesty])}</span>
+      </div>
+      <p class="small muted">${esc(breath.name)} · ${esc(breath.shortLabel)} (${esc(breath.label)}) · about ${m.minutes} min · ${m.breaths} breath${m.breaths === 1 ? "" : "s"} · ${med.stages.length} stages</p>
+      ${matchedThemeBadges ? `<p class="small theme-match-line"><strong>Matched themes:</strong> ${matchedThemeBadges}</p>` : ""}
+      ${hasContextOnly ? `<p class="small muted">Matched through a <strong>Context only</strong> theme. This practice is a gentle attention aid and makes no claim to produce an altered state.</p>` : ""}
+      <p class="small match-reason"><strong>Why it matched:</strong> ${esc(m.reasons.join(" · "))}</p>
+      <p>${esc(med.summary)}</p>
+      <p class="small muted"><strong>Honest limit:</strong> ${esc(med.contextNote)}</p>
+      <p class="small muted">Lengths: ${lengthLinks}</p>
+      <div class="result-actions">
+        <a class="btn-link primary" href="/meditation.html?practice=${esc(med.id)}&minutes=${m.minutes}">Open guided meditation (${m.minutes} min, ${m.breaths} breaths) →</a>
+      </div>
+    </article>`;
+}
+
+// Explicit read-back of the themes the query was understood as. This keeps an
+// obscure multi-word query (for example "sexual health, dreaming, altered
+// consciousness") from reading as a mysterious hit or miss.
+function themeReadbackHtml(result: SearchResult): string {
+  const q = result.interpreted;
+  const themes = q.themes.flatMap((id) => {
+    const t = THEME_BY_ID.get(id);
+    return t ? [t] : [];
+  });
+  if (themes.length) {
+    const items = themes
+      .map((t) => {
+        return `<span class="theme-understood" data-theme="${esc(t.id)}"><span class="badge ${honestyBadgeClass(t.honesty)}">${esc(THEME_HONESTY_LABELS[t.honesty])}</span> ${esc(t.label)}</span>`;
+      })
+      .join("");
+    return `<div class="theme-readback" id="theme-readback" data-theme-count="${themes.length}">
+      <p class="small theme-readback-title"><strong>Themes understood from your words (${themes.length}):</strong></p>
+      <div class="theme-understood-row">${items}</div>
+      <p class="small theme-readback-note">Each theme adds matching poses, guided meditations, and pre-curated guides below.</p>
+    </div>`;
+  }
+  if (q.raw.trim()) {
+    const hasResults =
+      result.poses.length > 0 || result.meditations.length > 0 || result.sequences.length > 0;
+    const parts: string[] = [
+      hasResults
+        ? "<strong>Themes understood:</strong> none. This search matched by length, filters, or other words (see the chips below)."
+        : "<strong>Themes understood:</strong> none. No theme or practice matched these words.",
+    ];
+    if (q.corrections.length) {
+      parts.push(`Close match: ${esc(q.corrections.map((c) => `${c.from} → ${c.to}`).join(", "))}.`);
+    }
+    if (q.unmatchedTokens.length) {
+      parts.push(`Words with no match: ${esc(q.unmatchedTokens.join(", "))}.`);
+    }
+    return `<div class="theme-readback no-theme-match" id="theme-readback" data-theme-count="0">
+      <p class="small theme-readback-note">${parts.join(" ")}</p>
+    </div>`;
+  }
+  return "";
+}
+
 function recognizedHtml(result: SearchResult): string {
   const chips: string[] = [];
   for (const aim of result.activeAims) {
@@ -490,6 +635,17 @@ function recognizedHtml(result: SearchResult): string {
   if (result.interpreted.freeTokens.length) {
     chips.push(`<span class="recognized-chip"><span class="badge badge-diff">Keyword</span> ${esc(result.interpreted.freeTokens.join(", "))}</span>`);
   }
+  for (const c of result.interpreted.corrections) {
+    chips.push(`<span class="recognized-chip"><span class="badge badge-diff">Close match</span> ${esc(c.from)} → ${esc(c.to)}</span>`);
+  }
+  if (result.interpreted.unmatchedTokens.length) {
+    chips.push(`<span class="recognized-chip"><span class="badge badge-diff">No match</span> ${esc(result.interpreted.unmatchedTokens.join(", "))}</span>`);
+  }
+  if (state.minutes > 0) {
+    chips.push(`<span class="recognized-chip"><span class="badge badge-diff">Length</span> about ${state.minutes} min</span>`);
+  } else if (result.interpreted.minutes !== null) {
+    chips.push(`<span class="recognized-chip"><span class="badge badge-diff">Length</span> about ${result.interpreted.minutes} min</span>`);
+  }
   if (result.interpreted.symbolicCenter) {
     const centerLabels = result.interpreted.centers
       .map((c) => CENTERS.find((x) => x.id === c)?.english ?? c)
@@ -499,14 +655,65 @@ function recognizedHtml(result: SearchResult): string {
     );
   }
   if (result.interpreted.symptoms.length) {
-    chips.push(`<span class="recognized-chip"><span class="badge badge-traditional">Safety</span> Health word: ${esc(result.interpreted.symptoms.join(", "))} (no treatment plan)</span>`);
+    const healthOnly = result.interpreted.symptoms.every((x) => x === "health");
+    chips.push(`<span class="recognized-chip"><span class="badge badge-traditional">Safety</span> ${healthOnly ? "Health-related word" : "Health word"}: ${esc(result.interpreted.symptoms.join(", "))} (no treatment plan)</span>`);
   }
-  return chips.length ? chips.join("") : `<span class="muted">Nothing recognized yet. Showing all ${POSES.length} poses.</span>`;
+  if (chips.length) return chips.join("");
+  // Themes are listed once, in the explicit read-back block above.
+  if (result.interpreted.themes.length) return "";
+  return `<span class="muted">Nothing recognized yet. Showing all ${POSES.length} poses.</span>`;
+}
+
+// Shows a general, non-prescriptive practice that fits the chosen length: the
+// top guided meditation with its breath count, plus any gentle practice linked
+// to a non-medical theme (for example hips and pelvis), and the top pre-curated
+// guide. Used with the health notice (no custom treatment plan) and for
+// length-only searches that have no custom guide.
+function gentlePracticeHtml(result: SearchResult, minutes: number, healthContext: boolean): string {
+  const meds: MeditationMatch[] = [];
+  const top = result.meditations[0];
+  if (top) meds.push(top);
+  if (healthContext) {
+    const gentleId = result.interpreted.themes
+      .map((tid) => THEME_BY_ID.get(tid)?.gentleMeditationId)
+      .find((id) => Boolean(id));
+    const gentleMatch = gentleId
+      ? result.meditations.find((m) => m !== top && m.meditation.id === gentleId)
+      : undefined;
+    if (gentleMatch) meds.push(gentleMatch);
+  }
+  const seq = result.sequences[0];
+  if (meds.length === 0 && !seq) return "";
+  const title =
+    minutes > 0
+      ? `Length fit for about ${minutes} min (general practice, not a treatment plan)`
+      : "Gentle practice for these words (general practice, not a treatment plan)";
+  const lines: string[] = [];
+  for (const med of meds) {
+    lines.push(
+      `<li><strong>Guided meditation:</strong> <a href="/meditation.html?practice=${esc(med.meditation.id)}&minutes=${med.minutes}">${esc(med.meditation.title)} — ${med.minutes} min · ${med.breaths} breath${med.breaths === 1 ? "" : "s"}</a></li>`,
+    );
+  }
+  if (seq) {
+    lines.push(
+      `<li><strong>Pre-curated guide:</strong> <a href="/practice.html?sequence=${esc(seq.sequence.id)}">${esc(seq.sequence.title)} — about ${seq.estimatedMinutes} min · ${seq.sequence.suggestedBreaths} slow breaths per pose</a>${minutes > 0 ? ` (chosen length: ${minutes} min)` : ""}</li>`,
+    );
+  }
+  const fitNote =
+    minutes > 0 && meds.length
+      ? `Guided ${meds.length === 1 ? "meditation is" : "meditations are"} fitted to the nearest offered length to ${minutes} min. `
+      : "";
+  return `<div class="length-fit" data-length-fit="${minutes}" data-health-context="${healthContext ? "true" : "false"}">
+    <p class="small"><strong>${esc(title)}:</strong></p>
+    <ul class="small length-fit-list">${lines.join("")}</ul>
+    <p class="small muted">${fitNote}Breath counts use each practice's own slow breath cycle. ${healthContext ? "No custom treatment plan is built for a health word. " : ""}Move at your own pace.</p>
+  </div>`;
 }
 
 function renderResults(result: SearchResult): void {
   const host = document.getElementById("find-results");
   if (!host) return;
+  const chosenMinutes = state.minutes > 0 ? state.minutes : result.interpreted.minutes ?? 0;
 
   let planHtml = "";
   if (result.plan) {
@@ -519,7 +726,13 @@ function renderResults(result: SearchResult): void {
       <div class="result-card empty-note${isSymptom ? " symptom-note" : ""}">
         <h3>${isSymptom ? "Health or symptom word: no treatment plan" : "No custom guide for this search"}</h3>
         <p>${esc(message)}</p>
-        ${isSymptom ? `<p class="small">For gentle general movement, try a pre-curated guide below. This app does not diagnose or treat any condition.</p>` : ""}
+        ${
+          isSymptom
+            ? `<p class="small">For gentle general movement, try a pre-curated guide below. This app does not diagnose or treat any condition.</p>${gentlePracticeHtml(result, chosenMinutes, true)}`
+            : chosenMinutes > 0
+              ? gentlePracticeHtml(result, chosenMinutes, false)
+              : ""
+        }
       </div>`;
   } else {
     planHtml = `
@@ -527,11 +740,13 @@ function renderResults(result: SearchResult): void {
         <h3>How to use this page</h3>
         <p>Type a goal or body target, or use the filters. For example: "warm up for a run", "build more vital force", "light body (etheric)", "tight hamstrings", or "desk reset". You will get:</p>
         <ul>
-          <li>a <strong>custom guide</strong> built by a rule-based planner from this library,</li>
+          <li>a <strong>custom guide</strong> built by a rule-based planner from this library (you can set a practice length),</li>
+          <li>the <strong>themes understood from your words</strong>, with their honesty labels,</li>
+          <li>matching <strong>practice themes</strong> and <strong>guided meditations</strong> with breath counts for your chosen length,</li>
           <li>matching <strong>pre-curated guides</strong> you can start in Guided practice,</li>
           <li>a sorted list of <strong>poses</strong> with muscle roles and organ notes.</li>
         </ul>
-        <p class="small muted">Energy, vital force, and light-body aims are traditional / symbolic ideas. They are labelled that way.</p>
+        <p class="small muted">Energy, vital force, and light-body aims are traditional / symbolic ideas. They are labelled that way. You can also type obscure words such as "dreaming", "altered consciousness", or "sexual health". A query with several themes lists every theme it understood in the "Themes understood from your words" row. If a health word blocks a custom guide and you chose a length, a general length-fit practice with breath counts is shown instead. The Kemetic style holds eight Kemetic Yoga poses and a Temple Series guide. Kemetic Yoga is a modern 1970s tradition inspired by ancient Egyptian temple images; claims of an unbroken ancient lineage are traditional and debated, and its energy and channel notes are a symbolic cross-map.</p>
       </div>`;
   }
 
@@ -546,6 +761,23 @@ function renderResults(result: SearchResult): void {
           <p class="muted small">No pre-curated guide fits this exact search. The custom guide above uses individual poses from the library.</p>
         </section>`
       : "";
+
+  const themesHtml = result.interpreted.themes.length
+    ? `<section class="find-section" aria-label="Practice themes">
+        <h2>Practice themes (${result.interpreted.themes.length})</h2>
+        <p class="muted small">${esc(THEME_SEARCH_NOTE)}</p>
+        <div class="guide-grid">${result.interpreted.themes.map(themeCard).join("")}</div>
+      </section>`
+    : "";
+
+  const meditationsHtml = result.meditations.length
+    ? `<section class="find-section" aria-label="Guided meditations">
+        <h2>Guided meditations (${result.meditations.length})</h2>
+        <p class="muted small">${esc(MEDITATION_NOTE)}</p>
+        <div class="guide-grid">${result.meditations.map(meditationCard).join("")}</div>
+        <p class="muted small">${esc(MEDITATION_SAFETY_NOTE)}</p>
+      </section>`
+    : "";
 
   const untaggedStyleLabel =
     state.style === "kundalini" ? STYLE_LABELS.kundalini : state.style === "tantra" ? STYLE_LABELS.tantra : null;
@@ -564,7 +796,9 @@ function renderResults(result: SearchResult): void {
           ${
             untaggedStyle
               ? `<p>Kundalini and Tantra use the shared shapes from this library. No single pose is tagged with that style, so start from the matching pre-curated guides above.</p>`
-              : `<p>Try removing a filter or choosing a simpler query. You can also try:</p>
+              : result.interpreted.themes.length
+                ? `<p>No single pose matches all of those filters. The theme guides, guided meditations, and pre-curated guides above still fit your words.</p>`
+                : `<p>Try removing a filter or choosing a simpler query. You can also try:</p>
           <div class="example-row">${EXAMPLE_QUERIES.slice(0, 5)
             .map((q) => `<button type="button" class="example-btn" data-example="${esc(q)}">${esc(q)}</button>`)
             .join("")}</div>`
@@ -572,17 +806,21 @@ function renderResults(result: SearchResult): void {
         </div>
       </section>`;
 
+  const recognized = recognizedHtml(result);
   host.innerHTML = `
     <section class="panel find-summary" aria-label="Search understanding">
       <div>
         <h2>What the search understood</h2>
         <p class="small muted">Keyword and rule matching only. No AI, no tracking. ${result.hasCriteria ? `${result.poses.length} pose${result.poses.length === 1 ? "" : "s"} matched.` : ""}</p>
-        <div class="recognized-row">${recognizedHtml(result)}</div>
+        ${themeReadbackHtml(result)}
+        ${recognized ? `<div class="recognized-row">${recognized}</div>` : ""}
         ${result.interpreted.summary.length ? `<p class="small muted">Parsed from your words: ${esc(result.interpreted.summary.join(" · "))}</p>` : ""}
         <p class="small muted">Filters combine as AND across types and OR inside a type. Aims, muscles, and organs from your words act as filters too. Use the chips above to change them.</p>
       </div>
     </section>
     ${planHtml}
+    ${themesHtml}
+    ${meditationsHtml}
     ${guidesHtml}
     ${posesHtml}
   `;
@@ -597,6 +835,7 @@ function update(): void {
 
 // ---------- Boot ----------
 
+initGlossary();
 readUrl();
 renderShell();
 const queryInput = document.getElementById("find-query") as HTMLInputElement;

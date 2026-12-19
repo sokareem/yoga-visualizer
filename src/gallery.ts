@@ -3,6 +3,7 @@ import { POSES } from "./data/poses";
 import { CENTERS } from "./data/centers";
 import { BREATH_PATTERNS } from "./data/breathPatterns";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
+import { glossaryBar, initGlossary } from "./glossaryUI";
 import { renderBodyTargets } from "./bodyTargetsView";
 import { BODY_TARGET_SHORT_NOTE } from "./data/bodyTargets";
 import { evidenceForCenter, evidenceForSourceRef } from "./data/evidence";
@@ -14,7 +15,9 @@ import {
   DETECTION_SHORT_NOTE,
   detectEnergyPoints,
 } from "./energyDetection";
-import type { CenterDef, Pose, PoseImage, SpineLine } from "./data/types";
+import type { CenterDef, Pose, SpineLine } from "./data/types";
+import { imageBadgeLabel, imageKind, renderImageCredit } from "./imageCredit";
+import { STYLE_LABELS } from "./data/sequences";
 
 const centerById = new Map(CENTERS.map((c) => [c.id, c]));
 const patternById = new Map(BREATH_PATTERNS.map((p) => [p.id, p]));
@@ -24,28 +27,7 @@ const esc = (s: string): string =>
 
 const centerColor = (id: string): string => `hsl(${centerById.get(id as CenterDef["id"])?.hue ?? 0} 75% 55%)`;
 
-const LICENSE_LABEL: Record<NonNullable<PoseImage["license"]>, string> = {
-  cc0: "CC0 (public domain dedication)",
-  "public-domain": "Public Domain Mark",
-  "cc-by": "CC BY",
-  "cc-by-sa": "CC BY-SA",
-  own: "Project illustration (own work)",
-};
-
 const DEFAULT_SPINE: SpineLine = { crown: [0.5, 0.14], base: [0.5, 0.78] };
-
-function renderCredit(pose: Pose): string {
-  const img = pose.image;
-  const label = img.license === "own" ? "Illustration" : "Photo";
-  const creator = img.sourceUrl
-    ? `<a href="${esc(img.sourceUrl)}" rel="noopener noreferrer">${esc(img.creator)}</a>`
-    : esc(img.creator);
-  const license = img.licenseUrl
-    ? `<a href="${esc(img.licenseUrl)}" rel="noopener noreferrer">${esc(LICENSE_LABEL[img.license])}</a>`
-    : esc(LICENSE_LABEL[img.license]);
-  const changes = img.changes ? ` · ${esc(img.changes)}` : "";
-  return `${label}: ${creator} · ${license}${changes}`;
-}
 
 function renderCenters(pose: Pose): string {
   const detection = detectEnergyPoints(pose);
@@ -136,7 +118,7 @@ function renderCard(pose: Pose): string {
   const pat = patternById.get(pose.breathCue.pattern);
   const visual = `<img class="pose-photo" src="${esc(pose.image.src)}" alt="${esc(pose.image.alt)}" />`;
   const figureClass = "pose-visual";
-  const photoState = pose.image.license === "own" ? "Illustration" : "Photo: licensed";
+  const photoState = imageBadgeLabel(pose.image);
   return `
     <article class="pose-card" id="pose-${esc(pose.id)}" data-pose="${esc(pose.id)}">
       <figure class="pose-figure">
@@ -144,13 +126,13 @@ function renderCard(pose: Pose): string {
           ${visual}
           <svg class="overlay" role="img" aria-label="Energy center overlay for ${esc(pose.names.english)}"></svg>
         </div>
-        <figcaption class="photo-credit">${renderCredit(pose)}</figcaption>
+        <figcaption class="photo-credit">${renderImageCredit(pose)}</figcaption>
       </figure>
       <div class="pose-body">
         <div class="pose-head">
           <h2>${esc(pose.names.english)} <span class="sanskrit">${esc(pose.names.sanskrit)}</span></h2>
           <div class="tags">
-            ${pose.styles.map((s) => `<span class="badge badge-style">${esc(s)}</span>`).join("")}
+            ${pose.styles.map((s) => `<span class="badge badge-style">${esc(STYLE_LABELS[s])}</span>`).join("")}
             <span class="badge badge-diff">${esc(pose.difficulty)}</span>
             <span class="badge badge-diff">${photoState}</span>
           </div>
@@ -403,11 +385,17 @@ function initOverlays(): void {
 }
 
 function render(): void {
-  const withPhoto = POSES.filter((p) => p.image.license !== "own").length;
-  const withIllustration = POSES.length - withPhoto;
-  const illustrationNote = withIllustration
-    ? ` ${withIllustration} ${withIllustration === 1 ? "pose uses" : "poses use"} an original project illustration, captioned as project own work.`
-    : "";
+  const withPhoto = POSES.filter((p) => imageKind(p.image) === "photo").length;
+  const sourcedIllustrations = POSES.filter((p) => imageKind(p.image) === "illustration" && p.image.license !== "own").length;
+  const ownIllustrations = POSES.filter((p) => p.image.license === "own").length;
+  const illustrationNote = [
+    sourcedIllustrations
+      ? ` ${sourcedIllustrations} ${sourcedIllustrations === 1 ? "pose uses a" : "poses use"} public-domain 19th-century manuscript illustration (or other openly licensed illustration), labelled "Illustration" with credit and source.`
+      : "",
+    ownIllustrations
+      ? ` ${ownIllustrations} ${ownIllustrations === 1 ? "pose uses" : "poses use"} an original flat illustration made for this project (own work), also labelled "Illustration".`
+      : "",
+  ].join("");
   const app = document.getElementById("app")!;
   app.innerHTML = `
     <a class="skip" href="#cards">Skip to pose cards</a>
@@ -446,6 +434,7 @@ function render(): void {
         acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019).
         <a href="/channels.html#research-findings">Read the cited research notes</a>.
       </p>
+      ${glossaryBar(["chakra", "prana", "nadi", "subtle-body", "meridian", "acupoint"], "Energy words on this page — open any word:")}
     </header>
     <section class="safety compact" role="note" aria-label="Safety notice">
       <p><strong>Educational tool only — not medical advice.</strong> Stop if you feel pain, dizziness, chest pressure, or numbness.
@@ -466,7 +455,7 @@ function render(): void {
       </div>
       <div>
         <h2>Image credits</h2>
-        <p class="muted small">Every photo below is CC0, public domain, or CC BY / CC BY-SA. Project-made illustrations are captioned as project own work. The credit, license, source link, and changes are shown under each image and stored in the pose data (including the exported <code>poses.json</code>).</p>
+        <p class="muted small">Every photo below is CC0, public domain, or CC BY / CC BY-SA. Sourced illustrations are public-domain manuscript images; project-made illustrations are own work. Every image is labelled "Photo" or "Illustration". The credit, license, source link, and changes are shown under each image and stored in the pose data (including the exported <code>poses.json</code>).</p>
       </div>
     </section>
     <h2 id="cards" class="section-title" tabindex="-1">Pose cards (${POSES.length})</h2>
@@ -475,12 +464,15 @@ function render(): void {
       <h2>Credits and respect for the traditions</h2>
       <p>
         Yoga posture practice and the chakra system come from Indian traditions. Sanskrit names are kept beside the English names.
-        The energy layer is symbolic and credited to classical Hatha teaching. We do not claim to represent any lineage or teacher's authority.
+        The energy layer is symbolic and credited to classical Hatha teaching. Kemetic Yoga is a modern tradition developed in the
+        1970s by Dr. Asar Hapi and Yirser Ra Hotep from readings of ancient Egyptian temple images; claims of an unbroken ancient
+        lineage are traditional and debated. We do not claim to represent any lineage or teacher's authority.
       </p>
-      <p class="muted small">Code: MIT license. Pose data: CC BY 4.0. Photos: CC0, public domain, or CC BY / CC BY-SA, as shown with each photo. Project illustrations: own work.</p>
+      <p class="muted small">Code: MIT license. Pose data: CC BY 4.0. Photos: CC0, public domain, or CC BY / CC BY-SA, as shown with each photo. Illustrations: public-domain manuscript images or project own work, as labelled.</p>
     </footer>
   `;
   initOverlays();
 }
 
+initGlossary();
 render();
