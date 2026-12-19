@@ -5,6 +5,7 @@ import { SEATED_POSES } from "./seated";
 import { EXTENSION_POSES } from "./extension";
 import { EXPANSION_POSES } from "./expansion";
 import { MERIDIAN_PROFILES } from "../meridianProfiles";
+import { BODY_TARGETS } from "../bodyTargets";
 import { refineEnergyCenters } from "../../energyDetection";
 
 // The 75-pose library: standing, floor, seated, and expansion Hatha shapes.
@@ -43,8 +44,10 @@ const TWO_SIDED_POSES = new Set([
 const attach = (pose: PoseBase): Pose => {
   const profile = MERIDIAN_PROFILES[pose.id];
   if (!profile) throw new Error(`Missing meridian profile for pose "${pose.id}"`);
+  const bodyTargets = BODY_TARGETS[pose.id];
+  if (!bodyTargets) throw new Error(`Missing body targets for pose "${pose.id}"`);
   const sides = pose.sides ?? (TWO_SIDED_POSES.has(pose.id) ? 2 : 1);
-  const full: Pose = { ...pose, sides, ...profile };
+  const full: Pose = { ...pose, sides, ...profile, bodyTargets };
   // The active-point detector refines curated traditional scores from the
   // pose's symbolic signals. It is traditional / symbolic, never measured.
   return { ...full, energyCenters: refineEnergyCenters(full) };

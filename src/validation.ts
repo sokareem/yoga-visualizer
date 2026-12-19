@@ -1,6 +1,8 @@
 import type { CenterDef, BreathPatternDef, Pose, PracticeSequence, CenterId } from "./data/types";
 import { CHANNELS, ACUPOINTS, CHANNEL_RESEARCH } from "./data/channels";
 import { MERIDIAN_PROFILES } from "./data/meridianProfiles";
+import { BODY_TARGETS, MUSCLE_GROUPS, ORGAN_AREAS } from "./data/bodyTargets";
+import { AIM_IDS } from "./data/aims";
 import { ACTIVE_THRESHOLD, MAX_ACTIVE_POINTS, SUBTLE_THRESHOLD } from "./energyDetection";
 
 const STYLES = new Set(["hatha", "vinyasa", "yin", "kundalini", "restorative", "tantra"]);
@@ -193,6 +195,39 @@ export function validatePoses(
       }
     }
 
+    // Modern anatomy + organ note layer. Muscles are labels for the pose
+    // shape; organ notes never claim treatment or detox.
+    const bt = pose.bodyTargets;
+    if (!bt) {
+      errors.push(`${tag}: bodyTargets is missing`);
+    } else {
+      if (!Array.isArray(bt.muscles) || !Array.isArray(bt.organs)) {
+        errors.push(`${tag}: bodyTargets must have muscles and organs arrays`);
+      } else {
+        const muscleIds = new Set<string>(MUSCLE_GROUPS.map((m) => m.id));
+        const organIds = new Set<string>(ORGAN_AREAS.map((o) => o.id));
+        if (bt.muscles.length > 6) errors.push(`${tag}: bodyTargets.muscles has more than 6 entries`);
+        const seenMuscles = new Set<string>();
+        for (const m of bt.muscles) {
+          if (!muscleIds.has(m.group)) errors.push(`${tag}: unknown muscle group "${m.group}"`);
+          if (seenMuscles.has(m.group)) errors.push(`${tag}: duplicate muscle group "${m.group}"`);
+          seenMuscles.add(m.group);
+          if (!MUSCLE_ROLES.has(m.role)) errors.push(`${tag}: invalid muscle role "${m.role}"`);
+        }
+        if (bt.organs.length < 1 || bt.organs.length > 3) {
+          errors.push(`${tag}: bodyTargets.organs must have 1 to 3 entries`);
+        }
+        const seenOrgans = new Set<string>();
+        for (const o of bt.organs) {
+          if (!organIds.has(o.area)) errors.push(`${tag}: unknown organ area "${o.area}"`);
+          if (seenOrgans.has(o.area)) errors.push(`${tag}: duplicate organ area "${o.area}"`);
+          seenOrgans.add(o.area);
+          if (!ORGAN_KINDS.has(o.kind)) errors.push(`${tag}: invalid organ note kind "${o.kind}"`);
+          if (!nonEmpty(o.note)) errors.push(`${tag}: organ note for ${o.area} is empty`);
+        }
+      }
+    }
+
     // Traditional channel openings (meridian layer). Always symbolic.
     if (!Array.isArray(pose.meridianOpenings) || pose.meridianOpenings.length === 0) {
       errors.push(`${tag}: meridianOpenings must be a non-empty array`);
@@ -248,6 +283,9 @@ export function validatePoses(
   for (const id of Object.keys(MERIDIAN_PROFILES)) {
     if (!seenIds.has(id)) errors.push(`meridianProfiles: profile for unknown pose "${id}"`);
   }
+  for (const id of Object.keys(BODY_TARGETS)) {
+    if (!seenIds.has(id)) errors.push(`bodyTargets: targets for unknown pose "${id}"`);
+  }
 
   return errors;
 }
@@ -255,6 +293,9 @@ export function validatePoses(
 const SEQUENCE_LEVELS = new Set(["beginner", "mixed", "intermediate"]);
 const BREATH_KINDS = new Set(["inhale", "hold-in", "exhale", "hold-out"]);
 const BREATH_LABELS = new Set(["traditional", "modern"]);
+const MUSCLE_ROLES = new Set(["stretch", "strengthen", "stabilize"]);
+const ORGAN_KINDS = new Set(["mechanical", "research", "traditional"]);
+const AIM_SET = new Set<string>(AIM_IDS);
 
 // Curated practice sequences must only reference real poses, with no repeats.
 export function validateSequences(poses: Pose[], sequences: PracticeSequence[]): string[] {
@@ -271,6 +312,18 @@ export function validateSequences(poses: Pose[], sequences: PracticeSequence[]):
     if (!STYLES.has(seq.style)) errors.push(`sequence ${tag}: invalid style "${seq.style}"`);
     if (!SEQUENCE_LEVELS.has(seq.level)) errors.push(`sequence ${tag}: invalid level "${seq.level}"`);
     if (!nonEmpty(seq.title) || !nonEmpty(seq.summary)) errors.push(`sequence ${tag}: missing title or summary`);
+    if (seq.aims !== undefined) {
+      if (!Array.isArray(seq.aims) || seq.aims.length === 0) {
+        errors.push(`sequence ${tag}: aims must be a non-empty array when present`);
+      } else {
+        const seenAims = new Set<string>();
+        for (const aim of seq.aims) {
+          if (!AIM_SET.has(aim)) errors.push(`sequence ${tag}: invalid aim "${aim}"`);
+          if (seenAims.has(aim)) errors.push(`sequence ${tag}: duplicate aim "${aim}"`);
+          seenAims.add(aim);
+        }
+      }
+    }
     if (!Number.isInteger(seq.suggestedBreaths) || seq.suggestedBreaths < 1 || seq.suggestedBreaths > 20) {
       errors.push(`sequence ${tag}: suggestedBreaths must be a whole number from 1 to 20`);
     }

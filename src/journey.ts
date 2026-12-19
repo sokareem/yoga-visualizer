@@ -403,6 +403,7 @@ function render(): void {
       <a href="/">Pose table</a>
       <a href="/poses.html">Pose cards</a>
       <a href="/practice.html">Guided practice</a>
+      <a href="/find.html">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html" aria-current="page">Energy journey</a>
       <a href="/breath.html">Breathwork</a>

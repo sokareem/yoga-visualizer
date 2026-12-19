@@ -20,6 +20,84 @@ export interface CenterDef {
 
 export type Style = "hatha" | "vinyasa" | "yin" | "kundalini" | "restorative" | "tantra";
 
+// Practice aims used by the Find page to match curated guides and build a
+// custom plan. Aims are categories, not diagnoses or medical indications.
+export type AimId =
+  | "warm-up"
+  | "cool-down"
+  | "strength"
+  | "flexibility"
+  | "balance"
+  | "core"
+  | "back-care"
+  | "desk-reset"
+  | "calm"
+  | "sleep"
+  | "vital-force"
+  | "light-body";
+
+// Muscle groups and organ / body areas for the body-target layer. Muscle
+// roles are modern anatomy labels for the shape of the pose. Organ notes are
+// mechanical, research, or traditional / symbolic. No pose treats an organ.
+export type MuscleGroupId =
+  | "neck"
+  | "shoulders"
+  | "upper-arms"
+  | "forearms-wrists"
+  | "chest"
+  | "upper-back"
+  | "lats"
+  | "lower-back"
+  | "abdominals"
+  | "deep-core"
+  | "obliques"
+  | "hip-flexors"
+  | "glutes"
+  | "hip-rotators"
+  | "adductors"
+  | "quads"
+  | "hamstrings"
+  | "calves"
+  | "ankles-feet"
+  | "pelvic-floor";
+
+export type MuscleRole = "stretch" | "strengthen" | "stabilize";
+
+export interface MuscleTarget {
+  group: MuscleGroupId;
+  role: MuscleRole;
+}
+
+export type OrganAreaId =
+  | "brain-head"
+  | "eyes"
+  | "throat"
+  | "heart-circulation"
+  | "lungs-airways"
+  | "stomach"
+  | "intestines"
+  | "liver-gallbladder"
+  | "kidneys-adrenals"
+  | "bladder-pelvis"
+  | "reproductive-pelvis"
+  | "nervous-system";
+
+// mechanical = pressure or stretch of the region (modern anatomy)
+// research = a research note, with the limit stated
+// traditional = a traditional / symbolic link, not a measured finding
+export type OrganNoteKind = "mechanical" | "research" | "traditional";
+
+export interface OrganTarget {
+  area: OrganAreaId;
+  kind: OrganNoteKind;
+  note: string;
+}
+
+export interface PoseBodyTargets {
+  muscles: MuscleTarget[];
+  organs: OrganTarget[];
+}
+
 export type Difficulty = "beginner" | "intermediate" | "advanced";
 
 export type SourceType = "traditional" | "research";
@@ -205,6 +283,7 @@ export interface PoseBase {
 export interface Pose extends PoseBase {
   meridianOpenings: MeridianOpening[];
   emotions: PoseEmotions;
+  bodyTargets: PoseBodyTargets;
 }
 
 export interface BreathPatternDef {
@@ -247,4 +326,5 @@ export interface PracticeSequence {
   suggestedBreaths: number; // suggested slow breaths per pose, if comfortable
   breathPattern?: SequenceBreathPattern; // optional override for every pose in this sequence
   poses: string[]; // pose ids from the 75-pose library
+  aims?: AimId[]; // optional Find-page categories this sequence fits
 }

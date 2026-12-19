@@ -9,7 +9,10 @@ import {
   STYLE_NOTES,
   KUNDALINI_NOTE,
   TANTRA_NOTE,
+  GENTLE_KUMBHAKA,
+  GENTLE_KUMBHAKA_ID,
 } from "./data/sequences";
+import { renderBodyTargets } from "./bodyTargetsView";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { meridianSvg, channelChips } from "./meridianDiagram";
@@ -30,6 +33,44 @@ const esc = (s: string): string =>
 const poseById = new Map(POSES.map((p) => [p.id, p]));
 const centerById = new Map(CENTERS.map((c) => [c.id, c]));
 const patternById = new Map(BREATH_PATTERNS.map((p) => [p.id, p]));
+
+// Built-in sequences plus an optional custom guide from the Find page
+// (?plan=pose,ids&title=...&style=...&breaths=...&pattern=...).
+const CUSTOM_SEQUENCE_ID = "custom-guide";
+const runtimeSequences: PracticeSequence[] = [...PRACTICE_SEQUENCES];
+
+function customSequenceFromParams(params: URLSearchParams): PracticeSequence | null {
+  const rawPlan = params.get("plan");
+  if (!rawPlan) return null;
+  const ids: string[] = [];
+  for (const part of rawPlan.split(",")) {
+    const id = part.trim();
+    if (poseById.has(id) && !ids.includes(id)) ids.push(id);
+  }
+  const limited = ids.slice(0, 12);
+  if (limited.length < 2) return null;
+  const title = ((params.get("title") ?? "").trim() || "Custom guide").slice(0, 88);
+  const reqStyle = params.get("style") as Style | null;
+  const style: Style = reqStyle && STYLE_ORDER.includes(reqStyle) ? reqStyle : "hatha";
+  const rawBreaths = Number(params.get("breaths"));
+  const suggestedBreaths = Number.isFinite(rawBreaths)
+    ? Math.min(10, Math.max(1, Math.round(rawBreaths)))
+    : 4;
+  const breathPattern =
+    params.get("pattern") === GENTLE_KUMBHAKA_ID ? GENTLE_KUMBHAKA : undefined;
+  const anyNonBeginner = limited.some((id) => poseById.get(id)?.difficulty !== "beginner");
+  return {
+    id: CUSTOM_SEQUENCE_ID,
+    style,
+    title,
+    level: anyNonBeginner ? "mixed" : "beginner",
+    summary:
+      "Custom guide from the Find page. Poses were chosen by the rule-based planner from this 75-pose library. It is a general plan, not a personal medical or yoga prescription. Move gently, use the modifications shown, and skip anything that does not feel safe today.",
+    suggestedBreaths,
+    breathPattern,
+    poses: limited,
+  };
+}
 
 const centerColor = (id: CenterId): string => `hsl(${centerById.get(id)?.hue ?? 0} 75% 55%)`;
 
@@ -356,6 +397,10 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
             <h3>Energy flow <span class="badge badge-traditional">Traditional / symbolic</span></h3>
             <p class="small"><strong>${esc(pose.energyFlow.name)}</strong> — ${esc(pose.energyFlow.description)}</p>
           </div>
+          <details class="small slide-details body-targets-details">
+            <summary>Muscles and organs <span class="badge badge-anatomy">Modern anatomy</span></summary>
+            ${renderBodyTargets(pose, { heading: false, compact: true })}
+          </details>
           <p class="small"><strong>Breath cue:</strong> ${esc(pat?.name ?? pose.breathCue.pattern)} · ${pose.breathCue.inhaleSeconds}s in / ${pose.breathCue.exhaleSeconds}s out. ${esc(pose.breathCue.instruction)}</p>
           ${seqLine}
           <p class="small"><strong>Suggested stay:</strong> ${esc(holdText(effPhases, seq.suggestedBreaths, seq))}, if comfortable.${pose.sides === 2 ? " This pose is practiced on the left and right sides; the timer alternates sides for you." : ""} Press Start to let the pose advance with the breath, or swipe or press Next at any time.</p>
@@ -1011,11 +1056,22 @@ function initSwipe(viewport: HTMLElement): void {
 
 // ---------- Rendering ----------
 
+function clearCustomParams(url: URL): void {
+  for (const key of ["plan", "title", "style", "breaths", "pattern"]) url.searchParams.delete(key);
+}
+
 function updateUrl(seq: PracticeSequence | null): void {
   try {
     const url = new URL(window.location.href);
-    if (seq) url.searchParams.set("sequence", seq.id);
-    else url.searchParams.delete("sequence");
+    url.searchParams.delete("sequence");
+    if (seq && seq.id === CUSTOM_SEQUENCE_ID) {
+      // Keep the plan parameters so a reload rebuilds the same custom guide.
+    } else if (seq) {
+      clearCustomParams(url);
+      url.searchParams.set("sequence", seq.id);
+    } else {
+      clearCustomParams(url);
+    }
     window.history.replaceState(null, "", url.toString());
   } catch {
     /* ignore URL update failures */
@@ -1040,7 +1096,7 @@ function renderSequenceList(): void {
   if (note) note.textContent = STYLE_NOTES[activeStyle];
   if (!host) return;
 
-  const seqs = PRACTICE_SEQUENCES.filter((s) => s.style === activeStyle);
+  const seqs = runtimeSequences.filter((s) => s.style === activeStyle);
   if (seqs.length === 0) {
     host.innerHTML = `
       <div class="sequence-empty" role="note">
@@ -1061,6 +1117,7 @@ function renderSequenceList(): void {
         <article class="sequence-card ${isActive ? "is-active" : ""}">
           <div class="sequence-head">
             <h3>${esc(seq.title)}</h3>
+            ${seq.id === CUSTOM_SEQUENCE_ID ? `<span class="badge badge-diff">Custom guide</span>` : ""}
             <span class="badge badge-diff">${esc(seq.level)}</span>
           </div>
           <p class="muted small">${seq.poses.length} poses · suggested ${seq.suggestedBreaths} slow breaths per pose</p>
@@ -1074,7 +1131,7 @@ function renderSequenceList(): void {
 
   host.querySelectorAll<HTMLButtonElement>("[data-sequence]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const seq = PRACTICE_SEQUENCES.find((s) => s.id === btn.dataset.sequence);
+      const seq = runtimeSequences.find((s) => s.id === btn.dataset.sequence);
       if (seq) selectSequence(seq, true);
     });
   });
@@ -1107,7 +1164,7 @@ function renderStage(): void {
       <div class="practice-main">
         <div class="sequence-bar">
           <div>
-            <h2 id="seq-title">${esc(seq.title)}</h2>
+            <h2 id="seq-title">${esc(seq.title)} ${seq.id === CUSTOM_SEQUENCE_ID ? `<span class="badge badge-diff">Custom guide · rule-based</span>` : ""}</h2>
             <p class="muted small">${esc(STYLE_LABELS[seq.style])} · ${esc(seq.level)} · ${esc(seq.summary)}</p>
             ${seqBreathNote}
           </div>
@@ -1299,7 +1356,7 @@ function selectSequence(seq: PracticeSequence, scroll: boolean): void {
 function selectStyle(style: Style): void {
   activeStyle = style;
   renderStyleTabs();
-  const seqs = PRACTICE_SEQUENCES.filter((s) => s.style === style);
+  const seqs = runtimeSequences.filter((s) => s.style === style);
   if (seqs.length > 0) {
     selectSequence(seqs[0], false);
   } else {
@@ -1342,6 +1399,7 @@ function render(): void {
       <a href="/">Pose table</a>
       <a href="/poses.html">Pose cards</a>
       <a href="/practice.html" aria-current="page">Guided practice</a>
+      <a href="/find.html">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
       <a href="/breath.html">Breathwork</a>
@@ -1358,7 +1416,8 @@ function render(): void {
         or resume at any time, or swipe and use Previous/Next by hand.         Crystal bowl chimes mark each breath
         phase, pose change, and side change. One-sided poses alternate left and right so you cover both sides.
         For a seated session with no poses, open <a href="/meditation.html">Guided meditation</a>.
-        For Tantric Hatha context, open the <a href="/tantra.html">Tantra guide</a>. Breathe at your own pace.
+        For Tantric Hatha context, open the <a href="/tantra.html">Tantra guide</a>.
+        To search by muscle, organ, or aim and get a custom guide, open <a href="/find.html">Find a practice</a>. Breathe at your own pace.
       </p>
     </header>
     <section class="safety compact" role="note" aria-label="Safety notice">
@@ -1377,7 +1436,7 @@ function render(): void {
     <section class="panel" aria-label="About the sequences and tradition">
       <div>
         <h2>How these sequences work</h2>
-        <p class="small">Each sequence is a curated order of existing poses from the 75-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses such as Child's Pose and Corpse Pose at the end of a flow). Kundalini and Tantra sequences pair shared library shapes with a gentle traditional pranayama hold. When a sequence sets its own breath pattern, the timer follows that sequence pattern instead, including any gentle holds. The timer resets to the new pose's first inhale when the pose changes and has Start/Pause/Resume, Reset, and Exit practice controls.</p>
+        <p class="small">Each sequence is a curated order of existing poses from the 75-pose library. Every slide uses that pose's own breath cue, difficulty, modifications, and labels. A custom guide from the <a href="/find.html">Find a practice</a> page opens here with a rule-based label and uses poses chosen from the same library. Hatha, Vinyasa, Yin, and Restorative sequences draw on poses with those style tags (with shared rest poses such as Child's Pose and Corpse Pose at the end of a flow). Kundalini and Tantra sequences pair shared library shapes with a gentle traditional pranayama hold. When a sequence sets its own breath pattern, the timer follows that sequence pattern instead, including any gentle holds. The timer resets to the new pose's first inhale when the pose changes and has Start/Pause/Resume, Reset, and Exit practice controls.</p>
         <p class="small">Every slide's active energy points come from the same symbolic rule-based detector used on the pose cards and table (threshold 0.40). <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Energy points, energy flow, channel links, and emotions are traditional / symbolic maps, not measurements. Current evidence does not show meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019); <a href="/channels.html#research-findings">read the cited research notes</a>. Swipe or use the arrow keys to move through the slides; follow the breath only as much as feels comfortable.</p>
       </div>
       <div>
@@ -1404,8 +1463,11 @@ function render(): void {
   });
 
   const params = new URLSearchParams(window.location.search);
-  const requested = PRACTICE_SEQUENCES.find((s) => s.id === params.get("sequence"));
-  const initial = requested ?? PRACTICE_SEQUENCES.find((s) => s.style === "hatha") ?? PRACTICE_SEQUENCES[0];
+  const customRequested = customSequenceFromParams(params);
+  if (customRequested) runtimeSequences.unshift(customRequested);
+  const requested = runtimeSequences.find((s) => s.id === params.get("sequence"));
+  const initial =
+    customRequested ?? requested ?? runtimeSequences.find((s) => s.style === "hatha") ?? runtimeSequences[0];
   activeStyle = initial.style;
   renderStyleTabs();
   selectSequence(initial, false);

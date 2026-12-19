@@ -118,10 +118,18 @@ for channel research items: `unproven` (**Not established / unsupported**).
 
 - `src/energyDetection.ts` refines the curated Hatha chakra scores with symbolic rules from energy flow, spine-line orientation, breath cue, and traditional channel links (a symbolic TCM–chakra cross-map). It is traditional / symbolic only, never a measurement or body scan. See `RESEARCH.md` section 12.
 - Bands: Strong 0.75+, Moderate 0.55–0.74, Gentle 0.40–0.54 (active), Subtle 0.25–0.39, Quiet below 0.25 or unlisted. At most 5 centers per pose and at least 1 active center (0.40+), enforced by `src/validation.ts`.
-- UI shows the band badge, detection basis, and collapsible per-center reasons on the table, pose cards, and practice slides. Overlays draw active nodes filled, subtle points as open rings, and quiet centers as dashed rings. `public/data/manifest.json` exports the detector thresholds and method (schema 1.6.0).
+- UI shows the band badge, detection basis, and collapsible per-center reasons on the table, pose cards, and practice slides. Overlays draw active nodes filled, subtle points as open rings, and quiet centers as dashed rings. `public/data/manifest.json` exports the detector thresholds and method (schema 1.7.0).
 
 ## Rules for edits
 
 1. Never invent a study. If you cannot verify the source, do not set `sourceType: "research"`.
 2. Keep the physiology layer to direction + plain language ("HRV tending up"), unless a cited formula exists.
 3. The energy layer stays `sourceType: "traditional"`. It is symbolic, not measured.
+
+## 13. Body targets, prana, and the light body (review notes)
+
+- `src/data/bodyTargets.ts` labels muscle roles (`stretch`, `strengthen`, `stabilize`) from the visible pose shape. These are modern anatomy teaching labels, not EMG or motion-capture measurements. Review a pose if its role labels look wrong for the shape.
+- Organ notes are `mechanical` (pressure / stretch / breath effect in a region), `research` (cited finding with its limit stated), or `traditional` (TCM or yogic link, symbolic). Research notes reuse existing sources: Baskaran et al. 2006 and Jasien et al. 2015 for eye pressure in inversions; ACSM guidelines for heart-rate response to muscle work; Zaccaro et al. 2018 and Pascoe et al. 2017 for slow breathing, rest, and autonomic / stress measures. No note claims detox, healing, or organ treatment. Notes that mention traditional organ links include a plain "no measured organ effect" or "no detox claim" limit.
+- Prana / vital force and the light (etheric / subtle) body are traditional concepts, not measurable anatomy. The Find page labels both aims **Traditional / symbolic**, states the limits in the aim description and planner summary, and shows slow-breathing research beside the traditional framing. Do not add claims of measurable vital force, kundalini awakening, or building or seeing a light body.
+- The custom-guide planner (`src/search.ts`) is deterministic and rule-based, uses only pose ids from this library, and gives a reason for each pose. It is not AI, not a diagnosis, and not a personal prescription. Any new aim pool must use real pose ids (checked by `npm run validate`), and any new aim must have a seed guide.
+- Find page export: `public/data/find.json` plus `bodyTargets` in `poses.json` and `aims` in `sequences.json`; manifest schema `1.7.0`.

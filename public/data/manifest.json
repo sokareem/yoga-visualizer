@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.6.0",
+  "schemaVersion": "1.7.0",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Yoga Visualizer contributors, with respect to the traditions these practices come from.",
@@ -23,7 +23,23 @@
     "channels": 14,
     "acupoints": 33,
     "channelResearchNotes": 13,
-    "sequences": 10
+    "sequences": 19,
+    "aims": 12,
+    "muscleGroups": 20,
+    "organAreas": 12
+  },
+  "find": {
+    "method": "Keyword and facet search over names, body targets, aims, benefits, styles, breath cues, and symbolic energy/channel labels, with weighted sorting, curated-guide matching, and a deterministic rule-based custom-guide planner.",
+    "plannerUsesOnlyLibraryPoses": true,
+    "honesty": "Prana, vital force, the light (etheric) body, chakras, and nadis are traditional / symbolic ideas. They are not measured anatomy. Research notes on slow breathing and yoga are separate and labelled. No pose or practice here detoxifies, heals, or treats an organ or a disease.",
+    "sortOptions": [
+      "best",
+      "easiest",
+      "hardest",
+      "energy",
+      "focus",
+      "name"
+    ]
   },
   "activeEnergyPointDetector": {
     "symbolic": true,
@@ -43,6 +59,7 @@
     "breathPatterns.json",
     "channels.json",
     "sequences.json",
+    "find.json",
     "evidence.json"
   ]
 }

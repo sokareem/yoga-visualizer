@@ -1,6 +1,6 @@
 {
   "license": "CC-BY-4.0",
-  "note": "Energy-center scores, channel links, and traditional emotions are traditional / symbolic. The emotions.research note and physiology effects are research notes. Check sources before reuse.",
+  "note": "Energy-center scores, channel links, and traditional emotions are traditional / symbolic. The emotions.research note and physiology effects are research notes. bodyTargets holds modern anatomy muscle roles (stretch, strengthen, stabilize) and organ notes (mechanical, research, or traditional / symbolic). Check sources before reuse.",
   "evidenceLabels": {
     "well-studied": "Repeated research support in published physiology studies.",
     "emerging": "Some research, but still limited, debated, or model-based.",
@@ -191,6 +191,42 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "quads",
+            "role": "stabilize"
+          },
+          {
+            "group": "glutes",
+            "role": "stabilize"
+          },
+          {
+            "group": "lower-back",
+            "role": "stabilize"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "strengthen"
+          },
+          {
+            "group": "shoulders",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Upright posture lets the rib cage and diaphragm move with the breath."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "Slow nasal breathing is linked with higher heart-rate variability (HRV) in lab studies (Zaccaro et al. 2018)."
+          }
+        ]
       }
     },
     {
@@ -385,6 +421,46 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Arms overhead and an open chest give the rib cage more room."
+          }
+        ]
       }
     },
     {
@@ -579,6 +655,46 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "strengthen"
+          },
+          {
+            "group": "obliques",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Open arms widen the chest and upper ribs."
+          }
+        ]
       }
     },
     {
@@ -772,6 +888,42 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "quads",
+            "role": "stabilize"
+          },
+          {
+            "group": "glutes",
+            "role": "stabilize"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "strengthen"
+          }
+        ],
+        "organs": [
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Single-leg balance trains balance sensors and attention."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "Steady balance with slow breath is linked with calmer autonomic measures."
+          }
+        ]
       }
     },
     {
@@ -958,6 +1110,42 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "lower-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "shoulders",
+            "role": "strengthen"
+          },
+          {
+            "group": "calves",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Effort raises breathing demand; keep the breath steady."
+          }
+        ]
       }
     },
     {
@@ -1152,6 +1340,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "obliques",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "quads",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Open chest and side waist make room for the breath."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Side stretch and mild twist press the belly gently."
+          },
+          {
+            "area": "liver-gallbladder",
+            "kind": "traditional",
+            "note": "TCM channel maps link twists with the liver and gallbladder; no study shows a measured organ effect."
+          }
+        ]
       }
     },
     {
@@ -1340,6 +1573,46 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "hamstrings",
+            "role": "strengthen"
+          },
+          {
+            "group": "lower-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "calves",
+            "role": "stabilize"
+          },
+          {
+            "group": "shoulders",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "mechanical",
+            "note": "Balance under effort trains focus and steady breathing."
+          }
+        ]
       }
     },
     {
@@ -1525,6 +1798,46 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "quads",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Lifting the chest opens the front ribs."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          }
+        ]
       }
     },
     {
@@ -1718,6 +2031,46 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Crossed limbs and balance train balance sensors and focus."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Wrapped arms stretch the upper back and ribs."
+          }
+        ]
       }
     },
     {
@@ -1921,6 +2274,47 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          },
+          {
+            "group": "neck",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "Head-below-heart positions can raise eye pressure briefly; skip with glaucoma or eye conditions."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Head below the heart changes blood flow and pressure at the head."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "Slow breathing and restful shapes are linked with calmer autonomic measures such as HRV in reviews; effect size varies (Zaccaro et al. 2018)."
+          }
+        ]
       }
     },
     {
@@ -2125,6 +2519,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "lats",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "Head-down poses raise eye pressure in studies (Baskaran et al. 2006; Jasien et al. 2015); skip with glaucoma or eye conditions."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "A head-below-heart shape changes pressure at the head."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The inverted shape and steady breath expand the back ribs."
+          }
+        ]
       }
     },
     {
@@ -2321,6 +2760,47 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "Slow breathing and restful shapes are linked with calmer autonomic measures such as HRV in reviews; effect size varies (Zaccaro et al. 2018)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The belly rests on the thighs; breath moves into the back ribs."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "Gentle pressure from the thighs on the belly."
+          }
+        ]
       }
     },
     {
@@ -2506,6 +2986,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "lower-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Lifting the chest opens the front ribs."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The belly presses into the floor."
+          },
+          {
+            "area": "kidneys-adrenals",
+            "kind": "mechanical",
+            "note": "Lower-back extension moves the region around the kidneys; no kidney treatment claim."
+          }
+        ]
       }
     },
     {
@@ -2704,6 +3229,46 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "hamstrings",
+            "role": "strengthen"
+          },
+          {
+            "group": "lower-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Lifting the chest widens the front rib cage."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "A mild inversion; slow breathing in resting shapes is linked with HRV changes (Zaccaro et al. 2018)."
+          }
+        ]
       }
     },
     {
@@ -2895,6 +3460,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          },
+          {
+            "group": "abdominals",
+            "role": "stretch"
+          },
+          {
+            "group": "neck",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "Alternating arch and round gently moves the belly wall."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Slow spinal movement moves the abdomen gently."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Arch opens the chest; round folds the ribs."
+          }
+        ]
       }
     },
     {
@@ -3099,6 +3709,26 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [],
+        "organs": [
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "Rest and slow breathing are linked with lower stress markers and calmer autonomic measures (Pascoe et al. 2017; Zaccaro et al. 2018)."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Rest and slow breathing lower heart rate in lab studies; effect size varies."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Rest with soft attention; no measured brain change is claimed."
+          }
+        ]
       }
     },
     {
@@ -3295,6 +3925,43 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "abdominals",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "Legs-up pose is gentler than headstand but can raise eye pressure slightly; skip with glaucoma (Jasien et al. 2015)."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Legs above the heart briefly changes blood flow and pressure; it is not a treatment."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "A restful inversion with slow breath is linked with calm (Zaccaro et al. 2018)."
+          }
+        ]
       }
     },
     {
@@ -3490,6 +4157,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "lower-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "hamstrings",
+            "role": "strengthen"
+          },
+          {
+            "group": "shoulders",
+            "role": "strengthen"
+          },
+          {
+            "group": "neck",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "Lifting the chest and legs presses the belly toward the floor."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Pressure on the lower belly is gentle and brief."
+          },
+          {
+            "area": "kidneys-adrenals",
+            "kind": "mechanical",
+            "note": "Back extension moves the kidney region; no organ treatment claim."
+          }
+        ]
       }
     },
     {
@@ -3682,6 +4394,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "obliques",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The twist gently presses the belly."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Traditional teachers link twists with digestion; the pressure here is mechanical."
+          },
+          {
+            "area": "liver-gallbladder",
+            "kind": "traditional",
+            "note": "TCM channel maps link twists with the liver and gallbladder; no study shows a measured organ effect."
+          }
+        ]
       }
     },
     {
@@ -3879,6 +4636,47 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The fold presses the belly gently."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Forward folds move the abdomen; no detox claim."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "A forward fold with a long exhale is linked with calmer HRV measures (Zaccaro et al. 2018)."
+          }
+        ]
       }
     },
     {
@@ -4082,6 +4880,38 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          },
+          {
+            "group": "lower-back",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "An upright seat lets the rib cage and belly move with the breath."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "A comfortable seat with slow breathing is linked with calm and higher HRV (Zaccaro et al. 2018)."
+          }
+        ]
       }
     },
     {
@@ -4267,6 +5097,37 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "quads",
+            "role": "stabilize"
+          },
+          {
+            "group": "shoulders",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "A tall spine gives the ribs room to move with the breath."
+          }
+        ]
       }
     },
     {
@@ -4453,6 +5314,47 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "abdominals",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "strengthen"
+          },
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "lower-back",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "Strong core work raises pressure in the belly."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Holding the shape challenges steady breathing."
+          }
+        ]
       }
     },
     {
@@ -4653,6 +5555,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "obliques",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The twist presses the belly gently."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Traditional teachers say twists aid digestion after meals; the effect shown is mechanical pressure."
+          },
+          {
+            "area": "liver-gallbladder",
+            "kind": "traditional",
+            "note": "TCM channel maps link twists with the liver and gallbladder; no study shows a measured organ effect."
+          }
+        ]
       }
     },
     {
@@ -4840,6 +5787,43 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "pelvic-floor",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "reproductive-pelvis",
+            "kind": "mechanical",
+            "note": "Stretches the inner pelvis and groin; traditional practice links it with pelvic-floor awareness."
+          },
+          {
+            "area": "bladder-pelvis",
+            "kind": "mechanical",
+            "note": "Gentle pressure in the pelvic region."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "A grounded seat with slow breath is linked with calm."
+          }
+        ]
       }
     },
     {
@@ -5007,6 +5991,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "obliques",
+            "role": "stabilize"
+          },
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Single-leg balance trains balance sensors and focus."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The open side body widens the ribs."
+          }
+        ]
       }
     },
     {
@@ -5175,6 +6204,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "obliques",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "Twist and fold press the belly gently."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Rotation moves the abdomen; no detox claim."
+          },
+          {
+            "area": "liver-gallbladder",
+            "kind": "traditional",
+            "note": "TCM channel maps link twists with the liver and gallbladder; no study shows a measured organ effect."
+          }
+        ]
       }
     },
     {
@@ -5342,6 +6416,47 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "A head-below-heart fold can raise eye pressure briefly; skip with glaucoma."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Head below the heart changes pressure at the head."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "A wide fold with a long exhale is linked with calm."
+          }
+        ]
       }
     },
     {
@@ -5509,6 +6624,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "obliques",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The open side waist and chest give the ribs room."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "Side bend and gentle twist compress one side of the belly."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          }
+        ]
       }
     },
     {
@@ -5676,6 +6836,51 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The thighs fold against the belly."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "A deep squat raises pressure in the lower abdomen."
+          },
+          {
+            "area": "bladder-pelvis",
+            "kind": "mechanical",
+            "note": "A squat presses the pelvis and pelvic floor."
+          }
+        ]
       }
     },
     {
@@ -5842,6 +7047,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          },
+          {
+            "group": "lower-back",
+            "role": "strengthen"
+          }
+        ],
+        "organs": [
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Balance and backbend train focus under effort."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The open chest widens the front ribs."
+          }
+        ]
       }
     },
     {
@@ -6016,6 +7266,46 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "lats",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          },
+          {
+            "group": "lower-back",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Arms overhead lift the rib cage and widen the chest."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Gentle movement raises heart rate and blood flow to working muscles (ACSM)."
+          }
+        ]
       }
     },
     {
@@ -6184,6 +7474,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "obliques",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "A deep twist and lunge press the belly."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Rotation moves the abdomen; no detox claim."
+          },
+          {
+            "area": "liver-gallbladder",
+            "kind": "traditional",
+            "note": "TCM channel maps link twists with the liver and gallbladder; no study shows a measured organ effect."
+          }
+        ]
       }
     },
     {
@@ -6350,6 +7685,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "abdominals",
+            "role": "strengthen"
+          },
+          {
+            "group": "shoulders",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "forearms-wrists",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "strengthen"
+          }
+        ],
+        "organs": [
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "Head-down balance can raise eye pressure; skip with glaucoma or eye conditions."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Head-down balance changes pressure at the head."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The tuck tightens the belly."
+          }
+        ]
       }
     },
     {
@@ -6507,6 +7887,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "chest",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "abdominals",
+            "role": "strengthen"
+          },
+          {
+            "group": "shoulders",
+            "role": "stabilize"
+          },
+          {
+            "group": "quads",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "A strong plank line with steady breath loads the chest and shoulders."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "Core work raises belly pressure."
+          }
+        ]
       }
     },
     {
@@ -6673,6 +8098,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "abdominals",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Lifting the chest opens the front ribs."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The front of the belly stretches."
+          },
+          {
+            "area": "kidneys-adrenals",
+            "kind": "mechanical",
+            "note": "Lower-back extension moves the kidney region; no organ treatment claim."
+          }
+        ]
       }
     },
     {
@@ -6839,6 +8309,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "lower-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "hamstrings",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The chest opens and the ribs lift."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The belly presses into the floor."
+          },
+          {
+            "area": "kidneys-adrenals",
+            "kind": "mechanical",
+            "note": "Strong back extension moves the kidney region; no organ treatment claim."
+          }
+        ]
       }
     },
     {
@@ -7005,6 +8520,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "quads",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "abdominals",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The chest opens deeply and the ribs lift."
+          },
+          {
+            "area": "throat",
+            "kind": "mechanical",
+            "note": "The front of the neck stretches; no study shows thyroid changes."
+          },
+          {
+            "area": "kidneys-adrenals",
+            "kind": "mechanical",
+            "note": "Lower-back extension moves the kidney region; no organ treatment claim."
+          }
+        ]
       }
     },
     {
@@ -7171,6 +8731,43 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "neck",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          }
+        ],
+        "organs": [
+          {
+            "area": "throat",
+            "kind": "mechanical",
+            "note": "The front of the throat stretches; no study shows thyroid changes."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The lifted chest widens the front ribs."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "The crown of the head rests down in the full shape; skip with neck or head problems."
+          }
+        ]
       }
     },
     {
@@ -7328,6 +8925,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "neck",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          }
+        ],
+        "organs": [
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "A full inversion raises eye pressure in studies (Baskaran et al. 2006); skip with glaucoma, neck or back problems."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "A full inversion increases pressure at the head."
+          },
+          {
+            "area": "throat",
+            "kind": "mechanical",
+            "note": "The chin lock presses the throat region."
+          }
+        ]
       }
     },
     {
@@ -7493,6 +9135,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "shoulders",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "neck",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "Shoulder stand raises eye pressure in studies (Baskaran et al. 2006); skip with glaucoma, neck or back problems."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "An inverted shape increases pressure at the head."
+          },
+          {
+            "area": "throat",
+            "kind": "mechanical",
+            "note": "Chin-to-chest press compresses the throat region; no thyroid claim."
+          }
+        ]
       }
     },
     {
@@ -7659,6 +9346,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The chest opens wide and the ribs lift."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "An inverted backbend raises heart rate and blood pressure briefly (ACSM)."
+          },
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "Head-below-heart inversions raise eye pressure; skip with glaucoma or eye conditions."
+          }
+        ]
       }
     },
     {
@@ -7834,6 +9566,47 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "pelvic-floor",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "reproductive-pelvis",
+            "kind": "mechanical",
+            "note": "Gently opens the inner pelvis and groin."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Reclining opens the chest for fuller breathing."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "Rest with slow breath is linked with calmer HRV measures (Zaccaro et al. 2018)."
+          }
+        ]
       }
     },
     {
@@ -8011,6 +9784,51 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "quads",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          }
+        ],
+        "organs": [
+          {
+            "area": "reproductive-pelvis",
+            "kind": "mechanical",
+            "note": "Deep hip opening stretches the outer pelvis and groin."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The backbend opens the chest."
+          },
+          {
+            "area": "kidneys-adrenals",
+            "kind": "mechanical",
+            "note": "The backbend moves the kidney region; no organ treatment claim."
+          }
+        ]
       }
     },
     {
@@ -8178,6 +9996,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "shoulders",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "abdominals",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "neck",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "Headstand raises eye pressure in studies (Baskaran et al. 2006); skip with glaucoma, neck or back problems."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Headstand changes blood flow and pressure at the head."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Inversion changes blood pressure at the head and heart."
+          }
+        ]
       }
     },
     {
@@ -8345,6 +10208,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The fold presses the belly gently."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Forward folds move the abdomen; no detox claim."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "A seated fold with a long exhale is linked with calm."
+          }
+        ]
       }
     },
     {
@@ -8519,6 +10427,47 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The fold presses the belly gently."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "The wide fold moves the abdomen; no detox claim."
+          },
+          {
+            "area": "reproductive-pelvis",
+            "kind": "mechanical",
+            "note": "The wide-leg fold stretches the inner pelvis and groin."
+          }
+        ]
       }
     },
     {
@@ -8684,6 +10633,42 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          },
+          {
+            "group": "lower-back",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "An upright seat gives the ribs room to move with the breath."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "A steady seat with slow breath is linked with calm."
+          }
+        ]
       }
     },
     {
@@ -8850,6 +10835,38 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "quads",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          },
+          {
+            "group": "lower-back",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "An upright kneeling seat leaves the belly free to move with the breath."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "A tall spine gives the ribs room to move."
+          }
+        ]
       }
     },
     {
@@ -9025,6 +11042,46 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-arms",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "reproductive-pelvis",
+            "kind": "mechanical",
+            "note": "Deep hip rotation stretches the outer pelvis."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The top arm stretches the chest and ribs."
+          }
+        ]
       }
     },
     {
@@ -9193,6 +11250,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "shoulders",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "lower-back",
+            "role": "stabilize"
+          },
+          {
+            "group": "neck",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "Head-down poses raise eye pressure in studies (Baskaran et al. 2006; Jasien et al. 2015); skip with glaucoma or eye conditions."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Forearm balance changes pressure at the head."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Inversion changes blood pressure at the head and heart."
+          }
+        ]
       }
     },
     {
@@ -9360,6 +11462,47 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "forearms-wrists",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "abdominals",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The elbows press into the upper abdomen; skip after meals or with abdominal problems."
+          },
+          {
+            "area": "liver-gallbladder",
+            "kind": "mechanical",
+            "note": "Strong temporary pressure on the upper belly near the liver; no detox claim."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Pressure on the belly limits the breath; skip if you feel strain."
+          }
+        ]
       }
     },
     {
@@ -9526,6 +11669,46 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "forearms-wrists",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The elbows press into the upper abdomen; skip after meals or with abdominal problems."
+          },
+          {
+            "area": "liver-gallbladder",
+            "kind": "mechanical",
+            "note": "Strong temporary pressure near the liver; no detox claim."
+          }
+        ]
       }
     },
     {
@@ -9693,6 +11876,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "shoulders",
+            "role": "strengthen"
+          },
+          {
+            "group": "forearms-wrists",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The thighs press against the shoulders and the belly tightens."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The compact shape challenges steady breathing."
+          }
+        ]
       }
     },
     {
@@ -9860,6 +12088,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Head below the heart changes pressure at the head."
+          },
+          {
+            "area": "eyes",
+            "kind": "research",
+            "note": "A head-below-heart fold can raise eye pressure briefly; skip with glaucoma."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "A forward fold with slow breath is linked with calm."
+          }
+        ]
       }
     },
     {
@@ -10027,6 +12300,42 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Single-leg balance trains balance sensors and focus."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          }
+        ]
       }
     },
     {
@@ -10193,6 +12502,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "abdominals",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "strengthen"
+          },
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "calves",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "Balancing on the sitting bones tightens the belly."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Balance on the sitting bones trains focus."
+          }
+        ]
       }
     },
     {
@@ -10360,6 +12714,43 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "quads",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stabilize"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "An upright kneeling seat leaves the belly free to move."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "A tall spine gives the ribs room to move."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "Quiet seated breathing is linked with calm."
+          }
+        ]
       }
     },
     {
@@ -10526,6 +12917,47 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "quads",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "abdominals",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The chest opens and the ribs lift."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The reclining backbend stretches the front of the belly."
+          },
+          {
+            "area": "kidneys-adrenals",
+            "kind": "mechanical",
+            "note": "The lower back arches near the kidney region; no organ treatment claim."
+          }
+        ]
       }
     },
     {
@@ -10694,6 +13126,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "obliques",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The seated twist presses the belly gently."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Rotation moves the abdomen; no detox claim."
+          },
+          {
+            "area": "liver-gallbladder",
+            "kind": "traditional",
+            "note": "TCM channel maps link twists with the liver and gallbladder; no study shows a measured organ effect."
+          }
+        ]
       }
     },
     {
@@ -10860,6 +13337,51 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "reproductive-pelvis",
+            "kind": "mechanical",
+            "note": "The seated hip opening stretches the inner pelvis."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The seated fold presses the belly."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "The fold moves the abdomen gently."
+          }
+        ]
       }
     },
     {
@@ -11028,6 +13550,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "obliques",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "shoulders",
+            "role": "stabilize"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The twisting arm balance presses the belly."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "Twist and belly pressure challenge the breath."
+          }
+        ]
       }
     },
     {
@@ -11196,6 +13763,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "forearms-wrists",
+            "role": "strengthen"
+          },
+          {
+            "group": "obliques",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The legs hook the arm and press near the belly."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The bent shape challenges steady breathing."
+          }
+        ]
       }
     },
     {
@@ -11362,6 +13974,42 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "forearms-wrists",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The arms press against the belly inside the Lotus shape; skip if that pressure feels wrong."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          }
+        ]
       }
     },
     {
@@ -11528,6 +14176,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "forearms-wrists",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "abdominals",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "strengthen"
+          },
+          {
+            "group": "shoulders",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The tuck tightens the belly."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The compact tuck makes the breath shorter."
+          }
+        ]
       }
     },
     {
@@ -11694,6 +14387,46 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "upper-arms",
+            "role": "strengthen"
+          },
+          {
+            "group": "forearms-wrists",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The arms press down beside the hips and the belly tightens."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          }
+        ]
       }
     },
     {
@@ -11867,6 +14600,47 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-arms",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The folded shape presses the thighs against the belly."
+          },
+          {
+            "area": "reproductive-pelvis",
+            "kind": "mechanical",
+            "note": "The hip opening stretches the inner pelvis."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          }
+        ]
       }
     },
     {
@@ -12034,6 +14808,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "stretch"
+          },
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The folded shape presses the belly."
+          },
+          {
+            "area": "reproductive-pelvis",
+            "kind": "mechanical",
+            "note": "The deep hip opening stretches the inner pelvis."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "Slow, quiet breath in a resting shape is linked with calm."
+          }
+        ]
       }
     },
     {
@@ -12201,6 +15020,26 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The belly rests on the floor; breath moves into the back and sides of the ribs."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "Gentle pressure on the belly from the floor."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "Prone rest with slow breath is linked with calm."
+          }
+        ]
       }
     },
     {
@@ -12377,6 +15216,47 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "lower-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "upper-back",
+            "role": "strengthen"
+          },
+          {
+            "group": "hamstrings",
+            "role": "strengthen"
+          },
+          {
+            "group": "shoulders",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "kidneys-adrenals",
+            "kind": "mechanical",
+            "note": "One-sided back extension moves the kidney region; no organ treatment claim."
+          },
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The belly presses into the floor."
+          },
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The chest opens on one side."
+          }
+        ]
       }
     },
     {
@@ -12551,6 +15431,46 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-flexors",
+            "role": "stretch"
+          },
+          {
+            "group": "quads",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "reproductive-pelvis",
+            "kind": "mechanical",
+            "note": "The split stretches the hip flexors and inner pelvis; stop if the groin pinches."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "The long hold and balance need steady focus."
+          }
+        ]
       }
     },
     {
@@ -12717,6 +15637,47 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Meta-analyses link whole yoga practice with lower stress measures. Study quality varies and effects are modest."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "lower-back",
+            "role": "stretch"
+          },
+          {
+            "group": "upper-back",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The deep fold presses the belly."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Forward folds move the abdomen; no detox claim."
+          },
+          {
+            "area": "nervous-system",
+            "kind": "research",
+            "note": "A quiet forward fold with slow breath is linked with calm."
+          }
+        ]
       }
     },
     {
@@ -12884,6 +15845,51 @@
           "evidenceLabel": "Emerging · not pose-specific",
           "evidenceNote": "Reviews of trauma-sensitive yoga show mixed, low-certainty benefits. They do not support a mechanism of emotional release."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "hamstrings",
+            "role": "stretch"
+          },
+          {
+            "group": "obliques",
+            "role": "stretch"
+          },
+          {
+            "group": "adductors",
+            "role": "stretch"
+          },
+          {
+            "group": "chest",
+            "role": "stretch"
+          },
+          {
+            "group": "shoulders",
+            "role": "stretch"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The seated twist and fold press the belly."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Rotation moves the abdomen; no detox claim."
+          },
+          {
+            "area": "liver-gallbladder",
+            "kind": "traditional",
+            "note": "TCM channel maps link twists with the liver and gallbladder; no study shows a measured organ effect."
+          }
+        ]
       }
     },
     {
@@ -13052,6 +16058,47 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "shoulders",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "strengthen"
+          },
+          {
+            "group": "obliques",
+            "role": "strengthen"
+          },
+          {
+            "group": "glutes",
+            "role": "strengthen"
+          },
+          {
+            "group": "forearms-wrists",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "lungs-airways",
+            "kind": "mechanical",
+            "note": "The top side of the chest opens."
+          },
+          {
+            "area": "heart-circulation",
+            "kind": "research",
+            "note": "Muscle work raises heart rate and breathing rate (ACSM exercise guidelines)."
+          },
+          {
+            "area": "brain-head",
+            "kind": "mechanical",
+            "note": "Balance on one arm trains focus."
+          }
+        ]
       }
     },
     {
@@ -13218,6 +16265,51 @@
           "evidenceLabel": "Emerging · whole practice",
           "evidenceNote": "Reviews find small average benefits for anxiety from whole yoga programs. No study shows one pose releases one emotion."
         }
+      },
+      "bodyTargets": {
+        "muscles": [
+          {
+            "group": "obliques",
+            "role": "stretch"
+          },
+          {
+            "group": "hip-rotators",
+            "role": "stretch"
+          },
+          {
+            "group": "glutes",
+            "role": "stretch"
+          },
+          {
+            "group": "ankles-feet",
+            "role": "stretch"
+          },
+          {
+            "group": "quads",
+            "role": "strengthen"
+          },
+          {
+            "group": "deep-core",
+            "role": "stabilize"
+          }
+        ],
+        "organs": [
+          {
+            "area": "stomach",
+            "kind": "mechanical",
+            "note": "The deep twist in a squat presses the belly."
+          },
+          {
+            "area": "intestines",
+            "kind": "mechanical",
+            "note": "Rotation moves the abdomen; no detox claim."
+          },
+          {
+            "area": "liver-gallbladder",
+            "kind": "traditional",
+            "note": "TCM channel maps link twists with the liver and gallbladder; no study shows a measured organ effect."
+          }
+        ]
       }
     }
   ]

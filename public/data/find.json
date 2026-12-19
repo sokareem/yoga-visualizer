@@ -1,0 +1,1046 @@
+{
+  "license": "CC-BY-4.0",
+  "note": "Reference data for the Find a practice page. Muscle groups are modern anatomy labels for the pose shape. Organ notes are mechanical, research, or traditional / symbolic, and no pose claims to detoxify or treat an organ. Aims are practice categories, not medical indications. The custom-guide planner is rule-based and uses only pose ids from this library.",
+  "bodyTargetNote": "Muscle roles are modern anatomy labels based on the shape of the pose. Organ notes describe pressure, stretch, or breath effects in that region. No pose detoxifies, heals, or treats an organ. Traditional organ links are symbolic.",
+  "bodyTargetShortNote": "Muscle roles are modern anatomy labels for the pose shape. Organ notes do not claim treatment or detox. Traditional links are symbolic.",
+  "findHonestyNote": "Prana, vital force, the light (etheric) body, chakras, and nadis are traditional / symbolic ideas. They are not measured anatomy. Research notes on slow breathing and yoga are separate and labelled. No pose or practice here detoxifies, heals, or treats an organ or a disease.",
+  "plannerNote": "The custom guide comes from a rule-based planner. It reads your query and filters as keywords, picks poses only from this 75-pose library, and explains each pick. It is not AI, not a diagnosis, and not a personal yoga or medical prescription. Check with a teacher or doctor if you are unsure.",
+  "muscleRoleLabels": {
+    "stretch": "Stretch",
+    "strengthen": "Strengthen",
+    "stabilize": "Stabilize"
+  },
+  "organNoteKindLabels": {
+    "mechanical": "Mechanical note",
+    "research": "Research note",
+    "traditional": "Traditional / symbolic"
+  },
+  "aimHonestyLabels": {
+    "modern": "Modern movement",
+    "mixed": "Research + traditional",
+    "traditional-symbolic": "Traditional / symbolic"
+  },
+  "muscleGroups": [
+    {
+      "id": "neck",
+      "label": "Neck",
+      "region": "Neck",
+      "keywords": [
+        "neck",
+        "cervical"
+      ]
+    },
+    {
+      "id": "shoulders",
+      "label": "Shoulders",
+      "region": "Shoulders",
+      "keywords": [
+        "shoulder",
+        "shoulders",
+        "deltoid",
+        "deltoids",
+        "rotator cuff"
+      ]
+    },
+    {
+      "id": "upper-arms",
+      "label": "Upper arms",
+      "region": "Arms",
+      "keywords": [
+        "biceps",
+        "triceps",
+        "upper arm",
+        "upper arms"
+      ]
+    },
+    {
+      "id": "forearms-wrists",
+      "label": "Forearms and wrists",
+      "region": "Arms",
+      "keywords": [
+        "forearm",
+        "forearms",
+        "wrist",
+        "wrists",
+        "grip"
+      ]
+    },
+    {
+      "id": "chest",
+      "label": "Chest",
+      "region": "Torso",
+      "keywords": [
+        "chest",
+        "pectorals",
+        "pecs",
+        "pectoral"
+      ]
+    },
+    {
+      "id": "upper-back",
+      "label": "Upper back",
+      "region": "Back",
+      "keywords": [
+        "upper back",
+        "trapezius",
+        "traps",
+        "rhomboids",
+        "shoulder blades",
+        "between the shoulder blades",
+        "thoracic"
+      ]
+    },
+    {
+      "id": "lats",
+      "label": "Lats and side back",
+      "region": "Back",
+      "keywords": [
+        "lats",
+        "latissimus",
+        "side back"
+      ]
+    },
+    {
+      "id": "lower-back",
+      "label": "Lower back",
+      "region": "Back",
+      "keywords": [
+        "lower back",
+        "low back",
+        "lumbar",
+        "erector spinae"
+      ]
+    },
+    {
+      "id": "abdominals",
+      "label": "Abdominals",
+      "region": "Core",
+      "keywords": [
+        "abs",
+        "abdominal",
+        "abdominals",
+        "rectus abdominis"
+      ]
+    },
+    {
+      "id": "deep-core",
+      "label": "Deep core",
+      "region": "Core",
+      "keywords": [
+        "core",
+        "deep core",
+        "transverse abdominis",
+        "trunk"
+      ]
+    },
+    {
+      "id": "obliques",
+      "label": "Waist and obliques",
+      "region": "Core",
+      "keywords": [
+        "obliques",
+        "side waist",
+        "waist",
+        "side body",
+        "love handles"
+      ]
+    },
+    {
+      "id": "hip-flexors",
+      "label": "Hip flexors",
+      "region": "Hips",
+      "keywords": [
+        "hip flexor",
+        "hip flexors",
+        "psoas"
+      ]
+    },
+    {
+      "id": "glutes",
+      "label": "Glutes",
+      "region": "Hips",
+      "keywords": [
+        "glutes",
+        "glute",
+        "gluteal",
+        "buttocks",
+        "hip extensors"
+      ]
+    },
+    {
+      "id": "hip-rotators",
+      "label": "Outer hips and rotators",
+      "region": "Hips",
+      "keywords": [
+        "hip rotators",
+        "outer hips",
+        "outer hip",
+        "hip openers",
+        "piriformis"
+      ]
+    },
+    {
+      "id": "adductors",
+      "label": "Inner thighs",
+      "region": "Legs",
+      "keywords": [
+        "adductors",
+        "inner thighs",
+        "inner thigh",
+        "groin"
+      ]
+    },
+    {
+      "id": "quads",
+      "label": "Front thighs (quads)",
+      "region": "Legs",
+      "keywords": [
+        "quads",
+        "quadriceps",
+        "front thighs",
+        "front of the thighs"
+      ]
+    },
+    {
+      "id": "hamstrings",
+      "label": "Hamstrings",
+      "region": "Legs",
+      "keywords": [
+        "hamstrings",
+        "hamstring",
+        "back of the thighs",
+        "back of thighs"
+      ]
+    },
+    {
+      "id": "calves",
+      "label": "Calves",
+      "region": "Legs",
+      "keywords": [
+        "calves",
+        "calf",
+        "gastrocnemius",
+        "soleus"
+      ]
+    },
+    {
+      "id": "ankles-feet",
+      "label": "Ankles and feet",
+      "region": "Legs",
+      "keywords": [
+        "ankle",
+        "ankles",
+        "feet",
+        "foot",
+        "toes",
+        "arches"
+      ]
+    },
+    {
+      "id": "pelvic-floor",
+      "label": "Pelvic floor",
+      "region": "Pelvis",
+      "keywords": [
+        "pelvic floor",
+        "pelvic diaphragm",
+        "perineum",
+        "mula bandha"
+      ]
+    }
+  ],
+  "organAreas": [
+    {
+      "id": "brain-head",
+      "label": "Brain and head",
+      "short": "Head",
+      "keywords": [
+        "brain",
+        "head",
+        "mind",
+        "mental"
+      ]
+    },
+    {
+      "id": "eyes",
+      "label": "Eyes",
+      "short": "Eyes",
+      "keywords": [
+        "eye",
+        "eyes",
+        "vision",
+        "eye pressure",
+        "glaucoma"
+      ]
+    },
+    {
+      "id": "throat",
+      "label": "Throat and neck region",
+      "short": "Throat",
+      "keywords": [
+        "throat",
+        "voice",
+        "thyroid"
+      ]
+    },
+    {
+      "id": "heart-circulation",
+      "label": "Heart and circulation",
+      "short": "Heart",
+      "keywords": [
+        "heart",
+        "circulation",
+        "blood pressure",
+        "cardiovascular",
+        "blood flow",
+        "pulse"
+      ]
+    },
+    {
+      "id": "lungs-airways",
+      "label": "Lungs and airways",
+      "short": "Lungs",
+      "keywords": [
+        "lungs",
+        "lung",
+        "airways",
+        "respiratory",
+        "asthma"
+      ]
+    },
+    {
+      "id": "stomach",
+      "label": "Stomach and upper digestion",
+      "short": "Stomach",
+      "keywords": [
+        "stomach",
+        "digestion",
+        "digestive",
+        "upper abdomen",
+        "belly"
+      ]
+    },
+    {
+      "id": "intestines",
+      "label": "Intestines",
+      "short": "Intestines",
+      "keywords": [
+        "intestines",
+        "intestine",
+        "colon",
+        "gut",
+        "constipation",
+        "lower digestion",
+        "digestive system"
+      ]
+    },
+    {
+      "id": "liver-gallbladder",
+      "label": "Liver and gallbladder region",
+      "short": "Liver",
+      "keywords": [
+        "liver",
+        "gallbladder",
+        "detox",
+        "detoxify"
+      ]
+    },
+    {
+      "id": "kidneys-adrenals",
+      "label": "Kidneys and adrenal region",
+      "short": "Kidneys",
+      "keywords": [
+        "kidney",
+        "kidneys",
+        "adrenal",
+        "adrenals",
+        "adrenal glands"
+      ]
+    },
+    {
+      "id": "bladder-pelvis",
+      "label": "Bladder and pelvis",
+      "short": "Bladder and pelvis",
+      "keywords": [
+        "bladder",
+        "pelvis",
+        "pelvic"
+      ]
+    },
+    {
+      "id": "reproductive-pelvis",
+      "label": "Reproductive and pelvic floor region",
+      "short": "Reproductive and pelvic region",
+      "keywords": [
+        "reproductive",
+        "menstrual",
+        "period",
+        "uterus",
+        "prostate",
+        "pelvic floor"
+      ]
+    },
+    {
+      "id": "nervous-system",
+      "label": "Nervous system",
+      "short": "Nervous system",
+      "keywords": [
+        "nervous system",
+        "nervous",
+        "stress",
+        "anxiety",
+        "calm",
+        "relax",
+        "relaxation",
+        "vagus",
+        "vagal",
+        "sleep"
+      ]
+    }
+  ],
+  "aims": [
+    {
+      "id": "warm-up",
+      "label": "Warm up before exercise",
+      "short": "Warm up",
+      "description": "Gentle movement to raise blood flow and loosen the joints before exercise. This is a general warm-up, not a sport-specific one.",
+      "honesty": "modern",
+      "keywords": [
+        "warm up",
+        "warm-up",
+        "warmup",
+        "warming up",
+        "warmed up",
+        "get warmed up",
+        "get warm",
+        "warm",
+        "before exercise",
+        "before a workout",
+        "pre workout",
+        "pre-workout",
+        "get ready to exercise",
+        "mobility",
+        "wake up the body",
+        "exercise",
+        "exercising",
+        "work out",
+        "workout",
+        "gym",
+        "training",
+        "run",
+        "running",
+        "jog",
+        "jogging",
+        "sport",
+        "sports"
+      ],
+      "seedGuide": "warm-up-before-exercise",
+      "pool": [
+        "tadasana",
+        "urdhva-hastasana",
+        "marjaryasana-bitilasana",
+        "adho-mukha-svanasana",
+        "anjaneyasana",
+        "virabhadrasana-i",
+        "virabhadrasana-ii",
+        "utkatasana",
+        "balasana",
+        "savasana"
+      ],
+      "planStyle": "vinyasa",
+      "breaths": 3,
+      "honestyLabel": "Modern movement",
+      "plannerPool": [
+        "tadasana",
+        "urdhva-hastasana",
+        "marjaryasana-bitilasana",
+        "adho-mukha-svanasana",
+        "anjaneyasana",
+        "virabhadrasana-i",
+        "virabhadrasana-ii",
+        "utkatasana",
+        "balasana",
+        "savasana"
+      ]
+    },
+    {
+      "id": "cool-down",
+      "label": "Cool down and recover",
+      "short": "Cool down",
+      "description": "Quiet shapes and slower breath after exercise. Move slowly and stop if anything hurts.",
+      "honesty": "modern",
+      "keywords": [
+        "cool down",
+        "cool-down",
+        "cooldown",
+        "after exercise",
+        "after a workout",
+        "after workout",
+        "post workout",
+        "post-workout",
+        "recover",
+        "recovery",
+        "stretch after",
+        "post exercise"
+      ],
+      "seedGuide": "cool-down-and-recover",
+      "pool": [
+        "balasana",
+        "marjaryasana-bitilasana",
+        "uttanasana",
+        "anjaneyasana",
+        "setu-bandhasana",
+        "supta-matsyendrasana",
+        "viparita-karani",
+        "baddha-konasana",
+        "savasana",
+        "makarasana"
+      ],
+      "planStyle": "hatha",
+      "breaths": 5,
+      "honestyLabel": "Modern movement",
+      "plannerPool": [
+        "balasana",
+        "marjaryasana-bitilasana",
+        "uttanasana",
+        "anjaneyasana",
+        "setu-bandhasana",
+        "supta-matsyendrasana",
+        "viparita-karani",
+        "baddha-konasana",
+        "savasana",
+        "makarasana"
+      ]
+    },
+    {
+      "id": "strength",
+      "label": "Build strength",
+      "short": "Strength",
+      "description": "Shapes that load muscles. Use the modifications shown and rest between shapes as needed.",
+      "honesty": "modern",
+      "keywords": [
+        "strength",
+        "strong",
+        "strengthen",
+        "build muscle",
+        "muscle strength",
+        "power",
+        "stamina"
+      ],
+      "seedGuide": "strong-core-and-balance",
+      "pool": [
+        "utkatasana",
+        "virabhadrasana-ii",
+        "virabhadrasana-iii",
+        "chaturanga-dandasana",
+        "navasana",
+        "salabhasana",
+        "setu-bandhasana",
+        "kakasana",
+        "vasisthasana",
+        "bhujangasana",
+        "dhanurasana",
+        "balasana"
+      ],
+      "planStyle": "hatha",
+      "breaths": 4,
+      "honestyLabel": "Modern movement",
+      "plannerPool": [
+        "utkatasana",
+        "virabhadrasana-ii",
+        "virabhadrasana-iii",
+        "chaturanga-dandasana",
+        "navasana",
+        "salabhasana",
+        "setu-bandhasana",
+        "kakasana",
+        "vasisthasana",
+        "bhujangasana",
+        "dhanurasana",
+        "balasana"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "label": "Improve flexibility",
+      "short": "Flexibility",
+      "description": "Shapes that stretch muscles. Move slowly, breathe, and never force a stretch.",
+      "honesty": "modern",
+      "keywords": [
+        "flexibility",
+        "flexible",
+        "stretch",
+        "stretching",
+        "tight",
+        "tightness",
+        "open up",
+        "limber"
+      ],
+      "seedGuide": "hips-and-legs",
+      "pool": [
+        "uttanasana",
+        "adho-mukha-svanasana",
+        "janu-sirsasana",
+        "paschimottanasana",
+        "baddha-konasana",
+        "upavistha-konasana",
+        "gomukhasana",
+        "parsvottanasana",
+        "trikonasana",
+        "anjaneyasana",
+        "supta-virasana",
+        "savasana"
+      ],
+      "planStyle": "hatha",
+      "breaths": 5,
+      "honestyLabel": "Modern movement",
+      "plannerPool": [
+        "uttanasana",
+        "adho-mukha-svanasana",
+        "janu-sirsasana",
+        "paschimottanasana",
+        "baddha-konasana",
+        "upavistha-konasana",
+        "gomukhasana",
+        "parsvottanasana",
+        "trikonasana",
+        "anjaneyasana",
+        "supta-virasana",
+        "savasana"
+      ]
+    },
+    {
+      "id": "balance",
+      "label": "Train balance",
+      "short": "Balance",
+      "description": "Standing and seated balance shapes. Use a wall or support if you need it.",
+      "honesty": "modern",
+      "keywords": [
+        "balance",
+        "balanced",
+        "stability",
+        "coordination",
+        "steady"
+      ],
+      "seedGuide": "strong-core-and-balance",
+      "pool": [
+        "tadasana",
+        "vrksasana",
+        "virabhadrasana-iii",
+        "garudasana",
+        "ardha-chandrasana",
+        "utthita-hasta-padangusthasana",
+        "natarajasana",
+        "parsvottanasana",
+        "vasisthasana",
+        "balasana",
+        "savasana"
+      ],
+      "planStyle": "hatha",
+      "breaths": 4,
+      "honestyLabel": "Modern movement",
+      "plannerPool": [
+        "tadasana",
+        "vrksasana",
+        "virabhadrasana-iii",
+        "garudasana",
+        "ardha-chandrasana",
+        "utthita-hasta-padangusthasana",
+        "natarajasana",
+        "parsvottanasana",
+        "vasisthasana",
+        "balasana",
+        "savasana"
+      ]
+    },
+    {
+      "id": "core",
+      "label": "Core stability",
+      "short": "Core",
+      "description": "Shapes that train the trunk, abdominals, and deep core.",
+      "honesty": "modern",
+      "keywords": [
+        "core",
+        "core strength",
+        "trunk stability",
+        "abdominal strength"
+      ],
+      "seedGuide": "strong-core-and-balance",
+      "pool": [
+        "navasana",
+        "dandasana",
+        "chaturanga-dandasana",
+        "vasisthasana",
+        "kakasana",
+        "salabhasana",
+        "ardha-salabhasana",
+        "virabhadrasana-iii",
+        "utkatasana",
+        "lolasana",
+        "balasana",
+        "savasana"
+      ],
+      "planStyle": "hatha",
+      "breaths": 4,
+      "honestyLabel": "Modern movement",
+      "plannerPool": [
+        "navasana",
+        "dandasana",
+        "chaturanga-dandasana",
+        "vasisthasana",
+        "kakasana",
+        "salabhasana",
+        "ardha-salabhasana",
+        "virabhadrasana-iii",
+        "utkatasana",
+        "lolasana",
+        "balasana",
+        "savasana"
+      ]
+    },
+    {
+      "id": "back-care",
+      "label": "Back and posture",
+      "short": "Back and posture",
+      "description": "Gentle movement for the back and posture. This is not a treatment for back pain or a spine condition. Talk to a doctor if you have back pain.",
+      "honesty": "modern",
+      "keywords": [
+        "back care",
+        "back health",
+        "back pain",
+        "backache",
+        "sore back",
+        "posture",
+        "spine health",
+        "back stiffness"
+      ],
+      "seedGuide": "spine-and-back-care",
+      "pool": [
+        "marjaryasana-bitilasana",
+        "tadasana",
+        "urdhva-hastasana",
+        "bhujangasana",
+        "salabhasana",
+        "ardha-salabhasana",
+        "supta-matsyendrasana",
+        "ardha-matsyendrasana",
+        "setu-bandhasana",
+        "balasana",
+        "makarasana",
+        "savasana"
+      ],
+      "planStyle": "hatha",
+      "breaths": 4,
+      "honestyLabel": "Modern movement",
+      "plannerPool": [
+        "marjaryasana-bitilasana",
+        "tadasana",
+        "urdhva-hastasana",
+        "bhujangasana",
+        "salabhasana",
+        "ardha-salabhasana",
+        "supta-matsyendrasana",
+        "ardha-matsyendrasana",
+        "setu-bandhasana",
+        "balasana",
+        "makarasana",
+        "savasana"
+      ]
+    },
+    {
+      "id": "desk-reset",
+      "label": "Desk or screen reset",
+      "short": "Desk reset",
+      "description": "Short shapes for the neck, shoulders, upper back, and hips after sitting. A general movement break, not a treatment for pain.",
+      "honesty": "modern",
+      "keywords": [
+        "desk",
+        "desk reset",
+        "office",
+        "computer",
+        "screen",
+        "sitting",
+        "sitting all day",
+        "sedentary",
+        "work break"
+      ],
+      "seedGuide": "desk-reset",
+      "pool": [
+        "sukhasana",
+        "tadasana",
+        "urdhva-hastasana",
+        "garudasana",
+        "marjaryasana-bitilasana",
+        "bhujangasana",
+        "ardha-matsyendrasana",
+        "supta-matsyendrasana",
+        "balasana",
+        "savasana"
+      ],
+      "planStyle": "hatha",
+      "breaths": 4,
+      "honestyLabel": "Modern movement",
+      "plannerPool": [
+        "sukhasana",
+        "tadasana",
+        "urdhva-hastasana",
+        "garudasana",
+        "marjaryasana-bitilasana",
+        "bhujangasana",
+        "ardha-matsyendrasana",
+        "supta-matsyendrasana",
+        "balasana",
+        "savasana"
+      ]
+    },
+    {
+      "id": "calm",
+      "label": "Calm and stress reset",
+      "short": "Calm",
+      "description": "Slow breath and restful shapes. Research links yoga and slow breathing with lower stress markers, and effects vary by person. This is not a treatment for anxiety.",
+      "honesty": "mixed",
+      "keywords": [
+        "calm",
+        "calming",
+        "relax",
+        "relaxation",
+        "stress",
+        "stressed",
+        "anxiety",
+        "anxious",
+        "grounding",
+        "ground",
+        "unwind",
+        "de stress",
+        "destress",
+        "breathing",
+        "breathwork",
+        "breathing exercises",
+        "breathe"
+      ],
+      "seedGuide": "restorative-reset",
+      "pool": [
+        "balasana",
+        "savasana",
+        "viparita-karani",
+        "supta-baddha-konasana",
+        "supta-matsyendrasana",
+        "makarasana",
+        "uttanasana",
+        "paschimottanasana",
+        "janu-sirsasana",
+        "sukhasana",
+        "baddha-konasana",
+        "vajrasana",
+        "virasana",
+        "tadasana"
+      ],
+      "planStyle": "restorative",
+      "breaths": 6,
+      "honestyLabel": "Research + traditional",
+      "plannerPool": [
+        "balasana",
+        "savasana",
+        "viparita-karani",
+        "supta-baddha-konasana",
+        "supta-matsyendrasana",
+        "makarasana",
+        "uttanasana",
+        "paschimottanasana",
+        "janu-sirsasana",
+        "sukhasana",
+        "baddha-konasana",
+        "vajrasana",
+        "virasana",
+        "tadasana"
+      ]
+    },
+    {
+      "id": "sleep",
+      "label": "Wind down for rest",
+      "short": "Wind down",
+      "description": "Quiet, supported shapes with long exhales before rest. This is not a treatment for insomnia.",
+      "honesty": "mixed",
+      "keywords": [
+        "sleep",
+        "sleepy",
+        "wind down",
+        "wind-down",
+        "bedtime",
+        "before bed",
+        "night",
+        "rest",
+        "restful",
+        "insomnia"
+      ],
+      "seedGuide": "wind-down-for-rest",
+      "pool": [
+        "balasana",
+        "supta-baddha-konasana",
+        "supta-matsyendrasana",
+        "viparita-karani",
+        "savasana",
+        "makarasana",
+        "janu-sirsasana",
+        "paschimottanasana",
+        "baddha-konasana",
+        "sukhasana"
+      ],
+      "planStyle": "restorative",
+      "breaths": 6,
+      "honestyLabel": "Research + traditional",
+      "plannerPool": [
+        "balasana",
+        "supta-baddha-konasana",
+        "supta-matsyendrasana",
+        "viparita-karani",
+        "savasana",
+        "makarasana",
+        "janu-sirsasana",
+        "paschimottanasana",
+        "baddha-konasana",
+        "sukhasana"
+      ]
+    },
+    {
+      "id": "vital-force",
+      "label": "Vital force (prana)",
+      "short": "Vital force",
+      "description": "Prana or vital force is a traditional idea in Indian traditions, not a measured substance. These practices pair gentle shapes with slow breath and attention. Slow-breathing research is shown beside the traditional framing.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "vital force",
+        "vital energy",
+        "vitality",
+        "vital",
+        "prana",
+        "pranic",
+        "pranayama",
+        "life force",
+        "qi",
+        "chi",
+        "more energy",
+        "build energy",
+        "energy",
+        "energetic",
+        "energy levels",
+        "low energy",
+        "breath of life",
+        "kundalini"
+      ],
+      "seedGuide": "prana-vital-force",
+      "pool": [
+        "sukhasana",
+        "marjaryasana-bitilasana",
+        "salabhasana",
+        "matsyasana",
+        "bhujangasana",
+        "setu-bandhasana",
+        "ardha-matsyendrasana",
+        "supta-baddha-konasana",
+        "viparita-karani",
+        "savasana"
+      ],
+      "planStyle": "kundalini",
+      "breaths": 3,
+      "honestyLabel": "Traditional / symbolic",
+      "plannerPool": [
+        "sukhasana",
+        "marjaryasana-bitilasana",
+        "salabhasana",
+        "matsyasana",
+        "bhujangasana",
+        "setu-bandhasana",
+        "ardha-matsyendrasana",
+        "supta-baddha-konasana",
+        "viparita-karani",
+        "savasana"
+      ]
+    },
+    {
+      "id": "light-body",
+      "label": "Light body (etheric / subtle body)",
+      "short": "Light body",
+      "description": "The light or etheric body is a traditional subtle-body idea, not anatomy. These gentle practices use breath, attention, and optional simple mantra or gaze. The app makes no claim that a light body can be built, measured, or seen.",
+      "honesty": "traditional-symbolic",
+      "keywords": [
+        "light body",
+        "light-body",
+        "etheric",
+        "etheric body",
+        "subtle body",
+        "subtle-body",
+        "subtle bodies",
+        "energy body",
+        "pranic body",
+        "prana body",
+        "aura",
+        "astral body",
+        "luminous body",
+        "rainbow body",
+        "subtle"
+      ],
+      "seedGuide": "subtle-body-light-body",
+      "pool": [
+        "sukhasana",
+        "dandasana",
+        "baddha-konasana",
+        "bhujangasana",
+        "matsyasana",
+        "viparita-karani",
+        "supta-baddha-konasana",
+        "janu-sirsasana",
+        "savasana"
+      ],
+      "planStyle": "tantra",
+      "breaths": 4,
+      "honestyLabel": "Traditional / symbolic",
+      "plannerPool": [
+        "sukhasana",
+        "dandasana",
+        "baddha-konasana",
+        "bhujangasana",
+        "matsyasana",
+        "viparita-karani",
+        "supta-baddha-konasana",
+        "janu-sirsasana",
+        "savasana"
+      ]
+    }
+  ],
+  "sortOptions": [
+    {
+      "id": "best",
+      "label": "Best match"
+    },
+    {
+      "id": "easiest",
+      "label": "Easiest first"
+    },
+    {
+      "id": "hardest",
+      "label": "Hardest first"
+    },
+    {
+      "id": "energy",
+      "label": "Strongest symbolic energy score"
+    },
+    {
+      "id": "focus",
+      "label": "Most focused (fewest muscle groups)"
+    },
+    {
+      "id": "name",
+      "label": "Name A–Z"
+    }
+  ],
+  "exampleQueries": [
+    "warm up for a run",
+    "build more vital force",
+    "I'd like to build my light body (etheric)",
+    "desk reset for neck and shoulders",
+    "tight hamstrings",
+    "wind down for sleep",
+    "core strength",
+    "hip openers"
+  ]
+}

@@ -26,8 +26,10 @@ export const KUNDALINI_NOTE =
 export const TANTRA_NOTE =
   "Tantra here means safe, non-sexual practices drawn from Tantric Hatha and subtle-body traditions: shared asana shapes, gentle pranayama, symbolic attention to the chakras, and simple mantra or gazing. No pose in this library is sourced or tagged as a Tantric posture. These are educational sequences, not a lineage initiation, ritual, or teacher training. Move gently, keep holds short and optional, and skip anything that does not feel safe.";
 
-const GENTLE_KUMBHAKA: SequenceBreathPattern = {
-  id: "gentle-kumbhaka-4-2-6",
+export const GENTLE_KUMBHAKA_ID = "gentle-kumbhaka-4-2-6";
+
+export const GENTLE_KUMBHAKA: SequenceBreathPattern = {
+  id: GENTLE_KUMBHAKA_ID,
   name: "Gentle hold (kumbhaka)",
   label: "traditional",
   description:
@@ -51,6 +53,7 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
     suggestedBreaths: 5,
     summary:
       "A steady beginner sequence for learning the basic shapes. Link each pose to a slow breath and rest whenever you need.",
+    aims: ["flexibility", "strength"],
     poses: [
       "tadasana",
       "marjaryasana-bitilasana",
@@ -74,6 +77,7 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
     suggestedBreaths: 5,
     summary:
       "A quieter seated and supine sequence. Move slowly, use supports, and shorten or skip any shape that does not feel right.",
+    aims: ["flexibility", "calm"],
     poses: [
       "sukhasana",
       "dandasana",
@@ -95,6 +99,7 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
     suggestedBreaths: 4,
     summary:
       "A longer Hatha sequence with standing strength, balance, and backbends. Take the modifications shown and rest between poses.",
+    aims: ["strength", "balance"],
     poses: [
       "tadasana",
       "utkatasana",
@@ -118,6 +123,7 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
     suggestedBreaths: 4,
     summary:
       "A simple breath-led flow using beginner shapes. Swipe to the next slide when you are ready; let the side breath timer set the pace.",
+    aims: ["warm-up"],
     poses: [
       "marjaryasana-bitilasana",
       "adho-mukha-svanasana",
@@ -138,6 +144,7 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
     suggestedBreaths: 4,
     summary:
       "A stronger flow with low plank, up dog, standing balances, and core work. Rest in Child's Pose at any time.",
+    aims: ["strength", "core"],
     poses: [
       "urdhva-hastasana",
       "adho-mukha-svanasana",
@@ -161,6 +168,7 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
     suggestedBreaths: 8,
     summary:
       "Longer, quiet holds in seated and supine shapes. Keep every hold gentle, support the body, and come out sooner if you feel pain.",
+    aims: ["flexibility", "calm"],
     poses: [
       "supta-baddha-konasana",
       "baddha-konasana",
@@ -181,6 +189,7 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
     suggestedBreaths: 6,
     summary:
       "A restful sequence with supported shapes and a long rest. Use cushions and blankets so the body can settle.",
+    aims: ["calm", "sleep"],
     poses: [
       "balasana",
       "sukhasana",
@@ -199,6 +208,7 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
     suggestedBreaths: 3,
     summary:
       "A slow, breath-led sequence that pairs shared shapes from this library with a gentle pranayama hold (4 in / 2 hold / 6 out). It is not a lineage-specific Kundalini class or kriya, and no pose is tagged as a Kundalini posture.",
+    aims: ["vital-force", "calm"],
     breathPattern: GENTLE_KUMBHAKA,
     poses: [
       "sukhasana",
@@ -219,6 +229,7 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
     suggestedBreaths: 4,
     summary:
       "A slow Tantric Hatha-style sequence that pairs shared library shapes with a gentle pranayama hold (4 in / 2 hold / 6 out). It uses symbolic attention to the spine and centers, and it is not a lineage initiation or ritual.",
+    aims: ["light-body", "calm"],
     breathPattern: GENTLE_KUMBHAKA,
     poses: [
       "sukhasana",
@@ -238,11 +249,194 @@ export const PRACTICE_SEQUENCES: PracticeSequence[] = [
     suggestedBreaths: 5,
     summary:
       "A quiet seated and supine sequence for breath-led centering. Pause between poses, follow the side breath timer, and add a silent mantra or simple gaze only if it feels steady and comfortable.",
+    aims: ["light-body", "calm", "sleep"],
     poses: [
       "sukhasana",
       "dandasana",
       "janu-sirsasana",
       "supta-baddha-konasana",
+      "viparita-karani",
+      "savasana",
+    ],
+  },
+  {
+    id: "warm-up-before-exercise",
+    style: "vinyasa",
+    title: "Warm-Up Before Exercise",
+    level: "beginner",
+    suggestedBreaths: 3,
+    summary:
+      "A short general warm-up: gentle standing shapes, cat-cow, and easy lunges to raise blood flow and loosen joints. It is not a sport-specific warm-up. Move at an easy pace and stop if anything hurts.",
+    aims: ["warm-up"],
+    poses: [
+      "tadasana",
+      "urdhva-hastasana",
+      "marjaryasana-bitilasana",
+      "adho-mukha-svanasana",
+      "anjaneyasana",
+      "virabhadrasana-i",
+      "utkatasana",
+      "balasana",
+      "savasana",
+    ],
+  },
+  {
+    id: "cool-down-and-recover",
+    style: "hatha",
+    title: "Cool-Down and Recover",
+    level: "beginner",
+    suggestedBreaths: 5,
+    summary:
+      "Quiet shapes and slower breath for after exercise. Rest in each shape, use supports, and leave out anything that feels sharp or strained.",
+    aims: ["cool-down"],
+    poses: [
+      "balasana",
+      "marjaryasana-bitilasana",
+      "uttanasana",
+      "anjaneyasana",
+      "setu-bandhasana",
+      "supta-matsyendrasana",
+      "viparita-karani",
+      "savasana",
+    ],
+  },
+  {
+    id: "desk-reset",
+    style: "hatha",
+    title: "Desk Reset — Neck, Shoulders, and Back",
+    level: "beginner",
+    suggestedBreaths: 4,
+    summary:
+      "A short movement break for the neck, shoulders, upper back, and hips after sitting. It is a general reset, not a treatment for pain or posture problems.",
+    aims: ["desk-reset"],
+    poses: [
+      "sukhasana",
+      "tadasana",
+      "urdhva-hastasana",
+      "garudasana",
+      "marjaryasana-bitilasana",
+      "bhujangasana",
+      "ardha-matsyendrasana",
+      "balasana",
+      "savasana",
+    ],
+  },
+  {
+    id: "strong-core-and-balance",
+    style: "hatha",
+    title: "Strong Core and Balance",
+    level: "intermediate",
+    suggestedBreaths: 4,
+    summary:
+      "A steady sequence for the trunk, hips, and standing balance. Take the modifications shown, rest between shapes, and skip arm balances if your wrists or shoulders need care.",
+    aims: ["core", "strength", "balance"],
+    poses: [
+      "tadasana",
+      "utkatasana",
+      "navasana",
+      "dandasana",
+      "vasisthasana",
+      "virabhadrasana-iii",
+      "setu-bandhasana",
+      "balasana",
+      "savasana",
+    ],
+  },
+  {
+    id: "hips-and-legs",
+    style: "hatha",
+    title: "Hips and Legs",
+    level: "mixed",
+    suggestedBreaths: 5,
+    summary:
+      "A mixed-length sequence for the hips, inner thighs, hamstrings, and legs. Move slowly, never force a stretch, and shorten any hold that feels like strain.",
+    aims: ["flexibility", "strength"],
+    poses: [
+      "anjaneyasana",
+      "utkatasana",
+      "prasarita-padottanasana",
+      "baddha-konasana",
+      "janu-sirsasana",
+      "upavistha-konasana",
+      "setu-bandhasana",
+      "savasana",
+    ],
+  },
+  {
+    id: "spine-and-back-care",
+    style: "hatha",
+    title: "Spine and Back Movement",
+    level: "beginner",
+    suggestedBreaths: 4,
+    summary:
+      "Gentle movement for the spine, back, and posture: cat-cow, easy backbends, and slow twists. This is not a treatment for back pain or a spinal condition. Stop if you feel sharp pain or numbness.",
+    aims: ["back-care"],
+    poses: [
+      "marjaryasana-bitilasana",
+      "tadasana",
+      "urdhva-hastasana",
+      "bhujangasana",
+      "salabhasana",
+      "ardha-matsyendrasana",
+      "supta-matsyendrasana",
+      "balasana",
+      "savasana",
+    ],
+  },
+  {
+    id: "prana-vital-force",
+    style: "kundalini",
+    title: "Prana and Vital Force — Breath-Led Practice",
+    level: "beginner",
+    suggestedBreaths: 3,
+    summary:
+      "Prana or vital force is a traditional idea, not a measured substance. This breath-led sequence pairs shared library shapes with a gentle traditional pranayama hold (4 in / 2 hold / 6 out). Slow-breathing research sits beside the traditional framing. No pose is tagged as a Kundalini posture, and this is not a lineage class or a claim to awaken kundalini.",
+    aims: ["vital-force"],
+    breathPattern: GENTLE_KUMBHAKA,
+    poses: [
+      "sukhasana",
+      "marjaryasana-bitilasana",
+      "salabhasana",
+      "matsyasana",
+      "setu-bandhasana",
+      "ardha-matsyendrasana",
+      "supta-baddha-konasana",
+      "savasana",
+    ],
+  },
+  {
+    id: "subtle-body-light-body",
+    style: "tantra",
+    title: "Subtle Body (Light Body) — Gentle Practice",
+    level: "beginner",
+    suggestedBreaths: 4,
+    summary:
+      "The light or etheric body is a traditional subtle-body idea, not anatomy. This gentle Tantric Hatha-style sequence uses shared shapes, slow breath, symbolic attention along the spine, and optional quiet mantra or gaze. It makes no claim to build, measure, or see a light body, and it is not a lineage initiation or ritual.",
+    aims: ["light-body"],
+    breathPattern: GENTLE_KUMBHAKA,
+    poses: [
+      "sukhasana",
+      "dandasana",
+      "baddha-konasana",
+      "bhujangasana",
+      "matsyasana",
+      "viparita-karani",
+      "savasana",
+    ],
+  },
+  {
+    id: "wind-down-for-rest",
+    style: "restorative",
+    title: "Wind Down for Rest",
+    level: "beginner",
+    suggestedBreaths: 6,
+    summary:
+      "Quiet, supported shapes with long exhales before rest. Use cushions and blankets, keep every hold gentle, and stop if you feel uncomfortable. This is not a treatment for insomnia.",
+    aims: ["sleep", "calm"],
+    poses: [
+      "balasana",
+      "supta-baddha-konasana",
+      "supta-matsyendrasana",
       "viparita-karani",
       "savasana",
     ],

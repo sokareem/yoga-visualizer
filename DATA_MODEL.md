@@ -161,7 +161,26 @@ export interface Pose extends PoseBase {
     traditional: TraditionalEmotion[];
     research: EmotionResearchNote;
   };
+  bodyTargets: PoseBodyTargets;         // modern anatomy muscle roles + organ notes
 }
+
+export type MuscleGroupId =
+  | "neck" | "shoulders" | "upper-arms" | "forearms-wrists" | "chest"
+  | "upper-back" | "lats" | "lower-back" | "abdominals" | "deep-core"
+  | "obliques" | "hip-flexors" | "glutes" | "hip-rotators" | "adductors"
+  | "quads" | "hamstrings" | "calves" | "ankles-feet" | "pelvic-floor";
+
+export type MuscleRole = "stretch" | "strengthen" | "stabilize";
+export interface MuscleTarget { group: MuscleGroupId; role: MuscleRole; }
+
+export type OrganAreaId =
+  | "brain-head" | "eyes" | "throat" | "heart-circulation" | "lungs-airways"
+  | "stomach" | "intestines" | "liver-gallbladder" | "kidneys-adrenals"
+  | "bladder-pelvis" | "reproductive-pelvis" | "nervous-system";
+
+export type OrganNoteKind = "mechanical" | "research" | "traditional";
+export interface OrganTarget { area: OrganAreaId; kind: OrganNoteKind; note: string; }
+export interface PoseBodyTargets { muscles: MuscleTarget[]; organs: OrganTarget[]; }
 ```
 
 Rules:
@@ -373,7 +392,7 @@ Rules enforced by `src/validation.ts`:
 - Every opening and traditional emotion has `sourceType: "traditional"` and a non-empty `sourceRef`.
 - `emotions.research` must have a non-empty `text` and `sourceRef`. No pose claims that a study shows it releases a specific emotion.
 - Research items have a certainty label (`well-studied`, `emerging`, `traditional`, `unproven`) and a URL or citation.
-- These fields are exported in `public/data/poses.json`; channels, acupoints, and research items are exported in `public/data/channels.json`. Manifest schema version is `1.6.0`, with `activeEnergyPointDetector` settings and method.
+- These fields are exported in `public/data/poses.json`; channels, acupoints, and research items are exported in `public/data/channels.json`. Manifest schema version is `1.7.0`, with `activeEnergyPointDetector` and `find` metadata.
 
 Labels: channel and acupoint links are always shown as **Traditional / symbolic**. The app does not claim meridians, nadis, chakras, or emotion release are measured or proven. See `RESEARCH.md` for the critical evidence review and sources.
 
@@ -410,6 +429,7 @@ export interface PracticeSequence {
   suggestedBreaths: number; // suggested slow breaths per pose (positive integer)
   breathPattern?: SequenceBreathPattern; // optional: overrides pose breath cues for this sequence
   poses: string[];         // pose ids, at least 2, no duplicates
+  aims?: AimId[];          // optional Find-page categories (warm-up, calm, vital-force, light-body, ...)
 }
 ```
 
@@ -424,6 +444,43 @@ Rules enforced by `validateSequences` in `src/validation.ts`:
 - The practice player auto-advances in step with the breath timer, honors sequence holds, allows get-into-pose time and breaths-per-pose settings, and supports pause/resume, previous/next, manual swipe, reset, and exit without desyncing.
 - `sides` is optional on a pose record and must be `1` or `2` when present. `src/data/poses/index.ts` attaches `sides: 2` to the 17 one-sided poses and `sides: 1` to all others. For a `sides: 2` pose, the player runs the left side first, then sounds the side-change cue and resets the timer for the right side before advancing. A manual Switch side button changes sides without advancing.
 - Sound cues are synthesized in `src/audio.ts` with the Web Audio API (no audio files). Inhale, hold, and exhale use distinct bowl tones; a double bell marks a new pose, a panned two-note chime marks a side change, and three rising bowls mark completion. Audio starts only after a user gesture, and a Sound cues switch mutes it. The switch setting is stored in `localStorage` under `yoga-visualizer:sound-cues` and persists across pages and reloads.
-- Sequences, style metadata, optional breath patterns, the Kundalini note, and the Tantra note are exported in `public/data/sequences.json`; the manifest lists `sequences.json`, `counts.sequences`, and schema version `1.6.0`.
+- Sequences, style metadata, optional `aims`, optional breath patterns, the Kundalini note, and the Tantra note are exported in `public/data/sequences.json`; the manifest lists `sequences.json`, `counts.sequences`, and schema version `1.7.0`.
+- `aims` is optional. When present it must be a non-empty array of unique `AimId` values (`warm-up`, `cool-down`, `strength`, `flexibility`, `balance`, `core`, `back-care`, `desk-reset`, `calm`, `sleep`, `vital-force`, `light-body`).
 
 Labels: sequences are educational flows assembled from the library's own poses. Energy framing on sequence slides stays **Traditional / symbolic**. Every practice slide also renders the pose's energy-center overlay on the photo, the schematic meridian-line diagram (`meridianSvg`), channel chips, the acupoint opening list, the active energy-center scores, and the meridian tradition line beside the research status, drawn from the same pose data as the pose cards.
+
+---
+
+## 11. Body targets, aims, and the Find page
+
+`src/data/bodyTargets.ts` defines 20 muscle groups (`MUSCLE_GROUPS`), 12 organ / body areas (`ORGAN_AREAS`), role and note-kind labels, and `BODY_TARGETS` keyed by pose id. `src/data/poses/index.ts` attaches `bodyTargets` when it builds each `Pose` and throws if a pose is missing. `src/data/aims.ts` defines 12 `AimId` categories (`AIMS`) with a label, description, honesty class, keywords, a seed guide, an ordered planner `pool`, `planStyle`, and `breaths`. `src/search.ts` derives its aim pools, plan styles, breath counts, and traditional-symbolic aim list from `AIMS`, so each aim lives in one place.
+
+Honesty model:
+- `MuscleTarget.role` is `stretch`, `strengthen`, or `stabilize`. These are **Modern anatomy** labels based on the shape of the pose, not measurements.
+- `OrganTarget.kind` is:
+  - `mechanical` — pressure, stretch, or breath effect in the region; labelled **Mechanical note**.
+  - `research` — a research finding with its limit stated in the note; labelled **Research note**.
+  - `traditional` — a traditional / symbolic link (for example TCM twist–liver); labelled **Traditional / symbolic**.
+- No organ note claims to detoxify, heal, or treat an organ. Notes that touch traditional claims include "no detox claim", "no thyroid claim", or "no organ treatment claim" as fitting.
+- Aims with `honesty: "traditional-symbolic"` (`vital-force`, `light-body`) are labelled **Traditional / symbolic**. `calm` and `sleep` are **Research + traditional**; movement aims are **Modern movement**. An aim is a category, never a medical indication.
+
+Validation rules (`src/validation.ts`):
+- Every pose has `bodyTargets` with `muscles` (array, at most 6, no duplicate group, valid group and role) and `organs` (1–3 entries, valid area, unique, valid kind, non-empty note).
+- Every key in `BODY_TARGETS` is a real pose id.
+- Every sequence `aims` entry (when present) is a valid, unique `AimId`.
+- `src/validate.ts` also checks that every `AIM_POOLS` id is a real pose and that each aim's `seedGuide` is a real sequence id.
+
+Find engine (`src/search.ts`):
+- `interpretQuery(text)` matches aim, muscle, organ, and named-center keyword phrases (plus a few generic aliases such as "hips" or "back") and returns remaining free keywords. It is keyword and rule matching, not AI. It also detects health or symptom words (`symptoms`) and symbolic energy-center queries (`symbolicCenter`, `centers`). For a named center such as "heart chakra" or "third eye", organ and aim keyword matches are skipped and the center becomes a filter. Generic "chakras" or "energy centers" leave no pose tokens; they match subtle-body guides only.
+- `searchLibrary(poses, sequences, filters, variant)` applies facet filters (AND across facet types, OR inside a type), including named energy centers, scores free keywords with weights over name (14), muscle (9), organ (9), benefit (6), style (4), breath cue (3), physiology (3), level (2), energy flow (2), energy centers (2), and channels (1), and gives caution organ notes (for example "challenges steady breathing") lower weight than positive notes. Energy and channel fields stay traditional / symbolic.
+- Sorts: `best`, `easiest`, `hardest`, `energy` (sum of active symbolic energy scores), `focus` (fewest muscle groups), `name`.
+- `matchCuratedSequences` ranks sequences by aim overlap (primary aim weighted higher, seed guide bonus), style match (when a style filter is set), keyword matches in title/summary, a symbolic center / subtle-body theme match, and how many sequence poses fit the active muscle / organ filters.
+- `planCustomSequence(poses, filters, interpreted, variant)` builds a deterministic custom guide from library poses only. Aim-led plans use the aim pool; if muscle, organ, or named-center filters are active, only target-matching poses stay, plus one closing rest shape, and the plan gets shorter with a note. Targeted / free-text plans rank all poses at or below the level ceiling (beginner + intermediate by default; all levels when Level is advanced). Rest-only lookups (for example "savasana") do not make a filler guide. Plans have 2–7 poses, a reason for each pose, planner `notes` (including `PLANNER_NOTE`), 3 variants, and `suggestedBreaths`. `vital-force` and `light-body` plans set `breathPatternId` to `gentle-kumbhaka-4-2-6` and use styles `kundalini` and `tantra`; other aims use `vinyasa`, `hatha`, or `restorative`. Named-center plans are labelled **Traditional / symbolic**.
+- Symptom guard: when `interpreted.symptoms` is not empty, `searchLibrary` sets `plan` to `null`, explains the notice in `planReason`, and never builds or titles a treatment-shaped plan. Other `null` plans also get a plain `planReason` (advanced pose above the level ceiling, rest-only match, filters with no plan, or no named center).
+- `buildPracticeUrl(plan)` produces `/practice.html?plan=<ids>&title=...&style=...&breaths=...&pattern=...`. `src/practice.ts` validates that link (2–12 unique known pose ids, valid style, breaths 1–10, gentle hold pattern only) and adds it as a `custom-guide` sequence with a rule-based label. It never runs or accepts arbitrary text as code.
+
+Export (`public/data/`):
+- `poses.json` includes `bodyTargets` on every pose.
+- `find.json` exports muscle groups, organ areas, aims (with honesty labels and planner pools), sort options, example queries, and the notes (`BODY_TARGET_NOTE`, `FIND_HONESTY_NOTE`, `PLANNER_NOTE`).
+- `sequences.json` includes optional `aims`.
+- `manifest.json` schema version is `1.7.0`; counts include `aims`, `muscleGroups`, and `organAreas`; `files` includes `find.json`; a `find` block records the method and honesty note.

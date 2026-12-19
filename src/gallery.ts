@@ -3,6 +3,8 @@ import { POSES } from "./data/poses";
 import { CENTERS } from "./data/centers";
 import { BREATH_PATTERNS } from "./data/breathPatterns";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
+import { renderBodyTargets } from "./bodyTargetsView";
+import { BODY_TARGET_SHORT_NOTE } from "./data/bodyTargets";
 import { evidenceForCenter, evidenceForSourceRef } from "./data/evidence";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { meridianSvg, channelChips } from "./meridianDiagram";
@@ -160,6 +162,7 @@ function renderCard(pose: Pose): string {
           <h3>Energy flow <span class="badge badge-traditional">Traditional / symbolic</span></h3>
           <p class="small"><strong>${esc(pose.energyFlow.name)}</strong> — ${esc(pose.energyFlow.description)}</p>
         </div>
+        ${renderBodyTargets(pose)}
         ${renderMeridianBox(pose)}
         ${renderEmotions(pose)}
         <p class="muted small">
@@ -412,6 +415,7 @@ function render(): void {
       <a href="/">Pose table</a>
       <a href="/poses.html" aria-current="page">Pose cards</a>
       <a href="/practice.html">Guided practice</a>
+      <a href="/find.html">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
       <a href="/breath.html">Breathwork</a>
@@ -424,7 +428,7 @@ function render(): void {
       <p class="muted">
         ${withPhoto} poses have a licensed real photo (CC0, public domain, or CC BY / CC BY-SA), with credit and source linked under each image.${illustrationNote}
         Active energy points are refined by a symbolic rule-based detector from each pose's energy flow, spine line, breath cue, and traditional channel links. Node size and glow show the score; node color is the center's fixed hue.
-        Each card also shows the detection basis and reasons, a schematic channel map with traditionally linked meridians and acupoints, traditional emotion themes, and a research note.
+        Each card also shows muscle groups and organ notes (modern anatomy labels: ${esc(BODY_TARGET_SHORT_NOTE)}), the detection basis and reasons, a schematic channel map with traditionally linked meridians and acupoints, traditional emotion themes, and a research note. Use <a href="/find.html">Find a practice</a> to search by muscle, organ, or aim.
         <a href="/">Pose table (full details)</a>
         · <a href="/practice.html">Guided practice sequences</a>
         · <a href="/meditation.html">Guided meditation</a>

@@ -6,6 +6,8 @@ import { validatePoses } from "./validation";
 import { evidenceForCenter, evidenceForEffect, evidenceForSourceRef } from "./data/evidence";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
+import { renderBodyTargets } from "./bodyTargetsView";
+import { BODY_TARGET_NOTE } from "./data/bodyTargets";
 import {
   ACTIVE_THRESHOLD,
   BAND_LABELS,
@@ -150,6 +152,7 @@ function renderTable(poses: Pose[]): string {
           </div>
         </th>
         <td>${renderBreath(pose)}</td>
+        <td class="col-bodytargets">${renderBodyTargets(pose, { heading: false })}</td>
         <td class="col-centers">${renderCenters(pose)}</td>
         <td class="col-channels">${renderChannelLinks(pose)}</td>
         <td class="col-emotions">${renderEmotionCell(pose)}</td>
@@ -164,11 +167,12 @@ function renderTable(poses: Pose[]): string {
   return `
     <div class="table-wrap">
       <table>
-        <caption class="sr-only">Pose library: breath cue, energy points, traditional channels and acupoints, traditional emotions with research note, physiology effects, benefits, mistakes, modifications, and sources</caption>
+        <caption class="sr-only">Pose library: breath cue, muscle groups and organ notes, energy points, traditional channels and acupoints, traditional emotions with research note, physiology effects, benefits, mistakes, modifications, and sources</caption>
         <thead>
           <tr>
             <th scope="col">Pose</th>
             <th scope="col">Breath cue</th>
+            <th scope="col">Muscles &amp; organs (modern anatomy)</th>
             <th scope="col">Active energy points (symbolic score)</th>
             <th scope="col">Channels &amp; acupoints (traditional)</th>
             <th scope="col">Emotions (traditional) + research</th>
@@ -195,7 +199,7 @@ function renderLegend(): string {
     <section class="panel" aria-label="Legend">
       <div>
         <h2>Seven energy points (chakras)</h2>
-        <p class="muted small">Traditional and symbolic. Not measured. Active points are refined by a symbolic rule-based detector from each pose's energy flow, spine-line orientation, breath cue, and traditional channel links. Channel links and emotions are also traditional maps. <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Current evidence: no high-quality study shows meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019). <a href="/channels.html#research-findings">Read the cited research notes</a>.</p>
+        <p class="muted small">Traditional and symbolic. Not measured. Active points are refined by a symbolic rule-based detector from each pose's energy flow, spine-line orientation, breath cue, and traditional channel links. Channel links and emotions are also traditional maps. Muscle groups and organ notes are separate modern anatomy labels: ${esc(BODY_TARGET_NOTE)} <strong>${esc(MERIDIAN_SHORT_LINE)}</strong> Current evidence: no high-quality study shows meridians or acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019). <a href="/channels.html#research-findings">Read the cited research notes</a>.</p>
         <ul class="plain legend-list">${centers}</ul>
       </div>
       <div>
@@ -276,6 +280,7 @@ function render(): void {
       <a href="/" aria-current="page">Pose table</a>
       <a href="/poses.html">Pose cards</a>
       <a href="/practice.html">Guided practice</a>
+      <a href="/find.html">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
       <a href="/breath.html">Breathwork</a>
@@ -290,6 +295,7 @@ function render(): void {
         Physiology effects and research notes are labelled by evidence strength. This page is the plain content table.
         <a href="/poses.html">Pose cards (photo, energy points, channel map, emotions)</a>
         · <a href="/practice.html">Guided practice sequences</a>
+        · <a href="/find.html">Find a practice (search by muscle, organ, or aim)</a>
         · <a href="/meditation.html">Guided meditation</a>
         · <a href="/breath.html">Breathwork visual guide</a>
         · <a href="/channels.html">Body &amp; channels guide</a>

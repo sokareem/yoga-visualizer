@@ -816,3 +816,103 @@ button:disabled { opacity: 0.6; cursor: default; }
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
   .pacer-orb { transform: scale(0.82) !important; }
 }
+
+/* ---------- Body targets layer + Find a practice page ---------- */
+
+.badge-anatomy { color: #15505e; background: #e8f4f7; border-color: #8fc3cf; font-weight: 600; }
+.col-bodytargets { min-width: 320px; }
+.body-targets { margin: 6px 0; padding: 8px 10px; background: #f6fafb; border: 1px solid #cfe2e6; border-radius: 6px; }
+.body-targets h3 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.body-targets p { margin: 4px 0; }
+.body-targets.compact { margin: 4px 0; padding: 6px 8px; background: transparent; border: 0; }
+.pose-body .body-targets h3 { margin-top: 0; }
+.target-pills { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
+.target-pill { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 11px; }
+.target-pill-name { font-weight: 600; }
+.role { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; padding: 0 4px; border-radius: 999px; }
+.role-stretch { color: #7a4a00; background: #fbefd4; }
+.role-strengthen { color: #4a2a80; background: #eee6fb; }
+.role-stabilize { color: #15505e; background: #e2f1f4; }
+.organ-list { margin: 4px 0 0; }
+.organ-list li { margin-bottom: 3px; line-height: 1.4; }
+.organ-list .badge { font-size: 10px; padding: 0 5px; }
+.body-targets-details { margin: 6px 0; }
+.body-targets-details summary { cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.find-panel { display: block; }
+.find-label { display: block; font-weight: 700; margin-bottom: 4px; }
+.find-search-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#find-query { flex: 1 1 280px; min-width: 0; padding: 10px 12px; font: inherit; font-size: 16px; border: 1px solid #a9a9bc; border-radius: 8px; background: #fff; color: var(--ink); }
+#find-query:focus-visible { outline: 3px solid #3f3396; outline-offset: 2px; }
+.find-submit { padding: 10px 16px; font-weight: 700; background: #2c2850; color: #fff; border-color: #2c2850; border-radius: 8px; }
+.example-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 4px; }
+.example-btn { font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid #c9c4e8; background: #f6f4fd; color: #2c2850; }
+.example-btn:hover { background: #ece8fb; }
+.filter-details { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.filter-details > summary { cursor: pointer; font-weight: 700; font-size: 13px; }
+.filter-details.sub { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 6px; }
+.filter-details.sub > summary { font-weight: 600; font-size: 12px; }
+.filter-block { margin: 8px 0; }
+.filter-block h3 { font-size: 12px; margin: 6px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.chip { font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid #c5c5d4; background: #fff; color: var(--ink); }
+.chip[aria-pressed="true"] { background: #2c2850; border-color: #2c2850; color: #fff; font-weight: 700; }
+.filter-selects { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.filter-selects label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.filter-selects select { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid #b9b9c9; border-radius: 6px; background: #fff; color: var(--ink); max-width: 100%; }
+.find-results { margin-top: 8px; }
+.find-summary { display: block; }
+.recognized-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.recognized-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; background: #fafafd; font-size: 12px; }
+.result-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; overflow-wrap: anywhere; }
+.result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+.result-head h2, .result-head h3 { margin: 0; }
+.plan-card { border: 2px solid #6b5fc9; background: #fdfcff; }
+.plan-card h3 { margin: 4px 0; font-size: 17px; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+.guide-card { margin-bottom: 0; display: flex; flex-direction: column; gap: 4px; }
+.guide-card p { margin: 3px 0; }
+.guide-card .result-actions { margin-top: auto; }
+.match-reason { background: #f3f8f9; border: 1px solid #d3e5e8; border-radius: 6px; padding: 5px 8px; }
+.match-tags { margin: 2px 0 4px; }
+.match-tag { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: #eef1f8; border: 1px solid #cfd5e6; color: #2c354d; }
+.plan-pose-list { margin: 8px 0; padding-left: 20px; }
+.plan-pose-list li { margin-bottom: 6px; }
+.plan-pose-list a { font-weight: 600; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 4px; }
+.btn-link { display: inline-block; padding: 7px 12px; border-radius: 7px; border: 1px solid #b9b9c9; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 13px; }
+.btn-link.primary { background: #2c2850; border-color: #2c2850; color: #fff; }
+.btn-link:hover { text-decoration: underline; }
+.find-section { margin: 16px 0; }
+.results-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; justify-content: space-between; margin-bottom: 8px; }
+.results-head h2 { margin: 0; font-size: 16px; }
+.find-pose-list { display: grid; gap: 10px; }
+.find-pose-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.find-thumb { display: block; width: 120px; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #f1f1f5; }
+.find-pose-body { min-width: 0; }
+.find-pose-body h3 { font-size: 15px; margin: 0; }
+.find-pose-body h3 a { text-decoration: none; }
+.find-pose-body h3 a:hover { text-decoration: underline; }
+.find-pose-body .body-targets { margin: 4px 0; }
+.target-hit-line { margin: 4px 0; color: #2c354d; }
+.result-links { margin: 4px 0 0; }
+.empty-note h3 { margin-top: 0; }
+.intro-note ul { margin: 6px 0; }
+
+@media (max-width: 640px) {
+  .find-pose-card { grid-template-columns: 84px minmax(0, 1fr); gap: 8px; padding: 8px; }
+  .find-thumb { width: 84px; height: 84px; }
+  .filter-selects label { flex: 1 1 140px; }
+  .find-search-row .find-submit, .find-search-row .small-btn { flex: 0 0 auto; }
+}
+
+/* Find page: planner notes and symptom safety notice */
+.plan-notes {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+.symptom-note {
+  border-left: 4px solid #b45309;
+}
