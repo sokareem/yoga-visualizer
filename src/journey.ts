@@ -407,8 +407,10 @@ function render(): void {
       <a href="/find.html">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html" aria-current="page">Energy journey</a>
+      <a href="/vayus.html">Five winds</a>
       <a href="/breath.html">Breathwork</a>
       <a href="/tantra.html">Tantra</a>
+      <a href="/vitals.html">Vitals check</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">

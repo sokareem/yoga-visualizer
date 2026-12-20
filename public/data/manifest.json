@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.11.0",
+  "schemaVersion": "1.13.0",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Yoga Visualizer contributors, with respect to the traditions these practices come from.",
@@ -27,10 +27,42 @@
     "aims": 12,
     "muscleGroups": 20,
     "organAreas": 12,
-    "glossaryTerms": 12,
+    "glossaryTerms": 13,
+    "vayus": 5,
     "practiceViews": 3,
     "themes": 18,
-    "meditations": 9
+    "meditations": 10,
+    "vitalsCenterMappings": 7,
+    "vitalsRecommendationRules": 3
+  },
+  "vayus": {
+    "label": "Traditional / symbolic",
+    "honestyLabel": "Traditional / symbolic",
+    "symbolic": true,
+    "dataFile": "vayus.json",
+    "method": "Five traditional winds mapped by direction: prana (inward and up through the chest), apana (down through the pelvis), samana (gathering at the core), udana (up through the throat to the crown), and vyana (outward to the limbs). The Five Winds page shows each direction on a body map, paces the breath, and places modern research beside the map with its limits.",
+    "breathMapping": "One teaching pattern: inhale lifts prana inward and up and spreads vyana outward; a gentle hold gathers samana at the core and udana toward the throat and crown; exhale grounds apana down through the pelvis. Traditions map the five winds in different ways; this map is a practice cue, not a fixed rule or a measured process.",
+    "lineageOverlays": [
+      "hatha",
+      "vinyasa",
+      "kundalini",
+      "tantra",
+      "kemetic",
+      "yin",
+      "restorative"
+    ],
+    "lineageOverlayNote": "Guided practice shows the same directional body map in a compact view. The emphasis layers and lineage note come from STYLE_VAYU_OVERLAY in src/data/sequences.ts, keyed by the active sequence style (the same style metadata used by the sequences and breath patterns). Active winds follow the breath phase. Traditional / symbolic, not anatomy."
+  },
+  "poseVayus": {
+    "label": "Traditional / symbolic",
+    "symbolic": true,
+    "dataFile": "poses.json",
+    "field": "vayuGuide",
+    "poseCount": 109,
+    "method": "Rule-based traditional / symbolic map. Scores add weights from the pose's energy flow, refined center scores, channel links, and breath pattern; the highest wind is primary and up to two next winds within threshold are supporting. It is not a body scan, sensor measurement, or medical test.",
+    "ruleNote": "Each pose gets a primary wind and up to two supporting winds from one declared rule: energy flow direction, refined center scores, traditional channel links, and breath pattern. Breath phases follow the same shared breath map as /vayus.html (inhale: Prana + Vyana; gentle hold: Samana + Udana; exhale: Apana; hold-out: Apana + Samana). It is a practice cue and a design choice, not a fixed rule across lineages or a measurement.",
+    "honesty": "Traditional, experiential model of subtle energy, not measured anatomy. This pose guide comes from a declared app rule using the pose's energy flow, center scores, channels, and breath cue. The colored arrows show symbolic directions, not a measured force.",
+    "breathMap": "inhale: prana + vyana; hold-in: samana + udana; exhale: apana; hold-out: apana + samana"
   },
   "session": {
     "sharedBreathMarker": "The Breathwork page and the guided-practice session share one symbolic breath marker and breath envelope (src/breathEnergy.ts). The gold dot rises on the inhale, rests at the crown during a gentle hold, and settles on the exhale. Traditional / symbolic, not measured.",
@@ -40,10 +72,10 @@
       "chair",
       "supported"
     ],
-    "glossaryTerms": 12
+    "glossaryTerms": 13
   },
   "find": {
-    "method": "Keyword and facet search over names, body targets, aims, benefits, styles, breath cues, and symbolic energy/channel labels, plus a theme layer for plain and obscure words (grief, dreaming, altered consciousness, sexual health), close spelling matches, a chosen practice length, guided-meditation matching, curated-guide matching, and a deterministic rule-based custom-guide planner. Duration estimates assume about 10 s per slow breath (12 s with the gentle 4 in / 2 hold / 6 out pattern) plus entry time per pose, and breath counts per guided meditation use the practice breath cycle.",
+    "method": "Keyword and facet search over names, body targets, aims, benefits, styles, breath cues, and symbolic energy/channel labels, plus a theme layer for plain and obscure words (grief, dreaming, altered consciousness, sexual health), close spelling matches, a chosen practice length, guided-meditation matching, curated-guide matching, and a deterministic rule-based custom-guide planner. Duration estimates follow the practice timer with auto-advance on: each pose's own breath cue (12 s per cycle with the gentle 4 in / 2 hold / 6 out pattern), the default 5 s entry per pose or side, and both sides for two-sided poses; breath counts per guided meditation use the practice breath cycle.",
     "plannerUsesOnlyLibraryPoses": true,
     "honesty": "Prana, vital force, the light (etheric) body, chakras, and nadis are traditional / symbolic ideas. They are not measured anatomy. Research notes on slow breathing and yoga are separate and labelled. No pose or practice here detoxifies, heals, or treats an organ or a disease.",
     "sortOptions": [
@@ -67,6 +99,18 @@
     },
     "maxActivePoints": 5
   },
+  "vitals": {
+    "method": "Webcam heart rate and breathing rate are local browser rPPG estimates (CardioCam engine with MediaPipe Face Landmarker, no upload). HRV is not estimated from the webcam; it is optional manual input. The pure mapping layer converts the available vitals to a 0-100 calm-to-activated score with fixed anchors and rescaled weights, then maps the score and metric drivers to seven centers through traditional associations.",
+    "honestyLabel": "Symbolic mapping of measured vitals",
+    "measuredLabel": "Measured vitals",
+    "symbolicCenterMapping": true,
+    "diagnosis": false,
+    "privacy": "All processing and saved sessions stay in the browser. No upload and no server.",
+    "safetyGuard": "No mapping or practice suggestion when symptoms are flagged, a value is outside the gentle suggestion range or possible range, or the webcam signal is poor.",
+    "historyLearning": "Observational tie-breaker only; groups saved local before/after sessions by practice and shows average activation change and counts. A guide needs at least 2 saved sessions and an average activation change of -3 points or better to move up, or +3 or worse to move down; one session or a steady average keeps default order. Not proof of cause.",
+    "dataFile": "vitals.json",
+    "thirdParty": "CardioCam (Apache-2.0 per LICENSE file; README says MIT), @mediapipe/tasks-vision 0.10.34 (Apache-2.0, Google LLC), fft.js 4.0.4 (MIT, Copyright Fedor Indutny, 2017). See THIRD_PARTY_NOTICES.md and THIRD_PARTY_LICENSES/."
+  },
   "files": [
     "poses.json",
     "centers.json",
@@ -75,9 +119,11 @@
     "sequences.json",
     "find.json",
     "glossary.json",
+    "vayus.json",
     "access.json",
     "evidence.json",
     "themes.json",
-    "meditations.json"
+    "meditations.json",
+    "vitals.json"
   ]
 }

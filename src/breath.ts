@@ -797,8 +797,10 @@ function render(): void {
       <a href="/find.html">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
+      <a href="/vayus.html">Five winds</a>
       <a href="/breath.html" aria-current="page">Breathwork</a>
       <a href="/tantra.html">Tantra</a>
+      <a href="/vitals.html">Vitals check</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
@@ -861,6 +863,7 @@ function render(): void {
             This is a symbolic map, not a measured finding.
           </p>
         </div>
+        <p class="small"><a href="/vayus.html">See the Five Winds map</a> for the pancha vayus pictured by direction — prana, apana, samana, udana, and vyana — with slow-breathing research beside each one.</p>
         <p class="muted small">With reduced motion on, the circle and dot rest still. The words and count still guide each phase.</p>
 
         <h3>If matching the circle is hard</h3>
@@ -876,6 +879,7 @@ function render(): void {
           <a href="/poses.html">Pose cards</a> · <a href="/">Pose table</a> ·
           <a href="/practice.html">Guided practice</a> ·
           <a href="/meditation.html">Guided meditation</a> ·
+          <a href="/vitals.html">Vitals check</a> ·
           <a href="/journey.html">Energy journey</a> · <a href="/channels.html">Body &amp; channels</a>
         </p>
       </div>
@@ -889,7 +893,7 @@ function render(): void {
           texts describe kumbhaka (breath retention) as part of the practice. The versions here use simple
           counts and are educational only. They are not a teacher training and do not replace a qualified teacher.
         </p>
-        ${glossaryBar(["prana", "nadi", "kumbhaka", "bandha", "kundalini", "chakra"], "Energy words in this guide:")}
+        ${glossaryBar(["prana", "vayu", "nadi", "kumbhaka", "bandha", "kundalini", "chakra"], "Energy words in this guide:")}
       </div>
       <div class="pranayama-summary">
         <div>

@@ -1,4 +1,5 @@
 import type { PracticeSequence, SequenceBreathPattern, Style } from "./types";
+import type { VayuId } from "./vayus";
 
 export const STYLE_ORDER: Style[] = ["hatha", "vinyasa", "kundalini", "tantra", "kemetic", "yin", "restorative"];
 
@@ -20,6 +21,62 @@ export const STYLE_NOTES: Record<Style, string> = {
   kundalini: "Breath-led practice with shared shapes and a gentle traditional pranayama hold. No pose is tagged as a Kundalini posture; this is an educational sequence, not a lineage class.",
   tantra: "Tantric Hatha-style sequences that pair shared library shapes with a gentle traditional pranayama hold. No pose is tagged as Tantric, and this is an educational sequence, not a lineage initiation.",
   kemetic: "Poses from the modern Kemetic Yoga tradition, developed in the 1970s by Dr. Asar Hapi and Yirser Ra Hotep from readings of ancient Egyptian temple images. These are modern interpretations, not ancient instructions; claims of an unbroken ancient lineage are traditional and debated. Energy and channel notes are traditional / symbolic.",
+};
+
+export interface StyleVayuOverlay {
+  title: string;
+  emphasis: VayuId[];
+  note: string;
+  practiceCue: string;
+}
+
+// Lineage-adapted directional overlay for Guided practice. Keyed by the same
+// Style ids as the sequences, so the overlay always follows the sequence style
+// and cannot drift from it. Winds are a traditional / symbolic model, not
+// measured anatomy; cues stay gentle and none are timed locks.
+export const STYLE_VAYU_OVERLAY: Record<Style, StyleVayuOverlay> = {
+  hatha: {
+    title: "Steady, balanced winds",
+    emphasis: ["prana", "apana", "samana"],
+    note: "Hatha pairs steady poses with balanced breath. The map gives even weight to inward lift (Prana), core gathering (Samana), and grounding (Apana).",
+    practiceCue: "Keep the breath even and the body steady.",
+  },
+  vinyasa: {
+    title: "Breath-led flow",
+    emphasis: ["prana", "vyana", "apana"],
+    note: "Vinyasa links movement to the breath. Inhale lifts Prana and spreads Vyana outward; exhale grounds Apana as you move.",
+    practiceCue: "Let the breath lead the movement: inhale to lift and spread, exhale to settle.",
+  },
+  kundalini: {
+    title: "Rising spinal activation",
+    emphasis: ["prana", "udana", "samana"],
+    note: "Kundalini-style practice draws attention up the spine. Inhale lifts Prana and Udana from the core toward the crown; Samana gathers at the navel.",
+    practiceCue: "With the inhale, let attention rise from the navel through the throat toward the crown.",
+  },
+  tantra: {
+    title: "Subtle channels, seals, and gentle locks",
+    emphasis: ["apana", "samana", "udana"],
+    note: "Tantric Hatha works with subtle channels and gentle seals. The map emphasizes the three locks (bandhas): root pelvic lift (Apana), navel gathering (Samana), and throat seal (Udana).",
+    practiceCue: "Mudra and bandha cues: rest the hands and let a gentle seal follow the breath. Soft root pelvic lift (Apana), light navel draw (Samana), easy throat seal (Udana). Never squeeze or hold forcefully; these are cues, not timed locks.",
+  },
+  yin: {
+    title: "Quiet, grounded release",
+    emphasis: ["apana", "samana"],
+    note: "Yin holds are long and quiet. The map emphasizes downward release (Apana) and a soft core (Samana) while the breath stays slow.",
+    practiceCue: "Let the exhale soften and settle downward; keep the hold gentle.",
+  },
+  restorative: {
+    title: "Rest and settle",
+    emphasis: ["apana", "vyana"],
+    note: "Restorative practice favors rest and release. The map emphasizes grounding (Apana) with a soft spread of ease to the limbs (Vyana).",
+    practiceCue: "Let the exhale ground you and let ease spread to the arms and legs.",
+  },
+  kemetic: {
+    title: "Aligned spine, steady breath",
+    emphasis: ["prana", "samana", "udana"],
+    note: "Kemetic Yoga pairs upright alignment with steady breath. The map emphasizes the central axis: Prana in the chest, Samana at the navel, and Udana through the throat toward the crown.",
+    practiceCue: "Lengthen the spine and keep the breath steady along the central axis.",
+  },
 };
 
 export const KUNDALINI_NOTE =

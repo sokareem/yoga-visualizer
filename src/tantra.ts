@@ -230,8 +230,10 @@ function render(): void {
       <a href="/find.html">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
+      <a href="/vayus.html">Five winds</a>
       <a href="/breath.html">Breathwork</a>
       <a href="/tantra.html" aria-current="page">Tantra</a>
+      <a href="/vitals.html">Vitals check</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
@@ -257,7 +259,7 @@ function render(): void {
     </section>
 
     <section id="tantra-guide" class="panel pranayama-panel" aria-label="What Tantra is">
-      ${glossaryBar(["kundalini", "prana", "nadi", "chakra", "bandha", "dharana", "subtle-body", "light-body"], "Energy words on this page — open any word:")}
+      ${glossaryBar(["kundalini", "prana", "vayu", "nadi", "chakra", "bandha", "dharana", "subtle-body", "light-body"], "Energy words on this page — open any word:")}
       <div class="pranayama-head">
         <h2>What Tantra is — and what it is not <span class="badge badge-traditional">Traditional context</span></h2>
         <p>
@@ -307,6 +309,8 @@ function render(): void {
         <ul class="plain small">
           <li><a href="/practice.html?sequence=tantra-subtle-body-hatha">Tantric Hatha — Subtle Body Flow</a> (guided sequence with 4 in / 2 hold / 6 out)</li>
           <li><a href="/practice.html?sequence=tantra-seated-centering">Tantra — Seated Centering</a> (quiet seated and supine sequence)</li>
+          <li><a href="/vayus.html">Five Winds map — Pancha Vayus</a> (directional energy map with breath pacing and research beside it)</li>
+          <li><a href="/meditation.html?practice=open-presence&amp;minutes=5">Open Presence — non-dual somatic awareness</a> (gentle seated breath and body awareness; no attainment claim)</li>
           <li><a href="/breath.html?preset=nadi-shodhana">Nadi Shodhana timer</a> (alternate nostril breathing)</li>
           <li><a href="/breath.html?preset=kumbhaka">Gentle hold timer</a> (short, optional pause after the inhale)</li>
           <li><a href="/meditation.html">Guided meditation</a> (seated breath session with bowl cues)</li>
@@ -320,6 +324,42 @@ function render(): void {
         <p class="small"><span class="badge badge-diff">Context only</span> A living religious practice that needs a qualified teacher in a lineage. This app does not simulate it.</p>
         <p class="small"><span class="badge badge-emerging">Emerging</span> Some research, but small, mixed, or limited.</p>
         <p class="small"><span class="badge badge-unproven">Not established</span> Current evidence does not show the claim as measured anatomy or fact.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="vajradhara-context" aria-label="Vajradhara-inspired and non-dual themes, context only">
+      <div>
+        <h2>Vajradhara-inspired and non-dual themes — context only <span class="badge badge-diff">Context only</span></h2>
+        <p class="small">
+          Vajradhara is the central Buddha figure in several Tibetan Buddhist tantric lineages. Vajrayana
+          subtle-body practices — deity yoga, mantra, mandala, inner heat (tummo), and the wind-and-channel
+          practices of completion stage — are living religious practices passed down through qualified teachers
+          and empowerment. Classical texts describe them as a path of transforming ordinary experience and the
+          inner winds (lung). This app does not teach, time, or simulate them, and it makes no claim of energy
+          transmutation or spiritual attainment.
+        </p>
+        <p class="small">
+          Some themes named in Buddhist tantra have gentle counterparts here: breath-mind anchoring (following
+          the breath with attention), symbolic subtle-body mapping (the <a href="/vayus.html">Five Winds map</a>
+          and <a href="/channels.html">Body &amp; channels</a>), and non-dual somatic awareness — resting attention
+          in open, felt body presence without fixing on a self-image. Our guided meditation
+          <a href="/meditation.html?practice=open-presence&amp;minutes=5">Open Presence</a> offers a short, plainly
+          framed taste of this last theme with slow breath and body sense. It is not deity yoga, inner heat, or a
+          Vajrayana empowerment practice, and it makes no claim of energy transmutation or spiritual attainment.
+          Explore the <a href="/breath.html">Breathwork guide</a> and <a href="/meditation.html">Guided meditation</a> too.
+        </p>
+        <p class="small">
+          <strong>What research says:</strong> meditation and slow-breathing research is about attention, mood, and
+          autonomic function, not about subtle-body energy or non-dual realization. A systematic review found
+          adverse events in about 8% of meditation participants across 83 studies; people with trauma, psychosis,
+          severe anxiety, or mania should choose gentle practices and work with a qualified teacher or clinician.
+          <span class="badge badge-emerging">Emerging safety evidence</span>
+        </p>
+        <p class="muted small">
+          Sources: White, <em>Tantra in Practice</em> (Princeton, 2000); <em>Oxford Handbook of Tantric Studies</em>
+          (2022); Farias et al. 2020, Acta Psychiatr Scand, doi:10.1111/acps.13225; SOAS Hatha Yoga Project.
+          <a href="/channels.html#research-findings">Read the full research notes and links</a>.
+        </p>
       </div>
     </section>
 

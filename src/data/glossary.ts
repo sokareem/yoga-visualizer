@@ -15,7 +15,8 @@ export type GlossaryId =
   | "light-body"
   | "meridian"
   | "acupoint"
-  | "kumbhaka";
+  | "kumbhaka"
+  | "vayu";
 
 export interface GlossaryTermDef {
   id: GlossaryId;
@@ -172,6 +173,18 @@ export const GLOSSARY_TERMS: GlossaryTermDef[] = [
       "Never force a hold. Breathe out sooner if you feel strain. Skip holds if you are pregnant or have a heart, breathing, eye, or seizure condition, high or low blood pressure, or a history of fainting or panic.",
     linkHref: "/breath.html#pranayama",
     linkText: "Read the pranayama guide",
+  },
+  {
+    id: "vayu",
+    term: "Vayu (five winds)",
+    short: "Five traditional winds that picture how prana moves in different directions.",
+    meaning:
+      "Pancha vayus are five winds in yogic and Ayurvedic tradition: prana (inward and up), apana (down), samana (gathering at the core), udana (up through throat and crown), and vyana (outward to the limbs). The Five Winds page uses one simple breath pattern to help you sense each direction.",
+    research:
+      "Vayus are not measured anatomy. Research on breathing, heart rate variability, the vagus nerve, interoception, and connective tissue describes real body processes shown beside the map; it does not measure the winds.",
+    caution: "Directional cues are a practice aid, not a diagnosis or treatment.",
+    linkHref: "/vayus.html",
+    linkText: "Open the Five Winds map",
   },
 ];
 

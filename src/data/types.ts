@@ -69,7 +69,8 @@ export type MeditationId =
   | "third-eye-focus"
   | "throat-expression"
   | "stillness-intention"
-  | "morning-wake";
+  | "morning-wake"
+  | "open-presence";
 
 // Muscle groups and organ / body areas for the body-target layer. Muscle
 // roles are modern anatomy labels for the shape of the pose. Organ notes are

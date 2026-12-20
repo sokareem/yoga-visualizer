@@ -862,6 +862,85 @@
         "Sun, moon, and the elements",
         "Meditation and breath awareness"
       ]
+    },
+    {
+      "id": "open-presence",
+      "title": "Open Presence (non-dual somatic awareness)",
+      "short": "Open presence",
+      "summary": "A gentle seated practice in open, felt body awareness with slow breath. Inspired by non-dual themes in Buddhist and Tantric traditions, it stays at the level of breath and body sense. It is not deity yoga or inner heat, and it makes no claim of energy transmutation or attainment.",
+      "honesty": "traditional-symbolic",
+      "themes": [
+        "meditation-basics",
+        "kundalini-tantra"
+      ],
+      "aims": [
+        "vital-force",
+        "light-body"
+      ],
+      "breath": "slow-nasal",
+      "defaultMinutes": 5,
+      "stages": [
+        {
+          "name": "Arrive",
+          "share": 0.2,
+          "text": "Sit comfortably. Feel the contact of the seat and the floor. Let the breath be natural and let the shoulders drop."
+        },
+        {
+          "name": "Anchor in breath and body",
+          "share": 0.25,
+          "text": "Follow the slow count: 4 in, 6 out. Feel the chest widen and the belly soften. If the mind wanders, return gently to one breath."
+        },
+        {
+          "name": "Open awareness",
+          "share": 0.3,
+          "text": "Let attention rest on the whole body and the breath together, without checking or fixing anything. Notice sounds, warmth, and movement as they come and go. There is nothing to attain; let experience be as it is."
+        },
+        {
+          "name": "Rest and return",
+          "share": 0.25,
+          "text": "Rest in open, felt presence for a few breaths. Then feel the hands, the seat, and the room. Open the eyes when you are ready."
+        }
+      ],
+      "contextNote": "A gentle breath-and-body awareness script inspired by non-dual themes in Buddhist and Tantric traditions. It is not deity yoga, inner heat (tummo), or a Vajrayana empowerment practice, and it makes no claim of energy transmutation, awakening, or spiritual attainment. Open awareness can bring up strong feelings or a sense of spacelessness: open the eyes, breathe normally, and ground yourself in the room if that happens.",
+      "researchNote": "Slow breathing at about 6 breaths a minute is linked with higher heart rate variability and a shift toward parasympathetic (rest and digest) activity in lab studies. Effect size varies from person to person, and evidence for specific techniques and holds is more limited. A systematic review of meditation practices found adverse events in about 8% of participants across 83 studies, most often anxiety, depression, and cognitive changes. People with trauma, psychosis, severe anxiety, or mania should choose gentle practices and work with a qualified teacher or clinician. Interoception research on attention to body sensation is modest and varies by person (Farb et al. 2015). No study measures non-dual realization, energy transmutation, or a subtle body.",
+      "sourceRefs": [
+        "Zaccaro et al. 2018, Front Hum Neurosci, 'How Breath-Control Can Change Your Life'",
+        "Farias et al. 2020, Acta Psychiatr Scand 142(5):374-393, 'Adverse events in meditation practices and meditation-based therapies: a systematic review'",
+        "Farb et al. 2015, Front Psychol 6:763, 'Interoception, contemplative practice, and health'"
+      ],
+      "safetyNote": "Open awareness can bring up strong feelings or a sense of spaciness. Open the eyes and return to ordinary breath if that happens. Holds are optional; skip them if pregnant or with a heart, breathing, eye, or seizure condition, high or low blood pressure, or a history of fainting or panic. Stop if you feel dizzy, anxious, or short of breath.",
+      "honestyLabel": "Traditional / symbolic",
+      "breathPattern": {
+        "id": "slow-nasal",
+        "name": "Slow nasal breath",
+        "shortLabel": "4 in / 6 out",
+        "label": "Modern technique",
+        "description": "Quiet nose breathing with a longer exhale than inhale. About 6 breaths a minute.",
+        "phases": [
+          {
+            "kind": "inhale",
+            "seconds": 4
+          },
+          {
+            "kind": "exhale",
+            "seconds": 6
+          }
+        ],
+        "sourceRef": "Zaccaro et al. 2018, Front Hum Neurosci, 'How Breath-Control Can Change Your Life'"
+      },
+      "breathsByMinutes": {
+        "1": 6,
+        "3": 18,
+        "5": 30,
+        "10": 60,
+        "15": 90,
+        "20": 120,
+        "30": 180
+      },
+      "themeLabels": [
+        "Meditation and breath awareness",
+        "Kundalini and Tantric practice (traditional / symbolic)"
+      ]
     }
   ]
 }

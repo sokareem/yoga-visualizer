@@ -11,6 +11,8 @@ import { renderBodyTargets } from "./bodyTargetsView";
 import { BODY_TARGET_NOTE } from "./data/bodyTargets";
 import { imageKindLabel } from "./imageCredit";
 import { STYLE_LABELS } from "./data/sequences";
+import { VAYU_BY_ID } from "./data/vayus";
+import { poseVayuGuide } from "./poseVayus";
 import {
   ACTIVE_THRESHOLD,
   BAND_LABELS,
@@ -132,6 +134,14 @@ function renderEmotionCell(pose: Pose): string {
     <div class="small"><strong>Research:</strong> ${esc(pose.emotions.research.note)} <span class="badge badge-${ev.level}">${esc(ev.label)}</span></div>`;
 }
 
+function renderVayuLine(pose: Pose): string {
+  const guide = poseVayuGuide(pose);
+  const names = guide.winds
+    .map((id, i) => `${esc(VAYU_BY_ID.get(id)?.name ?? id)}${i === 0 ? " (primary)" : ""}`)
+    .join(", ");
+  return `<div class="flow-note small"><strong>Five winds:</strong> ${names} <span class="badge badge-traditional">Traditional / symbolic</span></div>`;
+}
+
 function renderTable(poses: Pose[]): string {
   const rows = poses
     .map(
@@ -151,6 +161,7 @@ function renderTable(poses: Pose[]): string {
                 <span class="badge badge-diff">${esc(pose.difficulty)}</span>
               </div>
               <div class="flow-note small"><strong>Energy flow:</strong> ${esc(pose.energyFlow.name)} <span class="badge badge-traditional">Traditional / symbolic</span></div>
+              ${renderVayuLine(pose)}
             </div>
           </div>
         </th>
@@ -289,8 +300,10 @@ function render(): void {
       <a href="/find.html">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
+      <a href="/vayus.html">Five winds</a>
       <a href="/breath.html">Breathwork</a>
       <a href="/tantra.html">Tantra</a>
+      <a href="/vitals.html">Vitals check</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header>
@@ -304,6 +317,7 @@ function render(): void {
         · <a href="/find.html">Find a practice (search by muscle, organ, or aim)</a>
         · <a href="/meditation.html">Guided meditation</a>
         · <a href="/breath.html">Breathwork visual guide</a>
+        · <a href="/vitals.html">Vitals check</a>
         · <a href="/channels.html">Body &amp; channels guide</a>
         · <a href="/quad.html">GLSL smoke test</a>
       </p>

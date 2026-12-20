@@ -1,5 +1,6 @@
 import type { AimId, BreathPhaseSeconds, MeditationId, ThemeId } from "./types";
 import {
+  INTEROCEPTION_REVIEW,
   MEDITATION_ADVERSE_EVENTS,
   SLOW_BREATHING_AUTONOMIC,
   SLOW_BREATHING_PHYSIOLOGY,
@@ -327,6 +328,30 @@ export const MEDITATIONS: MeditationPractice[] = [
     researchNote: `${SLOW_BREATH_RESEARCH} ${MEDITATION_RESEARCH}`,
     sourceRefs: [SLOW_BREATHING_AUTONOMIC, MEDITATION_ADVERSE_EVENTS],
     safetyNote: "Breathe at your own pace. Stop if you feel dizzy, anxious, or short of breath.",
+  },
+  {
+    id: "open-presence",
+    title: "Open Presence (non-dual somatic awareness)",
+    short: "Open presence",
+    summary:
+      "A gentle seated practice in open, felt body awareness with slow breath. Inspired by non-dual themes in Buddhist and Tantric traditions, it stays at the level of breath and body sense. It is not deity yoga or inner heat, and it makes no claim of energy transmutation or attainment.",
+    honesty: "traditional-symbolic",
+    themes: ["meditation-basics", "kundalini-tantra"],
+    aims: ["vital-force", "light-body"],
+    breath: "slow-nasal",
+    defaultMinutes: 5,
+    stages: [
+      { name: "Arrive", share: 0.2, text: "Sit comfortably. Feel the contact of the seat and the floor. Let the breath be natural and let the shoulders drop." },
+      { name: "Anchor in breath and body", share: 0.25, text: "Follow the slow count: 4 in, 6 out. Feel the chest widen and the belly soften. If the mind wanders, return gently to one breath." },
+      { name: "Open awareness", share: 0.3, text: "Let attention rest on the whole body and the breath together, without checking or fixing anything. Notice sounds, warmth, and movement as they come and go. There is nothing to attain; let experience be as it is." },
+      { name: "Rest and return", share: 0.25, text: "Rest in open, felt presence for a few breaths. Then feel the hands, the seat, and the room. Open the eyes when you are ready." },
+    ],
+    contextNote:
+      "A gentle breath-and-body awareness script inspired by non-dual themes in Buddhist and Tantric traditions. It is not deity yoga, inner heat (tummo), or a Vajrayana empowerment practice, and it makes no claim of energy transmutation, awakening, or spiritual attainment. Open awareness can bring up strong feelings or a sense of spacelessness: open the eyes, breathe normally, and ground yourself in the room if that happens.",
+    researchNote: `${SLOW_BREATH_RESEARCH} ${MEDITATION_RESEARCH} Interoception research on attention to body sensation is modest and varies by person (Farb et al. 2015). No study measures non-dual realization, energy transmutation, or a subtle body.`,
+    sourceRefs: [SLOW_BREATHING_AUTONOMIC, MEDITATION_ADVERSE_EVENTS, INTEROCEPTION_REVIEW],
+    safetyNote:
+      "Open awareness can bring up strong feelings or a sense of spaciness. Open the eyes and return to ordinary breath if that happens. " + BASE_SAFETY,
   },
 ];
 

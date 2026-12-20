@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.12.0",
+  "label": "Symbolic mapping of measured vitals",
+  "measuredLabel": "Measured vitals",
+  "honesty": {
+    "pageNote": "Heart rate, HRV, and breathing rate are measured numbers (or numbers you enter). The calm-to-activated reading and the seven energy-center states are a symbolic mapping layer, not a measurement of energy, nerves, or organs. Traditional center themes come from chakra teaching; the research beside them is about breathing, heart rate, and HRV, not about chakras.",
+    "safetyNote": "This page is an educational wellness tool. It does not diagnose, treat, or rule out any condition, and it does not replace a medical device or a clinician. If you feel chest pain, faintness, or severe shortness of breath, stop and seek urgent medical care. Talk with a health professional before changing how you exercise or breathe if you have a heart, breathing, or blood-pressure condition.",
+    "guardNote": "Safety guard: the mapping and practice suggestions are skipped when you mark that you feel unwell, when a number falls outside the range this app uses for gentle suggestions, when the form value is outside the possible range, or when the webcam signal is too poor to trust. Skipping is not a diagnosis; the app simply declines to interpret the reading.",
+    "privacyNote": "Webcam frames are processed only in this browser tab for the face tracker and pulse estimate. No video, image, vital, or saved session is uploaded. The face-tracking model and WASM files load from this site's own files, not a third-party server. Saved sessions stay in this browser's local storage.",
+    "cameraLimits": "Webcam heart rate and breathing rate come from CardioCam's local remote-PPG (rPPG) engine using MediaPipe Face Landmarker. They are wellness estimates and can be off because of motion, lighting, skin tone, camera quality, or a weak signal. The webcam does not estimate HRV; add HRV from a wearable or device if you have one. If the signal is not stable, the app asks you to try again or enter numbers by hand.",
+    "symbolicHeartNote": "In this symbolic layer, the Heart center is linked to HRV and slow, steady breathing. A rise in HRV after practice can show as the Heart center 'opening'. That is traditional / symbolic wording for a shift toward calm, not a measurement that a chakra opened.",
+    "centerMappingNote": "The seven centers are not measured. Each center score is a weighted blend of the available measured vitals, mapped onto the same 0–100 calm-to-activated scale, then shown with the center's traditional theme. 'Calm end' and 'activated end' describe the symbolic score, not a diagnosis or a claim that a chakra is open, blocked, or closed.",
+    "weightsNote": "Overall reading = weighted average of the available metric scores. Heart rate 40%, breathing rate 35%, HRV 25%. If HRV or breathing rate is missing, the remaining weights are rescaled. Each metric score is clamped to 0–100."
+  },
+  "scale": {
+    "min": 0,
+    "max": 100,
+    "calmEnd": 0,
+    "activatedEnd": 100,
+    "overallWeights": {
+      "heartRate": 0.4,
+      "hrv": 0.25,
+      "breathingRate": 0.35
+    },
+    "bands": [
+      {
+        "id": "calm",
+        "label": "Calm / settled",
+        "short": "Calm end",
+        "min": 0,
+        "max": 34.999,
+        "description": "The available vitals sit toward the calm end of the app's scale: slower breathing, a lower heart rate, or higher HRV."
+      },
+      {
+        "id": "balanced",
+        "label": "Balanced",
+        "short": "Balanced",
+        "min": 35,
+        "max": 59.999,
+        "description": "The available vitals sit in the middle of the app's scale, between calm and activated."
+      },
+      {
+        "id": "activated",
+        "label": "Activated",
+        "short": "Activated end",
+        "min": 60,
+        "max": 100,
+        "description": "The available vitals sit toward the activated end of the app's scale: higher heart rate, faster breathing, or lower HRV."
+      }
+    ],
+    "metrics": [
+      {
+        "id": "heartRate",
+        "label": "Heart rate",
+        "unit": "bpm",
+        "optional": false,
+        "min": 30,
+        "max": 220,
+        "suggestMin": 45,
+        "suggestMax": 120,
+        "calmAnchor": 60,
+        "activatedAnchor": 95,
+        "step": 1,
+        "decimals": 0,
+        "placeholder": "72",
+        "help": "Beats per minute. The mapping runs from 60 bpm (calm end) to 95 bpm (activated end). Values outside 45–120 bpm are not used for suggestions."
+      },
+      {
+        "id": "hrv",
+        "label": "HRV (RMSSD)",
+        "unit": "ms",
+        "optional": true,
+        "min": 5,
+        "max": 300,
+        "suggestMin": 5,
+        "suggestMax": 300,
+        "calmAnchor": 70,
+        "activatedAnchor": 20,
+        "step": 1,
+        "decimals": 1,
+        "placeholder": "e.g. 45",
+        "help": "Beat-to-beat variation in milliseconds, usually RMSSD from a wearable or app. Higher maps toward calm: 20 ms (activated end) to 70 ms (calm end). HRV varies widely by person and device, so these anchors are broad, not personal targets."
+      },
+      {
+        "id": "breathingRate",
+        "label": "Breathing rate",
+        "unit": "breaths/min",
+        "optional": true,
+        "min": 4,
+        "max": 40,
+        "suggestMin": 6,
+        "suggestMax": 28,
+        "calmAnchor": 8,
+        "activatedAnchor": 20,
+        "step": 1,
+        "decimals": 0,
+        "placeholder": "e.g. 14",
+        "help": "Breaths per minute at rest. The mapping runs from 8 (calm end) to 20 (activated end). Values outside 6–28 are not used for suggestions."
+      }
+    ],
+    "explanation": [
+      "Each measured vital is turned into a 0–100 score: 0 is the calm end and 100 is the activated end. These anchors are broad display anchors chosen for this app, not clinical cut-offs.",
+      "Heart rate: 60 bpm maps to 0, 95 bpm maps to 100. Breathing rate: 8 breaths/min maps to 0, 20 maps to 100. HRV (RMSSD): 70 ms maps to 0, 20 ms maps to 100 (higher HRV maps toward calm). Values beyond an anchor are clamped to 0 or 100.",
+      "Overall reading = weighted average of the available metric scores. Heart rate 40%, breathing rate 35%, HRV 25%. If HRV or breathing rate is missing, the remaining weights are rescaled. Each metric score is clamped to 0–100.",
+      "The overall score sets the band: 0–34.99 calm / settled, 35–59.99 balanced, 60–100 activated. The band and its trigger checks pick the practice rule.",
+      "Each center score uses its own transparent driver weights (see the center table below). Missing drivers are dropped and the remaining weights are rescaled. A center falls back to the overall score if none of its drivers are available.",
+      "The 0–100 reading is a symbolic summary of the measured vitals. It is not a medical index and not a measurement of any energy center."
+    ]
+  },
+  "safetyGuard": {
+    "blockedWhen": [
+      "the user marks dizziness, faintness, shortness of breath, or chest pain right now",
+      "heart rate is outside the gentle suggestion range (45-120 bpm)",
+      "breathing rate is outside the gentle suggestion range (6-28 breaths/min)",
+      "a value is outside the possible input range for its field",
+      "the webcam signal quality is marked poor"
+    ],
+    "heartRateSuggestionRangeBpm": {
+      "min": 45,
+      "max": 120
+    },
+    "breathingRateSuggestionRange": {
+      "min": 6,
+      "max": 28
+    },
+    "hrvInputRangeMs": {
+      "min": 5,
+      "max": 300
+    },
+    "noMappingWhenBlocked": true,
+    "noRecommendationWhenBlocked": true,
+    "notADiagnosis": true,
+    "note": "Safety guard: the mapping and practice suggestions are skipped when you mark that you feel unwell, when a number falls outside the range this app uses for gentle suggestions, when the form value is outside the possible range, or when the webcam signal is too poor to trust. Skipping is not a diagnosis; the app simply declines to interpret the reading."
+  },
+  "centerMappings": [
+    {
+      "center": "muladhara",
+      "english": "Root",
+      "sanskrit": "Muladhara",
+      "symbolic": true,
+      "mappedReading": "Grounding and steadiness",
+      "traditionalAssociation": "Earth; stability, safety, and feeling grounded.",
+      "drivers": [
+        {
+          "metric": "breathingRate",
+          "weight": 0.6
+        },
+        {
+          "metric": "heartRate",
+          "weight": 0.4
+        }
+      ],
+      "rationale": "Traditional Root themes are grounding and steadiness. Slow breathing and a steady resting heart rate are the closest measurable echoes, so the mapping uses breathing rate 60% and heart rate 40%."
+    },
+    {
+      "center": "svadhisthana",
+      "english": "Sacral",
+      "sanskrit": "Svadhisthana",
+      "symbolic": true,
+      "mappedReading": "Flow and adaptability",
+      "traditionalAssociation": "Water; flow, feeling, creativity, and adaptability.",
+      "drivers": [
+        {
+          "metric": "hrv",
+          "weight": 0.65
+        },
+        {
+          "metric": "breathingRate",
+          "weight": 0.35
+        }
+      ],
+      "rationale": "Traditional Sacral themes are flow and adaptability. HRV (beat-to-beat flexibility) and breathing rate are used here: HRV 65% and breathing rate 35%. Without HRV, the reading uses breathing rate only."
+    },
+    {
+      "center": "manipura",
+      "english": "Solar Plexus",
+      "sanskrit": "Manipura",
+      "symbolic": true,
+      "mappedReading": "Drive and inner fire",
+      "traditionalAssociation": "Fire; will, energy, confidence, and drive.",
+      "drivers": [
+        {
+          "metric": "heartRate",
+          "weight": 0.65
+        },
+        {
+          "metric": "breathingRate",
+          "weight": 0.35
+        }
+      ],
+      "rationale": "Traditional Solar Plexus themes are drive and energy. A higher heart rate and faster breathing are used as the measurable echoes: heart rate 65% and breathing rate 35%."
+    },
+    {
+      "center": "anahata",
+      "english": "Heart",
+      "sanskrit": "Anahata",
+      "symbolic": true,
+      "mappedReading": "Breath, rhythm, and connection",
+      "traditionalAssociation": "Air; breath, compassion, connection, and circulation.",
+      "drivers": [
+        {
+          "metric": "hrv",
+          "weight": 0.65
+        },
+        {
+          "metric": "breathingRate",
+          "weight": 0.35
+        }
+      ],
+      "rationale": "Traditional Heart themes are breath, rhythm, and connection. The mapping links the Heart center to HRV 65% and breathing rate 35%. A rise in HRV with slower breathing can show as the Heart center 'opening', symbolically."
+    },
+    {
+      "center": "vishuddha",
+      "english": "Throat",
+      "sanskrit": "Vishuddha",
+      "symbolic": true,
+      "mappedReading": "Expression and rhythm",
+      "traditionalAssociation": "Sound; expression, truth, and communication.",
+      "drivers": [
+        {
+          "metric": "breathingRate",
+          "weight": 0.65
+        },
+        {
+          "metric": "heartRate",
+          "weight": 0.35
+        }
+      ],
+      "rationale": "Traditional Throat themes are expression and rhythm. Breath is the most direct measurable rhythm in the throat area, so the mapping uses breathing rate 65% and heart rate 35%."
+    },
+    {
+      "center": "ajna",
+      "english": "Third Eye",
+      "sanskrit": "Ajna",
+      "symbolic": true,
+      "mappedReading": "Focus and balance",
+      "traditionalAssociation": "Light; insight, focus, and inner balance.",
+      "drivers": [
+        {
+          "metric": "hrv",
+          "weight": 0.5
+        },
+        {
+          "metric": "overall",
+          "weight": 0.5
+        }
+      ],
+      "rationale": "Traditional Third Eye themes are focus and balance. The mapping uses a balance of HRV 50% and the overall calm-to-activated reading 50%. Without HRV, it uses the overall reading."
+    },
+    {
+      "center": "sahasrara",
+      "english": "Crown",
+      "sanskrit": "Sahasrara",
+      "symbolic": true,
+      "mappedReading": "Stillness and spacious awareness",
+      "traditionalAssociation": "Consciousness; stillness and connection to something larger.",
+      "drivers": [
+        {
+          "metric": "overall",
+          "weight": 0.75
+        },
+        {
+          "metric": "breathingRate",
+          "weight": 0.25
+        }
+      ],
+      "rationale": "Traditional Crown themes are stillness and spacious awareness. The mapping leans on the overall reading at 75% and breathing rate at 25%."
+    }
+  ],
+  "recommendationRules": [
+    {
+      "id": "activated",
+      "bandLabel": "Activated",
+      "goal": "Settle the breath and body",
+      "conditionText": "Overall score 60 or above, OR heart rate 85 bpm or above, OR breathing rate 18 breaths/min or above.",
+      "minScore": 60,
+      "maxScore": null,
+      "triggerHeartRateBpm": 85,
+      "triggerBreathingRate": 18,
+      "sequences": [
+        {
+          "id": "yin-quiet-hold",
+          "title": "Yin Quiet Hold",
+          "href": "/practice.html?sequence=yin-quiet-hold"
+        },
+        {
+          "id": "restorative-reset",
+          "title": "Restorative Reset",
+          "href": "/practice.html?sequence=restorative-reset"
+        },
+        {
+          "id": "tantra-seated-centering",
+          "title": "Tantra — Seated Centering",
+          "href": "/practice.html?sequence=tantra-seated-centering"
+        }
+      ],
+      "breath": {
+        "id": "breath-4-6-extended",
+        "title": "Extended Exhale — 4 in / 6 out",
+        "shortTitle": "Extended exhale 4 in / 6 out",
+        "inhale": 4,
+        "exhale": 6,
+        "href": "/breath.html?in=4&out=6",
+        "description": "Follow the breath circle with a soft inhale for 4 and a longer exhale for 6. No breath holds. Stop or breathe naturally if it feels strained.",
+        "label": "Modern technique"
+      },
+      "meditation": {
+        "id": "long-exhale-wind-down",
+        "title": "Long Exhale Wind-Down",
+        "href": "/meditation.html?practice=long-exhale-wind-down&minutes=5",
+        "minutes": 5
+      },
+      "summary": "Slow, supported shapes and a longer exhale give the body an easy pace to settle into.",
+      "whyRule": "The rule matches when the overall activation score is 60 or above, or when heart rate is 85 bpm or above, or breathing rate is 18 breaths/min or above.",
+      "practiceNote": "Move slowly, use props, and skip anything that feels like strain. The breath timer has no holds."
+    },
+    {
+      "id": "balanced",
+      "bandLabel": "Balanced",
+      "goal": "Steady the rhythm",
+      "conditionText": "Overall score 35–59 (balanced), and the activated-rule triggers are not present.",
+      "minScore": 35,
+      "maxScore": 59.999,
+      "triggerHeartRateBpm": null,
+      "triggerBreathingRate": null,
+      "sequences": [
+        {
+          "id": "hatha-foundations",
+          "title": "Hatha Foundations",
+          "href": "/practice.html?sequence=hatha-foundations"
+        },
+        {
+          "id": "kemetic-temple-series",
+          "title": "Kemetic Yoga — Temple Series",
+          "href": "/practice.html?sequence=kemetic-temple-series"
+        }
+      ],
+      "breath": {
+        "id": "breath-4-6-extended",
+        "title": "Extended Exhale — 4 in / 6 out",
+        "shortTitle": "Extended exhale 4 in / 6 out",
+        "inhale": 4,
+        "exhale": 6,
+        "href": "/breath.html?in=4&out=6",
+        "description": "Follow the breath circle with a soft inhale for 4 and a longer exhale for 6. No breath holds. Stop or breathe naturally if it feels strained.",
+        "label": "Modern technique"
+      },
+      "meditation": {
+        "id": "settle-breath",
+        "title": "Settle the Breath",
+        "href": "/meditation.html?practice=settle-breath&minutes=5",
+        "minutes": 5
+      },
+      "summary": "A steady beginner-friendly sequence linked with slow, even breathing helps keep an easy rhythm.",
+      "whyRule": "The rule matches when the overall activation score is between 35 and 59 and no activated trigger is present.",
+      "practiceNote": "Choose the guide that fits your energy today. Rest whenever you need."
+    },
+    {
+      "id": "calm",
+      "bandLabel": "Calm / settled",
+      "goal": "Keep the ease",
+      "conditionText": "Overall score below 35 (calm end).",
+      "minScore": null,
+      "maxScore": 34.999,
+      "triggerHeartRateBpm": null,
+      "triggerBreathingRate": null,
+      "sequences": [
+        {
+          "id": "kemetic-temple-series",
+          "title": "Kemetic Yoga — Temple Series",
+          "href": "/practice.html?sequence=kemetic-temple-series"
+        },
+        {
+          "id": "hatha-foundations",
+          "title": "Hatha Foundations",
+          "href": "/practice.html?sequence=hatha-foundations"
+        }
+      ],
+      "breath": {
+        "id": "breath-4-6-extended",
+        "title": "Extended Exhale — 4 in / 6 out",
+        "shortTitle": "Extended exhale 4 in / 6 out",
+        "inhale": 4,
+        "exhale": 6,
+        "href": "/breath.html?in=4&out=6",
+        "description": "Follow the breath circle with a soft inhale for 4 and a longer exhale for 6. No breath holds. Stop or breathe naturally if it feels strained.",
+        "label": "Modern technique"
+      },
+      "meditation": {
+        "id": "settle-breath",
+        "title": "Settle the Breath",
+        "href": "/meditation.html?practice=settle-breath&minutes=3",
+        "minutes": 3
+      },
+      "summary": "You start near the calm end of the scale. A gentle, steady sequence with slow breathing can keep that ease.",
+      "whyRule": "The rule matches when the overall activation score is below 35.",
+      "practiceNote": "If you feel low on energy, choose the shorter option or simply sit with the breath timer. Do not force movement."
+    }
+  ],
+  "historyLearningNote": "Your saved sessions are used only as an observational tie-breaker. Within one rule's list of suggested sequences, a guide needs at least 2 saved sessions before it can move: an average activation change of -3 points or better (toward calm) moves it up, and +3 points or worse (toward activation) moves it down. Guides with one session or a steady average keep default rule order. Every guide's reason shows its session count and average change. Personal history never changes the vital bands, never adds a new rule, and is not proof that a practice caused a change.",
+  "personalHistory": {
+    "observationalOnly": true,
+    "usedFor": "Tie-breaker ordering inside one rule's suggested sequences and explanatory notes",
+    "neverChangesVitalBands": true,
+    "storage": "localStorage (this browser only)",
+    "sessionsKey": "yoga-visualizer:vitals-sessions:v1",
+    "pendingSessionKey": "yoga-visualizer:vitals-pending:v1"
+  },
+  "webcam": {
+    "engine": "CardioCam rPPG engine vendored in src/vendor/cardiocam (POS / CHROM / green transforms), plus MediaPipe Face Landmarker",
+    "estimates": [
+      "heart rate",
+      "breathing rate"
+    ],
+    "doesNotEstimate": [
+      "HRV",
+      "energy centers",
+      "diagnoses"
+    ],
+    "uploadsVideo": false,
+    "uploadsVitals": false,
+    "localAssets": {
+      "wasm": "/mediapipe/wasm (vision_wasm_internal and nosimd files copied from @mediapipe/tasks-vision 0.10.34)",
+      "model": "/models/face_landmarker.task",
+      "modelSha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    }
+  },
+  "thirdParty": {
+    "cardiocam": "https://github.com/adityachaturvedii/cardiocam - Apache-2.0 per LICENSE file (README says MIT); see THIRD_PARTY_NOTICES.md",
+    "mediapipeTasksVision": "@mediapipe/tasks-vision 0.10.34 - Apache-2.0",
+    "fftJs": "fft.js 4.0.4 - MIT"
+  },
+  "sources": [
+    "Wang, den Brinker, Stuijk & de Haan 2017, IEEE Trans Biomed Eng 64(7):1479-1491, doi:10.1109/TBME.2016.2609282, 'Algorithmic Principles of Remote PPG' (POS method)",
+    "de Haan & Jeanne 2013, IEEE Trans Biomed Eng 60(10):2878-2886, doi:10.1109/TBME.2013.2266196, 'Robust Pulse Rate From Chrominance-Based rPPG' (CHROM method)",
+    "Verkruysse, Svaasand & Nelson 2008, Opt Express 16(26):21434-21445, doi:10.1364/OE.16.021434, 'Remote plethysmographic imaging using ambient light' (green-channel method)",
+    "CardioCam browser rPPG engine (adityachaturvedii/cardiocam; Apache-2.0 per its LICENSE file; repository README says MIT), used locally for heart rate and breathing rate estimates",
+    "Remote PPG estimates pulse from tiny skin colour changes in video. Motion, uneven light, skin tone, and camera compression can lower accuracy. Values are wellness estimates, not medical measurements.",
+    "Task Force of the ESC and NASPE 1996, Circulation 93(5):1043-1065, doi:10.1161/01.CIR.93.5.1043, 'Heart rate variability: standards of measurement, physiological interpretation, and clinical use'",
+    "Zaccaro et al. 2018, Front Hum Neurosci, 'How Breath-Control Can Change Your Life'",
+    "Russo et al. 2017, Breathe, 'The physiological effects of slow breathing in the healthy human'",
+    "Cramer, Krucoff & Dobos 2013, PLOS ONE, 'Adverse events associated with yoga: a systematic review'"
+  ]
+}

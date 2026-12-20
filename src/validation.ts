@@ -8,8 +8,32 @@ import { BODY_TARGETS, MUSCLE_GROUPS, ORGAN_AREAS } from "./data/bodyTargets";
 import { AIM_IDS } from "./data/aims";
 import { POSE_ACCESS } from "./data/accessViews";
 import { GLOSSARY_TERMS } from "./data/glossary";
+import { STYLE_ORDER, STYLE_VAYU_OVERLAY } from "./data/sequences";
+import {
+  VAYUS,
+  VAYU_BREATH_MAP,
+  VAYU_NOTE,
+  VAYU_MAPPING_NOTE,
+  VAYU_SAFETY_NOTE,
+  VAYU_LIMITS_NOTE,
+  VAYU_SCIENCE_NOTES,
+  VAYU_SOURCES,
+  type VayuId,
+} from "./data/vayus";
+import { poseVayuGuide } from "./poseVayus";
 import { ACTIVE_THRESHOLD, MAX_ACTIVE_POINTS, SUBTLE_THRESHOLD } from "./energyDetection";
 import { CENTERS } from "./data/centers";
+import {
+  CENTER_MAPPINGS,
+  RECOMMENDATION_RULES,
+  VITAL_RANGES,
+  VITAL_WEIGHTS,
+  VITALS_BANDS,
+  VITALS_MAP_LABEL,
+  VITALS_SOURCES,
+} from "./data/vitals";
+import type { VitalsReading } from "./data/vitals";
+import { compareMappings, mapVitals, recommendPractice } from "./vitalsLogic";
 
 const STYLES = new Set(["hatha", "vinyasa", "yin", "kundalini", "restorative", "tantra", "kemetic"]);
 const DIFFICULTIES = new Set(["beginner", "intermediate", "advanced"]);
@@ -192,6 +216,26 @@ export function validatePoses(
       }
       if (!pose.energyCenters.some((ec) => ec.activationScore >= ACTIVE_THRESHOLD)) {
         errors.push(`${tag}: needs at least one active center at or above ${ACTIVE_THRESHOLD}`);
+      }
+    }
+
+    // Pose-level five-winds guide (traditional / symbolic, derived rule).
+    if (pose.id && pose.energyFlow && pose.breathCue && Array.isArray(pose.energyCenters) && Array.isArray(pose.meridianOpenings)) {
+      const guide = poseVayuGuide(pose);
+      const validWind = new Set<string>(VAYUS.map((v) => v.id));
+      if (!validWind.has(guide.primary)) errors.push(`${tag}: pose vayu guide primary is invalid`);
+      if (guide.winds[0] !== guide.primary) errors.push(`${tag}: pose vayu guide winds must start with primary`);
+      if (new Set(guide.winds).size !== guide.winds.length) errors.push(`${tag}: pose vayu guide winds must be unique`);
+      if (guide.supporting.length < 1 || guide.supporting.length > 2) errors.push(`${tag}: pose vayu guide needs 1 to 2 supporting winds`);
+      for (const id of guide.winds) if (!validWind.has(id)) errors.push(`${tag}: pose vayu guide unknown wind "${id}"`);
+      if (!nonEmpty(guide.headline) || !nonEmpty(guide.basis) || !nonEmpty(guide.primaryCue)) {
+        errors.push(`${tag}: pose vayu guide text is incomplete`);
+      }
+      if (!/traditional/i.test(guide.honesty) || !/not measured/i.test(guide.honesty)) {
+        errors.push(`${tag}: pose vayu guide honesty must state traditional / not measured`);
+      }
+      if (!guide.breathFramework || !nonEmpty(guide.breathFramework.name) || !nonEmpty(guide.breathFramework.windNote) || !nonEmpty(guide.breathFramework.counts)) {
+        errors.push(`${tag}: pose vayu guide breath framework is incomplete`);
       }
     }
 
@@ -446,6 +490,94 @@ export function validateGlossary(): string[] {
   return errors;
 }
 
+// Pancha Vayus (five winds): five directional entries with traditional framing
+// and a modern parallel. Every entry must state that vayus are not measured
+// anatomy, and the breath-to-wind mapping must point at real vayus.
+export function validateVayus(): string[] {
+  const errors: string[] = [];
+  const expected: VayuId[] = ["prana", "apana", "samana", "udana", "vyana"];
+  const seen = new Set<string>();
+  for (const v of VAYUS) {
+    if (!/^[a-z]+$/.test(v.id)) errors.push(`vayu ${v.id}: id must be lowercase letters`);
+    if (seen.has(v.id)) errors.push(`vayu ${v.id}: duplicate id`);
+    seen.add(v.id);
+    for (const key of [
+      "name", "english", "letter", "direction", "region", "color", "soft", "cue",
+      "traditional", "feel", "modernTitle", "modern", "modernBadge", "modernClass", "research",
+    ] as const) {
+      if (!nonEmpty(v[key])) errors.push(`vayu ${v.id}: ${key} is empty`);
+    }
+    if (!/^#[0-9a-f]{6}$/i.test(v.color) || !/^#[0-9a-f]{6}$/i.test(v.soft)) {
+      errors.push(`vayu ${v.id}: color and soft must be 6-digit hex`);
+    }
+    if (!/^badge-(traditional|well-studied|emerging|unproven|diff)$/.test(v.modernClass)) {
+      errors.push(`vayu ${v.id}: invalid modernClass "${v.modernClass}"`);
+    }
+    if (!/not|no study|does not/i.test(v.research)) {
+      errors.push(`vayu ${v.id}: research note must state a limit`);
+    }
+  }
+  if (VAYUS.length !== 5) errors.push(`vayus: expected 5, got ${VAYUS.length}`);
+  for (const id of expected) if (!seen.has(id)) errors.push(`vayus: missing ${id}`);
+  for (const kind of ["inhale", "hold-in", "hold-out", "exhale"] as const) {
+    const m = VAYU_BREATH_MAP[kind];
+    if (!m || !nonEmpty(m.label) || !nonEmpty(m.text) || !Array.isArray(m.ids) || m.ids.length === 0) {
+      errors.push(`vayu breath mapping ${kind}: incomplete`);
+      continue;
+    }
+    for (const id of m.ids) if (!seen.has(id)) errors.push(`vayu breath mapping ${kind}: unknown vayu "${id}"`);
+  }
+  for (const phase of ["inhale", "exhale"] as const) {
+    if (!VAYU_BREATH_MAP[phase]?.ids?.length) errors.push(`vayu breath mapping: ${phase} must map to at least one wind`);
+  }
+  for (const [name, text] of [
+    ["VAYU_NOTE", VAYU_NOTE],
+    ["VAYU_MAPPING_NOTE", VAYU_MAPPING_NOTE],
+    ["VAYU_SAFETY_NOTE", VAYU_SAFETY_NOTE],
+    ["VAYU_LIMITS_NOTE", VAYU_LIMITS_NOTE],
+  ] as const) {
+    if (!nonEmpty(text)) errors.push(`vayu ${name}: empty`);
+  }
+  if (!/traditional|symbolic/i.test(VAYU_NOTE)) errors.push("vayu note must name the traditional / symbolic framing");
+  if (!/no study measures|not.*anatomy|not physical/i.test(VAYU_LIMITS_NOTE)) errors.push("vayu limits note must state that vayus are not measured anatomy");
+  if (!/not medical advice|doctor/i.test(VAYU_SAFETY_NOTE)) errors.push("vayu safety note must give a medical caution");
+  if (VAYU_SCIENCE_NOTES.length !== 4) errors.push(`vayu science notes: expected 4, got ${VAYU_SCIENCE_NOTES.length}`);
+  for (const n of VAYU_SCIENCE_NOTES) {
+    for (const key of ["title", "badge", "cls", "body", "source"] as const) {
+      if (!nonEmpty(n[key])) errors.push(`vayu science note ${n.title || "(empty)"}: ${key} is empty`);
+    }
+    if (!/^badge-(traditional|well-studied|emerging|unproven|diff)$/.test(n.cls)) {
+      errors.push(`vayu science note ${n.title}: invalid badge class "${n.cls}"`);
+    }
+  }
+  if (VAYU_SOURCES.length < 4 || !VAYU_SOURCES.every(nonEmpty)) {
+    errors.push("vayu sources: need at least 4 non-empty source strings");
+  }
+  // Guided-practice lineage overlays must cover every sequence style exactly
+  // once, so the overlay cannot drift from the sequence tradition metadata.
+  const overlayKeys = Object.keys(STYLE_VAYU_OVERLAY);
+  if (overlayKeys.length !== STYLE_ORDER.length || STYLE_ORDER.some((s) => !overlayKeys.includes(s))) {
+    errors.push(`vayu lineage overlays: keys must match STYLE_ORDER (${STYLE_ORDER.join(", ")})`);
+  }
+  for (const style of STYLE_ORDER) {
+    const ov = STYLE_VAYU_OVERLAY[style];
+    if (!ov) {
+      errors.push(`vayu lineage overlay ${style}: missing`);
+      continue;
+    }
+    for (const key of ["title", "note", "practiceCue"] as const) {
+      if (!nonEmpty(ov[key])) errors.push(`vayu lineage overlay ${style}: ${key} is empty`);
+    }
+    if (!Array.isArray(ov.emphasis) || ov.emphasis.length === 0) {
+      errors.push(`vayu lineage overlay ${style}: emphasis must name at least one wind`);
+    } else {
+      if (new Set(ov.emphasis).size !== ov.emphasis.length) errors.push(`vayu lineage overlay ${style}: duplicate emphasis wind`);
+      for (const id of ov.emphasis) if (!seen.has(id)) errors.push(`vayu lineage overlay ${style}: unknown wind "${id}"`);
+    }
+  }
+  return errors;
+}
+
 export function countByCenter(poses: Pose[]): Record<CenterId, number> {
   const out = {} as Record<CenterId, number>;
   for (const p of poses) {
@@ -589,5 +721,241 @@ export function validateMeditations(meditations: MeditationPractice[], themes: T
       }
     }
   }
+  return errors;
+}
+
+// Validate the Vitals check definitions and the pure mapping / recommendation
+// logic with fixed synthetic readings. This catches broken weights, missing
+// targets, or a safety-guard regression without needing a camera.
+export function validateVitals(
+  centers: CenterDef[],
+  sequences: PracticeSequence[],
+  meditations: MeditationPractice[],
+): string[] {
+  const errors: string[] = [];
+
+  if (VITALS_MAP_LABEL !== "Symbolic mapping of measured vitals") {
+    errors.push("vitals: the symbolic mapping label must read \"Symbolic mapping of measured vitals\"");
+  }
+
+  // Center mapping definitions must follow the seven centers in order and use
+  // positive, normalized weights.
+  const centerIds = centers.map((c) => c.id);
+  const mappedIds = CENTER_MAPPINGS.map((m) => m.center);
+  if (centerIds.join(",") !== mappedIds.join(",")) {
+    errors.push(`vitals: center mappings must match the seven centers in order (got ${mappedIds.join(",")})`);
+  }
+  const allowedMetrics = new Set(["heartRate", "hrv", "breathingRate", "overall"]);
+  for (const mapping of CENTER_MAPPINGS) {
+    const center = centers.find((c) => c.id === mapping.center);
+    if (center && (center.english !== mapping.english || center.sanskrit !== mapping.sanskrit)) {
+      errors.push(`vitals: center ${mapping.center} names do not match centers.ts`);
+    }
+    if (mapping.drivers.length === 0) {
+      errors.push(`vitals: center ${mapping.center} needs at least one driver`);
+      continue;
+    }
+    let sum = 0;
+    for (const d of mapping.drivers) {
+      if (!allowedMetrics.has(d.metric)) errors.push(`vitals: center ${mapping.center} has unknown driver "${d.metric}"`);
+      if (!(d.weight > 0)) errors.push(`vitals: center ${mapping.center} driver ${d.metric} weight must be > 0`);
+      sum += d.weight;
+    }
+    if (Math.abs(sum - 1) > 0.001) {
+      errors.push(`vitals: center ${mapping.center} driver weights must sum to 1 (got ${sum.toFixed(3)})`);
+    }
+  }
+
+  // Overall weights.
+  let weightSum = 0;
+  for (const [key, weight] of Object.entries(VITAL_WEIGHTS)) {
+    if (!(weight > 0)) errors.push(`vitals: overall weight for ${key} must be > 0`);
+    weightSum += weight;
+  }
+  if (Math.abs(weightSum - 1) > 0.001) {
+    errors.push(`vitals: overall metric weights must sum to 1 (got ${weightSum.toFixed(3)})`);
+  }
+
+  // Metric ranges and anchors.
+  for (const [key, def] of Object.entries(VITAL_RANGES)) {
+    if (!(def.min <= def.suggestMin && def.suggestMin < def.suggestMax && def.suggestMax <= def.max)) {
+      errors.push(`vitals: range for ${key} must satisfy min <= suggestMin < suggestMax <= max`);
+    }
+    for (const anchor of [def.calmAnchor, def.activatedAnchor]) {
+      if (!(anchor >= def.min && anchor <= def.max)) {
+        errors.push(`vitals: anchor ${anchor} for ${key} must sit inside the possible range`);
+      }
+    }
+    if (key === "hrv") {
+      if (!(def.calmAnchor > def.activatedAnchor)) errors.push("vitals: HRV calm anchor must be higher than the activated anchor");
+    } else if (!(def.calmAnchor < def.activatedAnchor)) {
+      errors.push(`vitals: ${key} calm anchor must be lower than the activated anchor`);
+    }
+    if (def.optional !== (key !== "heartRate")) {
+      errors.push(`vitals: ${key} optional flag is wrong (heart rate required, others optional)`);
+    }
+  }
+
+  // Bands must cover 0-100 without gaps.
+  const bandIds = VITALS_BANDS.map((b) => b.id).join(",");
+  if (bandIds !== "calm,balanced,activated") errors.push(`vitals: bands must be calm,balanced,activated (got ${bandIds})`);
+  if (VITALS_BANDS[0]?.min !== 0) errors.push("vitals: first band must start at 0");
+  if (VITALS_BANDS[VITALS_BANDS.length - 1]?.max !== 100) errors.push("vitals: last band must end at 100");
+  for (let i = 1; i < VITALS_BANDS.length; i++) {
+    if (Math.abs(VITALS_BANDS[i].min - (VITALS_BANDS[i - 1].max + 0.001)) > 0.0001) {
+      errors.push(`vitals: bands ${VITALS_BANDS[i - 1].id} and ${VITALS_BANDS[i].id} must meet without a gap`);
+    }
+  }
+
+  // Recommendations must point at real sequences, meditations, breath links.
+  const seqIds = new Set(sequences.map((s) => s.id));
+  const medIds = new Set(meditations.map((m) => m.id));
+  const ruleIds = RECOMMENDATION_RULES.map((r) => r.id).join(",");
+  if (ruleIds !== "activated,balanced,calm") {
+    errors.push(`vitals: recommendation rules must be ordered activated,balanced,calm (got ${ruleIds})`);
+  }
+  for (const rule of RECOMMENDATION_RULES) {
+    if (rule.sequenceIds.length === 0) errors.push(`vitals: rule ${rule.id} needs at least one sequence`);
+    for (const id of rule.sequenceIds) {
+      if (!seqIds.has(id)) errors.push(`vitals: rule ${rule.id} points at unknown sequence "${id}"`);
+    }
+    if (!medIds.has(rule.meditationId)) {
+      errors.push(`vitals: rule ${rule.id} points at unknown meditation "${rule.meditationId}"`);
+    }
+    if (!Number.isInteger(rule.meditationMinutes) || rule.meditationMinutes < 1 || rule.meditationMinutes > 30) {
+      errors.push(`vitals: rule ${rule.id} meditation minutes must be an integer from 1 to 30`);
+    }
+    const expectedHref = `/breath.html?in=${rule.breath.inhale}&out=${rule.breath.exhale}`;
+    if (rule.breath.href !== expectedHref) {
+      errors.push(`vitals: rule ${rule.id} breath href must be ${expectedHref}`);
+    }
+    for (const n of [rule.breath.inhale, rule.breath.exhale]) {
+      if (!Number.isInteger(n) || n < 2 || n > 20) errors.push(`vitals: rule ${rule.id} breath counts must be integers from 2 to 20`);
+    }
+    if (rule.breath.exhale <= rule.breath.inhale) {
+      errors.push(`vitals: rule ${rule.id} breath pace should have a longer exhale than inhale`);
+    }
+    if (!rule.whyRule || !rule.summary || !rule.practiceNote || !rule.conditionText) {
+      errors.push(`vitals: rule ${rule.id} must explain its condition and practice`);
+    }
+    if (!(rule.minScore !== null || rule.maxScore !== null || rule.triggerHeartRate !== null)) {
+      errors.push(`vitals: rule ${rule.id} needs a score or trigger condition`);
+    }
+  }
+
+  if (VITALS_SOURCES.length < 5) errors.push("vitals: source list looks incomplete");
+
+  // Behaviour checks on synthetic readings.
+  const makeReading = (
+    heartRate: number,
+    hrv: number | null,
+    breathingRate: number | null,
+    extra: Partial<VitalsReading> = {},
+  ): VitalsReading => ({
+    heartRate,
+    hrv,
+    breathingRate,
+    symptoms: false,
+    source: "manual",
+    quality: "manual",
+    capturedAt: "2026-01-01T00:00:00.000Z",
+    ...extra,
+  });
+
+  const high = mapVitals(makeReading(100, 15, 24));
+  if (high.status !== "mapped") {
+    errors.push("vitals: a normal high reading should map");
+  } else {
+    if (high.score === null || high.score < 60 || high.band !== "activated") {
+      errors.push(`vitals: high reading should be activated (got ${high.score} ${high.band})`);
+    }
+    if (high.centers.length !== 7) errors.push("vitals: mapped reading must include all 7 centers");
+    if (high.label !== "Symbolic mapping of measured vitals") errors.push("vitals: mapping label missing");
+    if (high.centers.some((c) => c.score < 60)) errors.push("vitals: all-high vitals should put every center at the activated end");
+    const rec = recommendPractice(high);
+    if (!rec) {
+      errors.push("vitals: high reading should get a recommendation");
+    } else {
+      if (rec.ruleId !== "activated") errors.push(`vitals: high reading should match the activated rule (got ${rec.ruleId})`);
+      if (!rec.sequences.some((s) => s.sequenceId === "yin-quiet-hold")) {
+        errors.push("vitals: activated rule should include the calming yin sequence");
+      }
+      if (rec.breath.href !== "/breath.html?in=4&out=6") errors.push("vitals: activated rule should suggest the 4 in / 6 out breath timer");
+      if (rec.meditation.id !== "long-exhale-wind-down") errors.push("vitals: activated rule should suggest long-exhale-wind-down");
+      if (rec.reasons.length === 0) errors.push("vitals: recommendation must explain why");
+    }
+  }
+
+  const balanced = mapVitals(makeReading(75, 45, 14));
+  if (balanced.status !== "mapped" || balanced.score === null || balanced.band !== "balanced") {
+    errors.push(`vitals: synthetic balanced reading should land in the balanced band (got ${balanced.score} ${balanced.band})`);
+  } else if (recommendPractice(balanced)?.ruleId !== "balanced") {
+    errors.push("vitals: balanced reading should match the balanced rule");
+  }
+
+  const calm = mapVitals(makeReading(58, 80, 7));
+  if (calm.status !== "mapped" || calm.score === null || calm.band !== "calm") {
+    errors.push(`vitals: synthetic calm reading should land in the calm band (got ${calm.score} ${calm.band})`);
+  } else if (recommendPractice(calm)?.ruleId !== "calm") {
+    errors.push("vitals: calm reading should match the calm rule");
+  }
+
+  // Missing HRV and breathing rate must renormalize without NaN.
+  const hrOnly = mapVitals(makeReading(75, null, null));
+  if (hrOnly.status !== "mapped" || hrOnly.score === null || !Number.isFinite(hrOnly.score)) {
+    errors.push("vitals: heart-rate-only reading should map with rescaled weights");
+  } else if (hrOnly.centers.some((c) => !Number.isFinite(c.score))) {
+    errors.push("vitals: centers must stay finite when optional metrics are missing");
+  } else if (!hrOnly.missingNote.includes("HRV")) {
+    errors.push("vitals: missing HRV should be explained");
+  }
+
+  // Extra triggers can match even when the overall score is below 60.
+  const hrTrigger = mapVitals(makeReading(86, 100, 7));
+  if (recommendPractice(hrTrigger)?.ruleId !== "activated") {
+    errors.push("vitals: heart rate 85+ should trigger the activated rule");
+  }
+  const breathTrigger = mapVitals(makeReading(55, 100, 19));
+  if (recommendPractice(breathTrigger)?.ruleId !== "activated") {
+    errors.push("vitals: breathing rate 18+ should trigger the activated rule");
+  }
+
+  // Safety guard.
+  const outOfRange = mapVitals(makeReading(140, 45, 14));
+  if (outOfRange.status !== "guarded" || recommendPractice(outOfRange) !== null) {
+    errors.push("vitals: heart rate outside the gentle range must be guarded with no recommendation");
+  }
+  if (outOfRange.centers.length !== 0) errors.push("vitals: guarded reading must not show center scores");
+  const symptoms = mapVitals(makeReading(75, 45, 14, { symptoms: true }));
+  if (symptoms.status !== "guarded" || !symptoms.guard.codes.includes("symptoms")) {
+    errors.push("vitals: symptoms flag must guard the reading");
+  }
+  const poorSignal = mapVitals(makeReading(75, 45, 14, { source: "webcam", quality: "poor" }));
+  if (poorSignal.status !== "guarded" || !poorSignal.guard.codes.includes("poor-signal")) {
+    errors.push("vitals: poor webcam signal must guard the reading");
+  }
+
+  // Before / after comparison and symbolic Heart opening.
+  if (high.status === "mapped") {
+    const before = mapVitals(makeReading(95, 20, 20));
+    const after = mapVitals(makeReading(65, 60, 9));
+    if (before.status === "mapped" && after.status === "mapped") {
+      const cmp = compareMappings(before, after);
+      if (!(cmp.activationDelta < 0)) errors.push("vitals: lowering HR and breathing while raising HRV should reduce activation");
+      if (!cmp.heartOpening) errors.push("vitals: rising HRV with a toward-calm Heart mapping should show the symbolic opening shift");
+      if (!cmp.centers.some((c) => c.center === "anahata" && c.trend === "opening")) {
+        errors.push("vitals: Heart center should carry the opening trend");
+      }
+    } else {
+      errors.push("vitals: comparison fixture readings should map");
+    }
+  }
+  const noHrvBefore = mapVitals(makeReading(90, null, 18));
+  const noHrvAfter = mapVitals(makeReading(65, null, 9));
+  if (noHrvBefore.status === "mapped" && noHrvAfter.status === "mapped") {
+    const cmp = compareMappings(noHrvBefore, noHrvAfter);
+    if (cmp.heartOpening) errors.push("vitals: without HRV, the Heart center must not be labelled as a symbolic opening");
+  }
+
   return errors;
 }

@@ -7,6 +7,7 @@ import {
   STYLE_ORDER,
   STYLE_LABELS,
   STYLE_NOTES,
+  STYLE_VAYU_OVERLAY,
   KUNDALINI_NOTE,
   TANTRA_NOTE,
   KEMETIC_NOTE,
@@ -18,8 +19,24 @@ import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { meridianSvg, channelChips } from "./meridianDiagram";
 import { isSoundEnabled, playCue, setSoundEnabled, unlockAudio } from "./audio";
+import { initPwa, refreshPwaUi } from "./pwa";
+import { getWakeLockStatus, setWakeLock, wakeLockNote, type WakeLockStatus } from "./wakeLock";
+import {
+  cancelSpeech,
+  isSpeechSupported,
+  loadVoicePrefs,
+  saveVoicePrefs,
+  speakText,
+  voiceDelayMs,
+  type VoicePrefs,
+  type VoiceTiming,
+} from "./voice";
 import { BAND_LABELS, DETECTION_METHOD, DETECTION_SHORT_NOTE, detectEnergyPoints } from "./energyDetection";
 import { mountBreathEnergyDiagram, setBreathEnergyDot, breathEnvelope } from "./breathEnergy";
+import { VAYU_BY_ID, VAYU_BREATH_MAP, vayuCueText, type VayuId, type VayuPhaseKind } from "./data/vayus";
+import { mountVayuDiagram, type VayuDiagramHandle } from "./vayuDiagram";
+import { poseVayuGuide } from "./poseVayus";
+import { poseVayuBoxHtml, drawPoseWinds, type PoseWindLayerRefs } from "./poseVayuView";
 import { term, glossaryBar, initGlossary } from "./glossaryUI";
 import { renderImageCredit } from "./imageCredit";
 import type { GlossaryId } from "./data/glossary";
@@ -50,6 +67,10 @@ const patternById = new Map(BREATH_PATTERNS.map((p) => [p.id, p]));
 // Built-in sequences plus an optional custom guide from the Find page
 // (?plan=pose,ids&title=...&style=...&breaths=...&pattern=...).
 const CUSTOM_SEQUENCE_ID = "custom-guide";
+// Custom-guide links accept up to 24 poses (the planner uses at most 20 main
+// poses plus one closing rest) and up to 20 suggested breaths per pose.
+const MAX_CUSTOM_POSES = 24;
+const MAX_CUSTOM_BREATHS = 20;
 const runtimeSequences: PracticeSequence[] = [...PRACTICE_SEQUENCES];
 
 // Planner reasons carried from the Find page (?why=pose-id=reason). They are
@@ -64,14 +85,14 @@ function customSequenceFromParams(params: URLSearchParams): PracticeSequence | n
     const id = part.trim();
     if (poseById.has(id) && !ids.includes(id)) ids.push(id);
   }
-  const limited = ids.slice(0, 12);
+  const limited = ids.slice(0, MAX_CUSTOM_POSES);
   if (limited.length < 2) return null;
   const title = ((params.get("title") ?? "").trim() || "Custom guide").slice(0, 88);
   const reqStyle = params.get("style") as Style | null;
   const style: Style = reqStyle && STYLE_ORDER.includes(reqStyle) ? reqStyle : "hatha";
   const rawBreaths = Number(params.get("breaths"));
   const suggestedBreaths = Number.isFinite(rawBreaths)
-    ? Math.min(14, Math.max(1, Math.round(rawBreaths)))
+    ? Math.min(MAX_CUSTOM_BREATHS, Math.max(1, Math.round(rawBreaths)))
     : 4;
   const breathPattern =
     params.get("pattern") === GENTLE_KUMBHAKA_ID ? GENTLE_KUMBHAKA : undefined;
@@ -121,6 +142,7 @@ interface OverlayRefs {
   cores: { el: SVGCircleElement; baseR: number }[];
   dot: SVGCircleElement | null;
   at: (t: number) => [number, number];
+  winds: PoseWindLayerRefs[];
 }
 
 // Per-slide overlay refs so the breath timer can pulse the active nodes and
@@ -154,6 +176,14 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number, index
       "stroke-dasharray": `${unit * 0.012} ${unit * 0.012}`,
     }),
   );
+
+  // Colored directional arrows for this pose's five-winds guide, under the
+  // chakra nodes and breath dot.
+  const windRefs = drawPoseWinds(svg, pose, W, H, `pw-${index}`);
+  const guide = poseVayuGuide(pose);
+  const windDesc = guide.winds
+    .map((id, i) => `${VAYU_BY_ID.get(id)?.name ?? id} (${i === 0 ? "primary" : "supporting"})`)
+    .join(", ");
 
   const activeDesc: string[] = [];
   const quietDesc: string[] = [];
@@ -227,21 +257,30 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number, index
   dot.setAttribute("cx", dx.toFixed(1));
   dot.setAttribute("cy", dy.toFixed(1));
   svg.appendChild(dot);
-  overlayRefs.set(index, { halos, cores, dot, at });
+  overlayRefs.set(index, { halos, cores, dot, at, winds: windRefs });
 
   svg.setAttribute(
     "aria-label",
     `Energy center overlay for ${pose.names.english}. Active: ${activeDesc.join(", ") || "none"}. ` +
       `Quiet or subtle: ${quietDesc.join(", ") || "none"}. Energy flow: ${pose.energyFlow.name}. ` +
-      `${pose.energyFlow.description} Detection basis: ${detection.basis} ` +
-      `Energy scores, detection, and flow are traditional and symbolic, not measured. ` +
+      `${pose.energyFlow.description} Five winds for this pose: ${windDesc}. ` +
+      `Wind arrows show traditional symbolic directions and brighten with the matching breath phase. ` +
+      `Detection basis: ${detection.basis} ` +
+      `Energy scores, detection, flow, and winds are traditional and symbolic, not measured. ` +
       `When the breath timer runs, a gold breath marker moves with the breath cycle.`,
   );
 }
 
 // Applies the breath envelope (0..1) to the active slide: active node halos
 // brighten and grow slightly, and the gold breath dot moves along the spine.
-function updateSlideBreath(index: number, env: number, dotT: number, dotOn: boolean): void {
+function updateSlideBreath(
+  index: number,
+  env: number,
+  dotT: number,
+  dotOn: boolean,
+  windPhase: VayuPhaseKind | null = null,
+  windProgress: number | null = null,
+): void {
   const refs = overlayRefs.get(index);
   if (!refs) return;
   for (const h of refs.halos) {
@@ -256,6 +295,14 @@ function updateSlideBreath(index: number, env: number, dotT: number, dotOn: bool
     refs.dot.setAttribute("cx", x.toFixed(1));
     refs.dot.setAttribute("cy", y.toFixed(1));
     refs.dot.setAttribute("opacity", dotOn ? "1" : "0");
+  }
+  for (const w of refs.winds) {
+    const phaseOn = windPhase !== null && VAYU_BREATH_MAP[windPhase].ids.includes(w.id);
+    w.g.classList.toggle("is-phase-on", phaseOn);
+    const off = phaseOn && windProgress !== null ? ((1 - windProgress) * 100).toFixed(2) : "0";
+    for (const path of w.flows) {
+      if (path.style.strokeDashoffset !== off) path.style.strokeDashoffset = off;
+    }
   }
 }
 
@@ -483,7 +530,7 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
               <svg class="overlay" role="img" aria-label="Energy center overlay for ${esc(pose.names.english)}"></svg>
             </div>
             <figcaption class="photo-credit">${renderImageCredit(pose)}</figcaption>
-            <p class="muted small slide-diagram-caption"><strong>Energy centers on the pose</strong> <span class="badge badge-traditional">Traditional / symbolic</span> Filled nodes are active points (score 0.40 and above); open rings are subtle points below 0.40; dashed rings are quiet centers. While the breath timer runs, active nodes brighten with your breath, and a gold breath marker rises from the base toward the crown on the inhale and settles back on the exhale.</p>
+            <p class="muted small slide-diagram-caption"><strong>Energy centers on the pose</strong> <span class="badge badge-traditional">Traditional / symbolic</span> Filled nodes are active points (score 0.40 and above); open rings are subtle points below 0.40; dashed rings are quiet centers. While the breath timer runs, active nodes brighten with your breath, and a gold breath marker rises from the base toward the crown on the inhale and settles back on the exhale. Colored arrows show the main winds of this pose (the primary wind is brighter); they brighten and flow when the breath phase matches and stay still under reduced motion.</p>
           </figure>
           <figure class="slide-meridian-figure">
             <p class="slide-figure-title"><strong>Meridian lines</strong> <span class="badge badge-traditional">Traditional / symbolic</span></p>
@@ -513,6 +560,7 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
             <h3>Energy flow ${term("subtle-body")} <span class="badge badge-traditional">Traditional / symbolic</span></h3>
             <p class="small"><strong>${esc(pose.energyFlow.name)}</strong> — ${esc(pose.energyFlow.description)}</p>
           </div>
+          ${poseVayuBoxHtml(pose, { pattern: seq.breathPattern, termHtml: term("vayu") })}
           <details class="small slide-details body-targets-details">
             <summary>Muscles and organs <span class="badge badge-anatomy">Modern anatomy</span></summary>
             ${renderBodyTargets(pose, { heading: false, compact: true })}
@@ -548,7 +596,7 @@ function renderSlide(pose: Pose, index: number, total: number, seq: PracticeSequ
 // ---------- State ----------
 
 const ENTRY_OPTIONS = [0, 3, 5, 10, 15];
-const BREATH_OPTIONS = [1, 2, 3, 4, 5, 6, 8, 10, 12];
+const BREATH_OPTIONS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20];
 
 let activeStyle: Style = "hatha";
 let activeSequence: PracticeSequence | null = null;
@@ -557,6 +605,14 @@ let slideIndex = 0;
 let currentSide: "left" | "right" = "left";
 let soundOn = isSoundEnabled();
 let lastPhaseKey = "";
+
+// Spoken guide, screen wake lock, and offline app state.
+let voicePrefs: VoicePrefs = loadVoicePrefs();
+const voiceSupported = isSpeechSupported();
+let voiceKey = "";
+let lastVoicePoseKey = "";
+let voiceTimer: number | null = null;
+let wakeWanted = false;
 
 // Auto-advance slideshow settings.
 let autoAdvanceOn = true;
@@ -601,12 +657,26 @@ function clampPanelWidth(w: number): number {
 
 // One call per frame (or state change) keeps the circle, the side breath
 // marker, and the current slide overlay in step with the same breath value.
-function applySessionBreath(scale: number, dotT: number, env: number, dotOn: boolean): void {
+function applySessionBreath(
+  scale: number,
+  dotT: number,
+  env: number,
+  dotOn: boolean,
+  windPhase: VayuPhaseKind | null = null,
+  windProgress: number | null = null,
+): void {
   const orb = document.getElementById("pp-orb");
   if (orb) orb.style.setProperty("--pacer-scale", scale.toFixed(3));
   const sideSvg = document.getElementById("session-energy");
   if (sideSvg) setBreathEnergyDot(sideSvg, reduced.matches ? 0.5 : dotT);
-  updateSlideBreath(slideIndex, reduced.matches ? 0 : env, reduced.matches ? 0.5 : dotT, dotOn);
+  updateSlideBreath(
+    slideIndex,
+    reduced.matches ? 0 : env,
+    reduced.matches ? 0.5 : dotT,
+    dotOn,
+    windPhase,
+    reduced.matches ? null : windProgress,
+  );
 }
 
 // ---------- Breath timer (follows the current pose and sequence breath pattern) ----------
@@ -722,7 +792,287 @@ function updatePacerToggleUi(): void {
   btn.textContent = practiceComplete ? "Restart" : pacerPlaying ? "Pause" : pacerStarted ? "Resume" : "Start";
 }
 
+let vayuDiagram: VayuDiagramHandle | null = null;
+let vayuLastKey = "";
+const vayuEmphasisSets = new Map<Style, Set<VayuId>>();
+
+function lineageStyle(): Style {
+  return activeSequence?.style ?? activeStyle;
+}
+
+function vayuEmphasis(style: Style): Set<VayuId> {
+  let set = vayuEmphasisSets.get(style);
+  if (!set) {
+    set = new Set(STYLE_VAYU_OVERLAY[style]?.emphasis ?? []);
+    vayuEmphasisSets.set(style, set);
+  }
+  return set;
+}
+
+function vayuNames(ids: VayuId[]): string {
+  return ids.map((id) => VAYU_BY_ID.get(id)?.name ?? id).join(" + ");
+}
+
+// ---------- Spoken guide (optional, built-in browser voice) ----------
+
+const PHASE_VOICE_WIND: Record<VayuPhaseKind, string> = {
+  inhale: "Prana moves inward and up through the chest. Vyana spreads outward to the arms and legs.",
+  "hold-in": "Samana gathers at the core. Udana lifts through the throat toward the crown.",
+  exhale: "Apana settles downward through the pelvis to the ground.",
+  "hold-out": "Apana rests at the base. Samana stays gathered at the core.",
+};
+
+function sideVoicePrefix(pose: Pose): string {
+  return pose.sides === 2 ? `${currentSide === "right" ? "Right" : "Left"} side. ` : "";
+}
+
+function poseVoiceText(pose: Pose, includeRatio: boolean): string {
+  const guide = poseVayuGuide(pose);
+  const primary = VAYU_BY_ID.get(guide.primary);
+  const supporting = guide.supporting.map((id) => VAYU_BY_ID.get(id)?.name ?? id);
+  let text = `${sideVoicePrefix(pose)}${pose.names.english}. Primary wind: ${primary?.name ?? guide.primary}, ${(primary?.direction ?? "").toLowerCase()}.`;
+  if (supporting.length) text += ` Supporting winds: ${supporting.join(" and ")}.`;
+  if (includeRatio) text += ` Breath: ${summaryFromPhases(currentPhases).replace(/ \/ /g, ", ")}.`;
+  return text;
+}
+
+function voiceIsOn(): boolean {
+  return voicePrefs.enabled && voiceSupported;
+}
+
+function cancelPendingVoice(): void {
+  if (voiceTimer !== null) {
+    window.clearTimeout(voiceTimer);
+    voiceTimer = null;
+  }
+}
+
+function stopVoicePlayback(cancel = true): void {
+  cancelPendingVoice();
+  if (cancel) cancelSpeech();
+  voiceKey = "";
+  lastVoicePoseKey = "";
+}
+
+function voiceNoteText(): string {
+  if (!voiceSupported) {
+    return "This browser has no built-in speech voice. Spoken guide is off. The bowl cues still work.";
+  }
+  return voicePrefs.enabled
+    ? "Spoken cues use this device's built-in voice. Volume, timing, and pace are saved on this device. Bowl cues stay on their own switch."
+    : "Optional: hear the pose name, breath phase, and wind direction. Uses this device's built-in voice; nothing is sent online. Bowl cues stay on their own switch.";
+}
+
+function updateVoiceNote(): void {
+  const note = document.getElementById("pp-voice-note");
+  if (note) note.textContent = voiceNoteText();
+}
+
+function voiceTimingOptions(): string {
+  const options: [VoiceTiming, string][] = [
+    ["phase-start", "Each phase, at the start"],
+    ["phase-half", "Each phase, 0.5 s later"],
+    ["phase-1", "Each phase, 1 s later"],
+    ["pose-only", "Pose changes only"],
+  ];
+  return options
+    .map(([value, label]) => `<option value="${value}"${voicePrefs.timing === value ? " selected" : ""}>${label}</option>`)
+    .join("");
+}
+
+function voiceRateOptions(): string {
+  const options: [number, string][] = [
+    [0.85, "Slow"],
+    [1, "Normal"],
+    [1.15, "Fast"],
+  ];
+  return options
+    .map(([value, label]) => `<option value="${value}"${Math.abs(voicePrefs.rate - value) < 0.01 ? " selected" : ""}>${label}</option>`)
+    .join("");
+}
+
+// Called once per animation frame while the timer runs. Phase cues respect the
+// chosen timing; the pose name and breath ratio open each pose.
+function maybePlayVoiceCue(): void {
+  if (!voiceIsOn() || !currentPose || !pacerStarted || !pacerPlaying || practiceComplete) return;
+  const pose = currentPose;
+  const poseKey = `${slideIndex}|${currentSide}`;
+
+  if (entryActive) {
+    const key = `entry|${poseKey}`;
+    if (voiceKey === key) return;
+    voiceKey = key;
+    cancelPendingVoice();
+    lastVoicePoseKey = poseKey;
+    speakText(poseVoiceText(pose, voicePrefs.timing === "pose-only"), voicePrefs, true);
+    return;
+  }
+
+  if (voicePrefs.timing === "pose-only") {
+    const key = `pose|${poseKey}`;
+    if (voiceKey === key) return;
+    voiceKey = key;
+    cancelPendingVoice();
+    lastVoicePoseKey = poseKey;
+    speakText(poseVoiceText(pose, true), voicePrefs, true);
+    return;
+  }
+
+  const info = paceInfo(currentPhases);
+  const key = `${poseKey}|${info.index}|${info.phase.kind}`;
+  if (voiceKey === key) return;
+  voiceKey = key;
+  cancelPendingVoice();
+  const prefix = lastVoicePoseKey !== poseKey ? `${poseVoiceText(pose, false)} ` : "";
+  const text = `${prefix}${info.phase.announce} ${PHASE_VOICE_WIND[info.phase.kind]}`;
+  lastVoicePoseKey = poseKey;
+  const scheduledKey = key;
+  const delay = voiceDelayMs(voicePrefs.timing);
+  if (delay <= 0) {
+    speakText(text, voicePrefs, true);
+    return;
+  }
+  cancelSpeech();
+  voiceTimer = window.setTimeout(() => {
+    voiceTimer = null;
+    if (voiceKey !== scheduledKey || !voiceIsOn() || !pacerStarted || !pacerPlaying || practiceComplete) return;
+    speakText(text, voicePrefs, true);
+  }, delay);
+}
+
+// ---------- Screen wake lock status ----------
+
+function syncWakeLockUi(status: WakeLockStatus = getWakeLockStatus()): void {
+  const el = document.getElementById("pp-wake-status");
+  if (!el) return;
+  el.textContent = wakeLockNote(status);
+  el.dataset.status = status;
+}
+
+function syncWakeLock(): void {
+  const want = !!(currentPose && pacerStarted && pacerPlaying && !practiceComplete);
+  if (want === wakeWanted) return;
+  wakeWanted = want;
+  setWakeLock(want, (s) => syncWakeLockUi(s));
+  syncWakeLockUi(getWakeLockStatus());
+}
+
+async function copyShareLink(): Promise<void> {
+  const status = document.getElementById("pp-share-status");
+  const url = window.location.href;
+  let ok = false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    }
+  } catch {
+    ok = false;
+  }
+  if (!ok) {
+    try {
+      const area = document.createElement("textarea");
+      area.value = url;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      ok = document.execCommand("copy");
+      area.remove();
+    } catch {
+      ok = false;
+    }
+  }
+  if (status) status.textContent = ok ? "Share link copied." : "Copy failed. Copy the address bar link instead.";
+}
+
+function lessonQueryFor(seq: PracticeSequence): string {
+  if (seq.id === CUSTOM_SEQUENCE_ID) {
+    const p = new URLSearchParams(window.location.search);
+    p.delete("sequence");
+    return p.toString();
+  }
+  return `sequence=${encodeURIComponent(seq.id)}`;
+}
+
+function lessonUrlFor(seq: PracticeSequence): string {
+  const q = lessonQueryFor(seq);
+  return q ? `/lesson.html?${q}` : "/lesson.html";
+}
+
+// Built from the shared breath map so hold-out (Kemetic Rule of Four) is
+// always described in the aria-label as well as the visible readout.
+function vayuPhaseSummary(): string {
+  const order: VayuPhaseKind[] = ["inhale", "hold-in", "exhale", "hold-out"];
+  return order
+    .map((kind) => `${VAYU_BREATH_MAP[kind].label} lights ${vayuNames(VAYU_BREATH_MAP[kind].ids)}`)
+    .join("; ");
+}
+
+function setVayuDiagram(active: Set<VayuId>, progress: number): void {
+  if (!vayuDiagram) return;
+  const style = lineageStyle();
+  const still = reduced.matches;
+  // Idle, paused, and repeated same-phase calls do not touch the diagram.
+  const key = `${style}|${still ? 1 : 0}|${active.size ? `${[...active].sort().join(",")}|${progress.toFixed(3)}` : "idle"}`;
+  if (key === vayuLastKey) return;
+  vayuLastKey = key;
+  vayuDiagram.setState({ active, progress, still, emphasis: vayuEmphasis(style) });
+}
+
+function setVayuCue(kind: VayuPhaseKind | "idle", complete = false): void {
+  const box = document.getElementById("pp-vayu");
+  const text = document.getElementById("pp-vayu-text");
+  const wrap = document.getElementById("pp-vayu-wrap");
+  const winds = document.getElementById("pp-vayu-winds");
+  if (box) box.dataset.phase = kind;
+  if (wrap) wrap.dataset.phase = kind;
+  if (text) {
+    const cue = vayuCueText(kind);
+    if (text.textContent !== cue) text.textContent = cue;
+  }
+  if (winds) {
+    const line =
+      kind === "idle"
+        ? complete
+          ? "Session complete: rest and let the breath settle."
+          : "Ready: winds light with each breath phase."
+        : `${VAYU_BREATH_MAP[kind].label}: ${vayuNames(VAYU_BREATH_MAP[kind].ids)}`;
+    if (winds.textContent !== line) winds.textContent = line;
+  }
+}
+
+// Keeps the compact practice overlay tied to the active sequence style. The
+// overlay text and emphasis come from STYLE_VAYU_OVERLAY, keyed by the same
+// Style ids as the sequences, so the two cannot drift apart. The markup ships
+// empty and is filled here only, so there is one source for every string.
+function updateLineageOverlay(): void {
+  const style = lineageStyle();
+  const overlay = STYLE_VAYU_OVERLAY[style];
+  if (!overlay) return;
+  const wrap = document.getElementById("pp-vayu-wrap");
+  const svg = document.getElementById("pp-vayu-diagram");
+  if (wrap) wrap.dataset.lineage = style;
+  if (svg) {
+    svg.dataset.lineage = style;
+    svg.setAttribute(
+      "aria-label",
+      `Directional five winds on a body map for ${STYLE_LABELS[style]}: ${overlay.title}. Active arrows light with the current breath phase. ${vayuPhaseSummary()}. Traditional / symbolic, not anatomy.`,
+    );
+  }
+  setText("pp-vayu-lineage", STYLE_LABELS[style]);
+  setText("pp-vayu-lineage-title", overlay.title);
+  const names = overlay.emphasis.map((id) => VAYU_BY_ID.get(id)?.name ?? id).join(" · ");
+  setText("pp-vayu-emphasis", `Emphasis: ${names}`);
+  setText("pp-vayu-lineage-note", `${overlay.note} ${overlay.practiceCue}`);
+  vayuLastKey = "";
+  setVayuCue("idle");
+  setVayuDiagram(new Set<VayuId>(), 0);
+}
+
 function updatePacerFrame(): void {
+  syncWakeLock();
   const orb = document.getElementById("pp-orb") as HTMLElement | null;
   if (!orb || !currentPose || currentPhases.length === 0) return;
 
@@ -736,6 +1086,8 @@ function updatePacerFrame(): void {
     orb.className = "pacer-orb is-idle";
     orb.style.setProperty("--pacer-scale", "0.74");
     applySessionBreath(0.74, 0.5, 0, false);
+    setVayuCue("idle", true);
+    setVayuDiagram(new Set<VayuId>(), 0);
     announcePacer(`Sequence complete. Rest in ${currentPose.names.english} as long as you like.`);
     return;
   }
@@ -751,6 +1103,8 @@ function updatePacerFrame(): void {
     orb.className = "pacer-orb is-idle";
     orb.style.setProperty("--pacer-scale", "0.74");
     applySessionBreath(0.74, 0.5, 0, false);
+    setVayuCue("idle");
+    setVayuDiagram(new Set<VayuId>(), 0);
     announcePacer(`Ready for ${currentPose.names.english}. ${summary}.`);
     return;
   }
@@ -769,6 +1123,8 @@ function updatePacerFrame(): void {
     orb.className = "pacer-orb is-idle";
     orb.style.setProperty("--pacer-scale", "0.74");
     applySessionBreath(0.74, 0.5, 0, false);
+    setVayuCue("idle");
+    setVayuDiagram(new Set<VayuId>(), 0);
     announcePacer(
       pacerPlaying
         ? `Get into ${currentPose.names.english}${sideText}. Breathe in starts in ${remaining} seconds.`
@@ -790,17 +1146,30 @@ function updatePacerFrame(): void {
     pacerPlaying ? ph.hint : "Paused. Press Resume to continue when you are ready.",
   );
   orb.className = `pacer-orb ${isHold ? "is-hold" : isIn ? "is-inhale" : "is-exhale"}`;
+  setVayuCue(ph.kind);
+  setVayuDiagram(new Set<VayuId>(VAYU_BREATH_MAP[ph.kind].ids), info.progress);
 
   const visual = breathEnvelope(ph.kind, info.progress);
   if (!reduced.matches) {
     orb.style.setProperty("--pacer-scale", visual.scale.toFixed(3));
-    applySessionBreath(visual.scale, visual.dotT, pacerPlaying ? visual.env : 0, true);
+    applySessionBreath(
+      visual.scale,
+      visual.dotT,
+      pacerPlaying ? visual.env : 0,
+      true,
+      ph.kind,
+      pacerPlaying ? info.progress : null,
+    );
   } else {
-    applySessionBreath(0.74, 0.5, 0, pacerStarted);
+    applySessionBreath(0.74, 0.5, 0, pacerStarted, ph.kind, null);
   }
 
   const sidePrefix = currentPose.sides === 2 ? `${currentSide === "left" ? "Left" : "Right"} side. ` : "";
-  announcePacer(pacerPlaying ? `${sidePrefix}${ph.announce}` : "Paused. Press Resume to continue.");
+  announcePacer(
+    pacerPlaying
+      ? `${sidePrefix}${ph.announce} Winds: ${vayuNames(VAYU_BREATH_MAP[ph.kind].ids)}.`
+      : "Paused. Press Resume to continue.",
+  );
 }
 
 function breathLinkFor(pose: Pose): string {
@@ -918,6 +1287,8 @@ function clearPacerState(): void {
   entryElapsedMs = 0;
   practiceComplete = false;
   lastPhaseKey = "";
+  stopVoicePlayback(true);
+  syncWakeLock();
 }
 
 function resetPracticePacer(): void {
@@ -955,6 +1326,7 @@ function togglePracticePacer(): void {
     slideIndex = 0;
     currentSide = "left";
     lastPhaseKey = "";
+    stopVoicePlayback(true);
     applySlideTransform(0);
     updateSlideUi();
     currentPose = slidePoses[0];
@@ -976,6 +1348,7 @@ function togglePracticePacer(): void {
     pacerElapsedMs = 0;
     pacerLastLive = "";
     lastPhaseKey = "";
+    stopVoicePlayback(true);
     entryElapsedMs = 0;
     entryActive = autoAdvanceOn && entrySeconds > 0;
     pacerLastNow = performance.now();
@@ -984,6 +1357,8 @@ function togglePracticePacer(): void {
     pacerPlaying = !pacerPlaying;
     if (pacerPlaying) {
       pacerLastNow = performance.now();
+      voiceKey = "";
+      lastVoicePoseKey = "";
       if (entryActive) {
         if (soundOn) {
           unlockAudio();
@@ -994,6 +1369,7 @@ function togglePracticePacer(): void {
       }
     } else {
       lastPhaseKey = "";
+      stopVoicePlayback(true);
     }
   }
   updatePacerToggleUi();
@@ -1078,6 +1454,7 @@ function switchSide(): void {
   pacerElapsedMs = 0;
   pacerLastLive = "";
   lastPhaseKey = "";
+  stopVoicePlayback(true);
   entryElapsedMs = 0;
   entryActive = autoAdvanceOn && pacerStarted && pacerPlaying && entrySeconds > 0;
   updateSideUi();
@@ -1100,6 +1477,7 @@ function goToSlide(index: number): void {
   slideIndex = next;
   currentSide = "left";
   lastPhaseKey = "";
+  stopVoicePlayback(true);
   applySlideTransform(0);
   updateSlideUi();
   currentPose = slidePoses[slideIndex];
@@ -1135,6 +1513,7 @@ function advanceAuto(): void {
   entryElapsedMs = 0;
   pacerLastLive = "";
   lastPhaseKey = "";
+  stopVoicePlayback(true);
   playCue("complete");
   updatePacerToggleUi();
   updatePacerFrame();
@@ -1299,7 +1678,10 @@ function renderSequenceList(): void {
           ${breathLine}
           <p>${esc(seq.summary)}</p>
           <p class="small muted sequence-preview">${esc(names)}</p>
-          <button type="button" data-sequence="${esc(seq.id)}" aria-pressed="${isActive}">${isActive ? "Restart this sequence" : "Start this sequence"}</button>
+          <div class="sequence-actions">
+            <button type="button" data-sequence="${esc(seq.id)}" aria-pressed="${isActive}">${isActive ? "Restart this sequence" : "Start this sequence"}</button>
+            <a class="small-btn" href="${esc(lessonUrlFor(seq))}" target="_blank" rel="noopener">Lesson sheet ↗</a>
+          </div>
         </article>`;
     })
     .join("");
@@ -1414,6 +1796,8 @@ function setPracticeView(view: PracticeViewId): void {
 function renderStage(): void {
   const host = document.getElementById("practice-stage");
   if (!host) return;
+  vayuDiagram = null;
+  vayuLastKey = "";
 
   if (!activeSequence || slidePoses.length === 0) {
     host.innerHTML = `<section class="panel practice-empty" aria-label="Practice sequence"><h2>Pick a sequence</h2><p>Choose a practice style and a sequence above to start. The pose slides and breath timer open here.</p></section>`;
@@ -1441,6 +1825,11 @@ function renderStage(): void {
               <span id="seq-count" class="seq-count">Pose 1 of ${slidePoses.length}</span>
               <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="seq-progress-fill"></div></div>
             </div>
+            <div class="seq-links">
+              <a id="pp-lesson-link" class="small-btn" href="${esc(lessonUrlFor(seq))}" target="_blank" rel="noopener">Printable lesson sheet ↗</a>
+              <button type="button" id="pp-share-link" class="small-btn">Copy share link</button>
+            </div>
+            <span class="muted small" id="pp-share-status" role="status"></span>
             <button type="button" id="exit-practice">Exit practice</button>
           </div>
         </div>
@@ -1502,7 +1891,23 @@ function renderStage(): void {
           </div>
           <svg id="session-energy" class="session-energy" role="img" aria-label="Symbolic breath marker: seven chakra centers along a body outline. A gold dot rises on the inhale, rests at the crown during a gentle hold, and settles on the exhale. Traditional / symbolic, not anatomy."></svg>
         </div>
+        <div class="pp-vayu-wrap" id="pp-vayu-wrap" data-lineage="${esc(seq.style)}">
+          <div class="pp-vayu-head">
+            <strong>Directional winds</strong> <span class="badge badge-traditional">Traditional / symbolic</span>
+          </div>
+          <div class="pp-vayu-body">
+            <svg id="pp-vayu-diagram" class="pp-vayu-diagram" role="img" aria-label="Traditional / symbolic, not anatomy."></svg>
+            <div class="pp-vayu-copy">
+              <p class="pp-vayu-lineage"><strong id="pp-vayu-lineage"></strong> · <span id="pp-vayu-lineage-title"></span></p>
+              <p class="pp-vayu-winds" id="pp-vayu-winds"></p>
+              <p class="muted small" id="pp-vayu-lineage-note"></p>
+              <p class="pp-vayu-emphasis" id="pp-vayu-emphasis"></p>
+            </div>
+          </div>
+          <p class="pp-vayu-honesty muted small">A traditional, experiential model of subtle energy, not measured anatomy. <a href="/vayus.html">Open the Five Winds map</a>.</p>
+        </div>
         <p class="muted small session-flow-note"><strong>Breath marker</strong> <span class="badge badge-traditional">Traditional / symbolic</span> The gold dot rises on the inhale, rests at the crown during a gentle hold, and settles on the exhale. Active nodes on the pose brighten with the same breath.</p>
+        <p class="muted small session-flow-note vayu-cue" id="pp-vayu" data-phase="idle"><strong>Five winds</strong> <span class="badge badge-traditional">Traditional / symbolic</span> <span id="pp-vayu-text">${esc(vayuCueText("idle"))}</span> <a href="/vayus.html">Open the Five Winds map</a></p>
         <div class="side-row" id="pp-side-row" hidden>
           <span class="side-pill" id="pp-side-label">Left side</span>
           <button type="button" id="pp-switch-side">Switch to right side</button>
@@ -1515,9 +1920,29 @@ function renderStage(): void {
           <label class="sound-toggle"><input type="checkbox" id="pp-sound-toggle"${soundOn ? " checked" : ""} /> <span>Sound cues</span></label>
           <button type="button" id="pp-sound-test" class="small-btn">Test chime</button>
         </div>
+        <div class="voice-panel" aria-label="Spoken guide settings">
+          <div class="voice-row">
+            <label class="sound-toggle"><input type="checkbox" id="pp-voice-toggle"${voicePrefs.enabled && voiceSupported ? " checked" : ""}${voiceSupported ? "" : " disabled"} /> <span>Spoken guide</span></label>
+            <button type="button" id="pp-voice-test" class="small-btn"${voiceSupported ? "" : " disabled"}>Test voice</button>
+          </div>
+          <div class="voice-fields">
+            <label>Volume <input type="range" id="pp-voice-volume" min="0" max="100" step="5" value="${Math.round(voicePrefs.volume * 100)}"${voiceSupported ? "" : " disabled"} /> <output id="pp-voice-volume-out">${Math.round(voicePrefs.volume * 100)}%</output></label>
+            <label>Timing <select id="pp-voice-timing"${voiceSupported ? "" : " disabled"}>${voiceTimingOptions()}</select></label>
+            <label>Pace <select id="pp-voice-rate"${voiceSupported ? "" : " disabled"}>${voiceRateOptions()}</select></label>
+          </div>
+          <p class="muted small" id="pp-voice-note">${esc(voiceNoteText())}</p>
+        </div>
+        <p class="muted small wake-note" id="pp-wake-status" data-status="${esc(getWakeLockStatus())}" role="status">${esc(wakeLockNote())}</p>
+        <div class="app-panel" aria-label="Install and offline practice">
+          <div class="app-row">
+            <button type="button" id="pp-install" class="small-btn" hidden>Install app</button>
+            <span class="muted small" id="pp-offline-status" role="status"></span>
+          </div>
+          <p class="muted small" id="pp-install-note"></p>
+        </div>
         <p class="breath-hint small" id="pp-hint"></p>
         <p class="muted small" id="pp-note"></p>
-        <p class="muted small" id="pp-reduced" hidden>Reduced motion is on. The circle stays still; follow the words and the count.</p>
+        <p class="muted small" id="pp-reduced" hidden>Reduced motion is on. The circle and directional winds stay still; follow the words and the count.</p>
         <p class="sr-only" id="pp-live" aria-live="polite"></p>
         <p class="small"><a id="pp-open-breath" href="/breath.html">Open the full Breathwork guide</a></p>
       </aside>
@@ -1538,6 +1963,9 @@ function renderStage(): void {
 
   const sessionEnergySvg = document.getElementById("session-energy") as SVGSVGElement | null;
   if (sessionEnergySvg) mountBreathEnergyDiagram(sessionEnergySvg);
+  const vayuSvg = document.getElementById("pp-vayu-diagram") as SVGSVGElement | null;
+  vayuDiagram = vayuSvg ? mountVayuDiagram(vayuSvg, { idPrefix: "pp-vayu-arrow-", compact: true }) : null;
+  updateLineageOverlay();
 
   const dotsHost = document.getElementById("slide-dots")!;
   dotsHost.innerHTML = slidePoses
@@ -1574,6 +2002,60 @@ function renderStage(): void {
     unlockAudio();
     playCue("test");
   });
+
+  // Spoken guide controls: optional built-in voice, independent of bowl cues.
+  const voiceToggle = document.getElementById("pp-voice-toggle") as HTMLInputElement | null;
+  const voiceVolume = document.getElementById("pp-voice-volume") as HTMLInputElement | null;
+  const voiceVolumeOut = document.getElementById("pp-voice-volume-out");
+  const voiceTiming = document.getElementById("pp-voice-timing") as HTMLSelectElement | null;
+  const voiceRate = document.getElementById("pp-voice-rate") as HTMLSelectElement | null;
+  if (voiceToggle) {
+    voiceToggle.checked = voicePrefs.enabled && voiceSupported;
+    voiceToggle.addEventListener("change", () => {
+      voicePrefs = { ...voicePrefs, enabled: voiceToggle.checked && voiceSupported };
+      saveVoicePrefs(voicePrefs);
+      stopVoicePlayback(true);
+      updateVoiceNote();
+      if (voicePrefs.enabled) {
+        // Let the next frame speak the current cue right away.
+        pacerLastNow = performance.now();
+      }
+    });
+  }
+  voiceVolume?.addEventListener("input", () => {
+    const pct = Math.min(100, Math.max(0, Number(voiceVolume.value) || 0));
+    voicePrefs = { ...voicePrefs, volume: pct / 100 };
+    if (voiceVolumeOut) voiceVolumeOut.textContent = `${pct}%`;
+    saveVoicePrefs(voicePrefs);
+  });
+  voiceTiming?.addEventListener("change", () => {
+    const value = voiceTiming.value as VoiceTiming;
+    voicePrefs = { ...voicePrefs, timing: value };
+    saveVoicePrefs(voicePrefs);
+    cancelPendingVoice();
+    cancelSpeech();
+    voiceKey = "";
+  });
+  voiceRate?.addEventListener("change", () => {
+    voicePrefs = { ...voicePrefs, rate: Math.min(1.3, Math.max(0.7, Number(voiceRate.value) || 1)) };
+    saveVoicePrefs(voicePrefs);
+  });
+  document.getElementById("pp-voice-test")?.addEventListener("click", () => {
+    if (!voiceSupported) return;
+    const ok = speakText(
+      "Spoken guide is on. Breathe in. Prana moves inward and up. Breathe out. Apana settles downward.",
+      voicePrefs,
+      true,
+    );
+    const note = document.getElementById("pp-voice-note");
+    if (note && !ok) note.textContent = "This browser could not play a spoken cue. The bowl cues still work.";
+  });
+
+  document.getElementById("pp-share-link")?.addEventListener("click", () => {
+    void copyShareLink();
+  });
+  syncWakeLockUi();
+  refreshPwaUi();
 
   const autoToggle = document.getElementById("auto-toggle") as HTMLInputElement;
   autoToggle.addEventListener("change", () => setAutoAdvance(autoToggle.checked));
@@ -1704,8 +2186,10 @@ function render(): void {
       <a href="/find.html">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
+      <a href="/vayus.html">Five winds</a>
       <a href="/breath.html">Breathwork</a>
       <a href="/tantra.html">Tantra</a>
+      <a href="/vitals.html">Vitals check</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
@@ -1720,7 +2204,7 @@ function render(): void {
         get-into-pose time and breaths per pose, pause or resume at any time, or swipe and use Previous/Next by hand.
         Crystal bowl chimes mark each breath phase, pose change, and side change. One-sided poses alternate left and right
         so you cover both sides.
-        For a seated session with no poses, open <a href="/meditation.html">Guided meditation</a>.
+        The compact directional winds map in the breath panel changes with the practice style and lights each wind with the breath phase.\n        For a seated session with no poses, open <a href="/meditation.html">Guided meditation</a>.
         For Tantric Hatha context, open the <a href="/tantra.html">Tantra guide</a>.
         To search by muscle, organ, or aim and get a custom guide, open <a href="/find.html">Find a practice</a>. Breathe at your own pace.
       </p>
@@ -1746,7 +2230,7 @@ function render(): void {
         <p class="small"><strong>One session, your controls:</strong> The pose slides stay on one side and the breath circle, breath marker, and timer stay on the other. Drag the divider between them (or focus it and use the left and right arrow keys) to resize the breath panel; double-click the divider to reset it. Use <em>Text size → Large</em> for bigger words. On a phone held sideways, the breath panel stays beside the slides. Press Start to run the poses and the breath together, and Pause to stop both. The standalone <a href="/breath.html">Breathwork guide</a> has more breath presets.</p>
         <p class="small"><strong>Why this pose?</strong> Each slide shows why the pose is in the plan. A custom guide from <a href="/find.html">Find a practice</a> shows the planner's own rule-based reason for that pose. A curated sequence shows a reason built from the pose's library data and its place in the flow (opening pose, rest shape, closing rest, or both-sides pose).</p>
         <p class="small"><strong>Practice views:</strong> Standard shows each pose with its usual modifications. Chair and seated shows a seated or chair-supported option on every slide. Wall and props shows a wall, block, blanket, strap, or bolster option. In either view, shapes with no safe version (for example arm balances and inversions on a chair) show a clear <em>Skip in this view</em> note with a safer alternative. ${esc(PRACTICE_VIEW_NOTE)}</p>
-        ${glossaryBar(["kundalini", "prana", "nadi", "bandha", "dharana", "chakra", "subtle-body", "vital-force", "light-body", "kumbhaka"])}
+        ${glossaryBar(["kundalini", "prana", "vayu", "nadi", "bandha", "dharana", "chakra", "subtle-body", "vital-force", "light-body", "kumbhaka"])}
       </div>
       <div>
         <h2>Styles and availability</h2>
@@ -1784,6 +2268,8 @@ function render(): void {
   activeStyle = initial.style;
   renderStyleTabs();
   selectSequence(initial, false);
+  initPwa();
+  refreshPwaUi();
 
   pacerLastNow = performance.now();
   requestAnimationFrame(function loop(now: number) {
@@ -1812,6 +2298,7 @@ function render(): void {
         }
       }
       maybePlayPhaseCue();
+      maybePlayVoiceCue();
     }
     updatePacerFrame();
     updateAutoUi();

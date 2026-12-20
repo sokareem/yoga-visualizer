@@ -447,7 +447,16 @@
         "balasana",
         "savasana",
         "viparita-virabhadrasana",
-        "jathara-parivartanasana"
+        "jathara-parivartanasana",
+        "parsvakonasana",
+        "prasarita-padottanasana",
+        "urdhva-mukha-svanasana",
+        "ashtanga-namaskara",
+        "parivrtta-trikonasana",
+        "malasana",
+        "garudasana",
+        "vrksasana",
+        "trikonasana"
       ],
       "planStyle": "vinyasa",
       "breaths": 3,
@@ -465,7 +474,16 @@
         "balasana",
         "savasana",
         "viparita-virabhadrasana",
-        "jathara-parivartanasana"
+        "jathara-parivartanasana",
+        "parsvakonasana",
+        "prasarita-padottanasana",
+        "urdhva-mukha-svanasana",
+        "ashtanga-namaskara",
+        "parivrtta-trikonasana",
+        "malasana",
+        "garudasana",
+        "vrksasana",
+        "trikonasana"
       ]
     },
     {
@@ -503,7 +521,16 @@
         "makarasana",
         "anantasana",
         "supta-padangusthasana",
-        "siddhasana"
+        "siddhasana",
+        "paschimottanasana",
+        "janu-sirsasana",
+        "supta-baddha-konasana",
+        "sukhasana",
+        "vajrasana",
+        "virasana",
+        "svastikasana",
+        "bharadvajasana",
+        "supta-virasana"
       ],
       "planStyle": "hatha",
       "breaths": 5,
@@ -522,7 +549,16 @@
         "makarasana",
         "anantasana",
         "supta-padangusthasana",
-        "siddhasana"
+        "siddhasana",
+        "paschimottanasana",
+        "janu-sirsasana",
+        "supta-baddha-konasana",
+        "sukhasana",
+        "vajrasana",
+        "virasana",
+        "svastikasana",
+        "bharadvajasana",
+        "supta-virasana"
       ]
     },
     {
@@ -557,7 +593,16 @@
         "bakasana",
         "tittibhasana",
         "adho-mukha-vrksasana",
-        "vrischikasana"
+        "vrischikasana",
+        "urdhva-mukha-svanasana",
+        "parsvakonasana",
+        "malasana",
+        "ubhaya-padangusthasana",
+        "tolasana",
+        "ustrasana",
+        "halasana",
+        "sarvangasana",
+        "parivrtta-trikonasana"
       ],
       "planStyle": "hatha",
       "breaths": 4,
@@ -578,7 +623,16 @@
         "bakasana",
         "tittibhasana",
         "adho-mukha-vrksasana",
-        "vrischikasana"
+        "vrischikasana",
+        "urdhva-mukha-svanasana",
+        "parsvakonasana",
+        "malasana",
+        "ubhaya-padangusthasana",
+        "tolasana",
+        "ustrasana",
+        "halasana",
+        "sarvangasana",
+        "parivrtta-trikonasana"
       ]
     },
     {
@@ -688,7 +742,18 @@
         "savasana",
         "trivikramasana",
         "durvasasana",
-        "adho-mukha-vrksasana"
+        "adho-mukha-vrksasana",
+        "anjaneyasana",
+        "malasana",
+        "parsvakonasana",
+        "parivrtta-trikonasana",
+        "ubhaya-padangusthasana",
+        "navasana",
+        "trikonasana",
+        "pose-of-selkhet",
+        "kakasana",
+        "anantasana",
+        "pose-of-immortality"
       ],
       "planStyle": "hatha",
       "breaths": 4,
@@ -707,7 +772,18 @@
         "savasana",
         "trivikramasana",
         "durvasasana",
-        "adho-mukha-vrksasana"
+        "adho-mukha-vrksasana",
+        "anjaneyasana",
+        "malasana",
+        "parsvakonasana",
+        "parivrtta-trikonasana",
+        "ubhaya-padangusthasana",
+        "navasana",
+        "trikonasana",
+        "pose-of-selkhet",
+        "kakasana",
+        "anantasana",
+        "pose-of-immortality"
       ]
     },
     {
@@ -738,7 +814,17 @@
         "savasana",
         "bakasana",
         "tittibhasana",
-        "adho-mukha-vrksasana"
+        "adho-mukha-vrksasana",
+        "ubhaya-padangusthasana",
+        "parivrtta-trikonasana",
+        "tolasana",
+        "urdhva-mukha-svanasana",
+        "halasana",
+        "sarvangasana",
+        "ashtanga-namaskara",
+        "bharadvajasana",
+        "mandukasana",
+        "parivrtta-janu-sirsasana"
       ],
       "planStyle": "hatha",
       "breaths": 4,
@@ -758,7 +844,17 @@
         "savasana",
         "bakasana",
         "tittibhasana",
-        "adho-mukha-vrksasana"
+        "adho-mukha-vrksasana",
+        "ubhaya-padangusthasana",
+        "parivrtta-trikonasana",
+        "tolasana",
+        "urdhva-mukha-svanasana",
+        "halasana",
+        "sarvangasana",
+        "ashtanga-namaskara",
+        "bharadvajasana",
+        "mandukasana",
+        "parivrtta-janu-sirsasana"
       ]
     },
     {
@@ -794,7 +890,14 @@
         "savasana",
         "jathara-parivartanasana",
         "siddhasana",
-        "parighasana"
+        "parighasana",
+        "bharadvajasana",
+        "mandukasana",
+        "ustrasana",
+        "prasarita-padottanasana",
+        "uttanasana",
+        "paschimottanasana",
+        "adho-mukha-svanasana"
       ],
       "planStyle": "hatha",
       "breaths": 4,
@@ -815,7 +918,14 @@
         "savasana",
         "jathara-parivartanasana",
         "siddhasana",
-        "parighasana"
+        "parighasana",
+        "bharadvajasana",
+        "mandukasana",
+        "ustrasana",
+        "prasarita-padottanasana",
+        "uttanasana",
+        "paschimottanasana",
+        "adho-mukha-svanasana"
       ]
     },
     {
@@ -850,7 +960,15 @@
         "savasana",
         "parighasana",
         "marichyasana",
-        "siddhasana"
+        "siddhasana",
+        "bharadvajasana",
+        "uttanasana",
+        "adho-mukha-svanasana",
+        "gomukhasana",
+        "urdhva-mukha-svanasana",
+        "paschimottanasana",
+        "janu-sirsasana",
+        "supta-padangusthasana"
       ],
       "planStyle": "hatha",
       "breaths": 4,
@@ -869,7 +987,15 @@
         "savasana",
         "parighasana",
         "marichyasana",
-        "siddhasana"
+        "siddhasana",
+        "bharadvajasana",
+        "uttanasana",
+        "adho-mukha-svanasana",
+        "gomukhasana",
+        "urdhva-mukha-svanasana",
+        "paschimottanasana",
+        "janu-sirsasana",
+        "supta-padangusthasana"
       ]
     },
     {
@@ -994,7 +1120,17 @@
         "baddha-konasana",
         "sukhasana",
         "anantasana",
-        "siddhasana"
+        "siddhasana",
+        "uttanasana",
+        "vajrasana",
+        "virasana",
+        "svastikasana",
+        "muktasana",
+        "gorakshasana",
+        "supta-virasana",
+        "bharadvajasana",
+        "mandukasana",
+        "gomukhasana"
       ],
       "planStyle": "restorative",
       "breaths": 6,
@@ -1012,7 +1148,17 @@
         "baddha-konasana",
         "sukhasana",
         "anantasana",
-        "siddhasana"
+        "siddhasana",
+        "uttanasana",
+        "vajrasana",
+        "virasana",
+        "svastikasana",
+        "muktasana",
+        "gorakshasana",
+        "supta-virasana",
+        "bharadvajasana",
+        "mandukasana",
+        "gomukhasana"
       ]
     },
     {
@@ -1056,7 +1202,14 @@
         "savasana",
         "svastikasana",
         "muktasana",
-        "gorakshasana"
+        "gorakshasana",
+        "baddha-konasana",
+        "paschimottanasana",
+        "janu-sirsasana",
+        "dandasana",
+        "ustrasana",
+        "mandukasana",
+        "upavistha-konasana"
       ],
       "planStyle": "kundalini",
       "breaths": 3,
@@ -1075,7 +1228,14 @@
         "savasana",
         "svastikasana",
         "muktasana",
-        "gorakshasana"
+        "gorakshasana",
+        "baddha-konasana",
+        "paschimottanasana",
+        "janu-sirsasana",
+        "dandasana",
+        "ustrasana",
+        "mandukasana",
+        "upavistha-konasana"
       ]
     },
     {
@@ -1114,7 +1274,16 @@
         "janu-sirsasana",
         "savasana",
         "siddhasana",
-        "muktasana"
+        "muktasana",
+        "paschimottanasana",
+        "upavistha-konasana",
+        "gomukhasana",
+        "gorakshasana",
+        "mandukasana",
+        "ustrasana",
+        "halasana",
+        "sarvangasana",
+        "bharadvajasana"
       ],
       "planStyle": "tantra",
       "breaths": 4,
@@ -1131,7 +1300,16 @@
         "janu-sirsasana",
         "savasana",
         "siddhasana",
-        "muktasana"
+        "muktasana",
+        "paschimottanasana",
+        "upavistha-konasana",
+        "gomukhasana",
+        "gorakshasana",
+        "mandukasana",
+        "ustrasana",
+        "halasana",
+        "sarvangasana",
+        "bharadvajasana"
       ]
     }
   ],
@@ -1187,6 +1365,8 @@
     10,
     15,
     20,
-    30
+    30,
+    45,
+    60
   ]
 }

@@ -156,8 +156,10 @@ function renderShell(): void {
       <a href="/find.html" aria-current="page">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
+      <a href="/vayus.html">Five winds</a>
       <a href="/breath.html">Breathwork</a>
       <a href="/tantra.html">Tantra</a>
+      <a href="/vitals.html">Vitals check</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
@@ -227,7 +229,7 @@ function renderShell(): void {
         <h2>How the search and sorting work</h2>
         <p class="small">The search reads pose names, muscle groups, organ and body-area notes, benefits, styles, levels, breath cues, and traditional energy or channel labels. Within one filter type, any selected chip can match (OR). Across filter types, every type must match (AND). Example: aim "Warm up" plus muscle "Hamstrings" needs a warm-up pose that also lists the hamstrings.</p>
         <p class="small"><strong>Theme layer:</strong> plain and obscure words such as "dreaming", "altered consciousness", "grief", or "sexual health" expand into practice themes. A theme adds poses, guided meditations, and pre-curated guides, with its honest limit shown. A close spelling match (for example "meditaton" to "meditation") is shown as "Close match". A theme is a keyword rule, not a diagnosis or treatment.</p>
-        <p class="small"><strong>Practice length:</strong> choose a length in the filter, or type it in words (for example "20 minutes"). The custom guide fits the number of poses and the breaths per pose to that length. Guided meditation cards show the breath count for the chosen length. Length estimates are plain guides, not targets.</p>
+        <p class="small"><strong>Practice length:</strong> choose a length in the filter, or type it in words (for example "20 minutes"). The custom guide fits the number of poses (up to 20 plus a closing rest) and the breaths per pose (2–20) to that length. The planner looks for the longest pose list that lands within about 10% of the chosen length at or above the aim's base breaths, so longer lengths use more poses, and it adds breaths per pose as time allows. Lengths go up to 60 minutes. Fewer poses may be used when a style, level, or body target narrows the pose pool. Time estimates follow the practice timer with auto-advance on: each pose's own breath cue (or the gentle hold pattern), the default 5 s to get into each pose, and both sides for two-sided poses. Guided meditation cards show the breath count for the chosen length. Length estimates are plain guides, not targets.</p>
         <p class="small"><strong>Sort options:</strong> Best match uses a weighted score (name, muscle, organ, aim, benefit, style, breath, and symbolic fields). Easiest and Hardest use the pose level. Strongest symbolic energy score adds the active energy-point scores from the rule-based detector (traditional / symbolic, not measured). Most focused prefers poses with fewer muscle groups. Name A–Z is alphabetical.</p>
         <p class="small">Pre-curated guides match when their aim, theme, or poses fit your search. Guided meditations match by theme, aim, keywords, or chosen length. The custom guide is built by a rule-based planner from this library. It uses beginner and intermediate poses unless you set Level to "All levels". Use "New version" to see another mix from the same search. A style filter, or a style word such as "kemetic" or "hatha" in the query, limits the pose cards and the custom guide to poses with that style tag (Kundalini and Tantra guide matches are listed above because no single pose carries those tags).</p>
       </div>

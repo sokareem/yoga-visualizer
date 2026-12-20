@@ -35,7 +35,7 @@ import {
 } from "./data/bodyTargets";
 import { CHANNEL_BY_ID, ACUPOINT_BY_CODE } from "./data/channels";
 import { CENTERS } from "./data/centers";
-import { STYLE_LABELS, STYLE_ORDER, GENTLE_KUMBHAKA_ID, PRACTICE_SEQUENCES } from "./data/sequences";
+import { STYLE_LABELS, STYLE_ORDER, GENTLE_KUMBHAKA, GENTLE_KUMBHAKA_ID, PRACTICE_SEQUENCES } from "./data/sequences";
 import { detectEnergyPoints } from "./energyDetection";
 
 // Find engine: keyword interpretation, facet filtering, weighted sorting, curated
@@ -80,6 +80,8 @@ export const PRACTICE_LENGTH_OPTIONS: { minutes: number; label: string }[] = [
   { minutes: 15, label: "About 15 minutes" },
   { minutes: 20, label: "About 20 minutes" },
   { minutes: 30, label: "About 30 minutes" },
+  { minutes: 45, label: "About 45 minutes" },
+  { minutes: 60, label: "About 60 minutes" },
 ];
 
 export interface InterpretedQuery {
@@ -204,13 +206,23 @@ export const EXAMPLE_QUERIES = [
 ];
 
 // Planning estimates. A plan fits a chosen length by adjusting the pose count
-// and breaths per pose. Times are plain estimates, not medical prescriptions.
-const PLAN_ENTRY_SEC = 20; // settle into each main pose
-const PLAN_CLOSER_ENTRY_SEC = 10;
-const PLAN_CYCLE_DEFAULT_SEC = 10; // about 4 in / 6 out at the pose's own cue
-const PLAN_CYCLE_KUMBHAKA_SEC = 12; // gentle hold 4 in / 2 hold / 6 out
-const PLAN_MAX_BREATHS = 14;
-const PLAN_MAX_MAINS = 10;
+// and breaths per pose. Times follow the practice timer with auto-advance on:
+// each pose's own breath cue (or the gentle hold pattern), the timer's default
+// entry time, and both sides for two-sided poses. They are plain estimates,
+// not medical prescriptions.
+const PLAN_ENTRY_SEC = 5; // practice timer's default time to get into each side
+const PLAN_CLOSER_ENTRY_SEC = 5;
+const PLAN_CYCLE_FALLBACK_SEC = 10; // only if a pose has no breath cue
+// Limits for a length-fitted custom plan. Longer sessions can add both poses
+// (up to PLAN_MAX_MAINS main poses plus one closing rest) and breaths per pose
+// (up to PLAN_MAX_BREATHS). Without a chosen length, plans stay at 2–7 poses.
+// Keep these in line with MAX_CUSTOM_POSES and MAX_CUSTOM_BREATHS in practice.ts.
+const PLAN_MAX_BREATHS = 20;
+const PLAN_MAX_MAINS = 20;
+// Each breath away from the aim's base pace costs this many seconds when the
+// fit compares breath counts at the same pose count. It keeps the pace near the
+// aim's base while the fit looks for the longest pose list that still fits.
+const PLAN_BREATH_PENALTY_SEC = 12;
 
 // ---------- Text helpers ----------
 
@@ -1386,10 +1398,25 @@ export function buildPracticeUrl(plan: {
 
 // ---------- Duration fit ----------
 
-export function estimatePlanSeconds(mains: number, breaths: number, cycleSec: number, hasCloser: boolean): number {
-  const mainSeconds = mains * (breaths * cycleSec + PLAN_ENTRY_SEC);
-  const closerSeconds = hasCloser ? breaths * cycleSec + PLAN_CLOSER_ENTRY_SEC : 0;
-  return mainSeconds + closerSeconds;
+export interface PlanPoseTiming {
+  sides: number; // 2 when the practice timer alternates left and right sides
+  cycleSec: number; // one breath cycle for this pose in the plan
+}
+
+// Estimated seconds for a plan with auto-advance on. Each main pose takes
+// sides × (breaths × cycle + entry) seconds; each closing rest takes
+// breaths × cycle + entry. This matches the practice timer's default estimate:
+// each pose's own breath cue (or the sequence breath pattern), 5 s to get into
+// each pose or side, and both sides for two-sided poses.
+export function estimatePlanSeconds(
+  mainTimings: PlanPoseTiming[],
+  breaths: number,
+  closerCycles: number[],
+): number {
+  let total = 0;
+  for (const m of mainTimings) total += m.sides * (breaths * m.cycleSec + PLAN_ENTRY_SEC);
+  for (const cycle of closerCycles) total += breaths * cycle + PLAN_CLOSER_ENTRY_SEC;
+  return total;
 }
 
 interface DurationFit {
@@ -1398,29 +1425,56 @@ interface DurationFit {
   seconds: number;
 }
 
-// Picks the pose count and breaths per pose that come closest to the chosen
-// length. Time fit comes first; a breath count near the aim's own pace breaks
-// ties, then a longer plan. Estimates are plain guides, not prescriptions.
+// Picks the pose count and breaths per pose that fit the chosen length.
+// First it looks for the longest pose list (up to PLAN_MAX_MAINS) that has a
+// pace at or above the aim's base breaths and lands within about 10% of the
+// length (at least 30 s), so longer practices use more poses. Within that pose
+// count it picks the pace nearest the target, with the aim's base pace and
+// then more breaths breaking ties. If no pose count fits within that window
+// (for example when style, level, or targets narrow the pool), it falls back
+// to the closest time fit. Estimates are plain guides, not prescriptions.
 export function fitPlanDuration(
   targetMinutes: number,
-  availableMains: number,
+  availableMains: PlanPoseTiming[],
+  closerCycleSec: number | null,
   baseBreaths: number,
-  cycleSec: number,
-  hasCloser: boolean,
 ): DurationFit {
   const targetSec = Math.max(30, targetMinutes * 60);
-  const maxMains = Math.min(PLAN_MAX_MAINS, Math.max(1, availableMains));
+  const tolerance = Math.max(30, targetSec * 0.1);
+  const maxMains = Math.min(PLAN_MAX_MAINS, Math.max(1, availableMains.length));
+  // Running sums so each candidate pose count is O(1).
+  const sideSum = [0];
+  const cycleSideSum = [0];
+  for (const m of availableMains) {
+    sideSum.push(sideSum[sideSum.length - 1] + m.sides);
+    cycleSideSum.push(cycleSideSum[cycleSideSum.length - 1] + m.sides * m.cycleSec);
+  }
   let best: (DurationFit & { score: number }) | null = null;
+  let longest: (DurationFit & { score: number }) | null = null;
   for (let n = 1; n <= maxMains; n++) {
     for (let b = 2; b <= PLAN_MAX_BREATHS; b++) {
-      const seconds = estimatePlanSeconds(n, b, cycleSec, hasCloser);
-      const score = Math.abs(seconds - targetSec) + Math.abs(b - baseBreaths) * 3;
+      const mainSeconds = b * cycleSideSum[n] + PLAN_ENTRY_SEC * sideSum[n];
+      const closerSeconds = closerCycleSec !== null ? b * closerCycleSec + PLAN_CLOSER_ENTRY_SEC : 0;
+      const seconds = mainSeconds + closerSeconds;
+      const error = Math.abs(seconds - targetSec);
+      const score = error + Math.abs(b - baseBreaths) * PLAN_BREATH_PENALTY_SEC;
       if (!best || score < best.score || (score === best.score && n > best.mains)) {
         best = { mains: n, breaths: b, seconds, score };
       }
+      if (error <= tolerance && b >= baseBreaths) {
+        if (
+          !longest ||
+          n > longest.mains ||
+          (n === longest.mains &&
+            (score < longest.score || (score === longest.score && b > longest.breaths)))
+        ) {
+          longest = { mains: n, breaths: b, seconds, score };
+        }
+      }
     }
   }
-  return { mains: best?.mains ?? 1, breaths: best?.breaths ?? baseBreaths, seconds: best?.seconds ?? 0 };
+  const pick = longest ?? best;
+  return { mains: pick?.mains ?? 1, breaths: pick?.breaths ?? baseBreaths, seconds: pick?.seconds ?? 0 };
 }
 
 // A style named in the words of a free-text query (for example "kemetic")
@@ -1514,7 +1568,13 @@ export function planCustomSequence(
     (themeDef ? themeDef.aims.some((a) => TRADITIONAL_AIMS.includes(a)) : false)
       ? GENTLE_KUMBHAKA_ID
       : undefined;
-  const cycleSec = breathPatternId ? PLAN_CYCLE_KUMBHAKA_SEC : PLAN_CYCLE_DEFAULT_SEC;
+  // Gentle-hold plans give every pose the same pattern; other plans use each
+  // pose's own breath cue, as the practice timer does.
+  const overrideCycleSec = breathPatternId
+    ? GENTLE_KUMBHAKA.phases.reduce((sum, p) => sum + p.seconds, 0)
+    : 0;
+  const cycleFor = (pose: Pose): number =>
+    overrideCycleSec || pose.breathCue.inhaleSeconds + pose.breathCue.exhaleSeconds || PLAN_CYCLE_FALLBACK_SEC;
   const baseBreaths = aimDef ? AIM_BREATHS[aimDef.id] : themeAimDef ? AIM_BREATHS[themeAimDef.id] : 4;
   const themeStyle: Style =
     constraintStyle ||
@@ -1531,10 +1591,12 @@ export function planCustomSequence(
 
   const selected: Pose[] = [];
   let fit: DurationFit | null = null;
+  const timingsOf = (list: Pose[]): PlanPoseTiming[] =>
+    list.map((p) => ({ sides: p.sides === 2 ? 2 : 1, cycleSec: cycleFor(p) }));
   const chooseMains = (mainsRaw: Pose[], closer: Pose | null): { list: Pose[]; breaths: number } => {
     const defaultMains = Math.max(1, MAX_PLAN_POSES - (closer ? 1 : 0));
     if (effectiveMinutes > 0) {
-      fit = fitPlanDuration(effectiveMinutes, mainsRaw.length, baseBreaths, cycleSec, Boolean(closer));
+      fit = fitPlanDuration(effectiveMinutes, timingsOf(mainsRaw), closer ? cycleFor(closer) : null, baseBreaths);
       return { list: mainsRaw.slice(0, Math.min(fit.mains, mainsRaw.length)), breaths: fit.breaths };
     }
     return { list: mainsRaw.slice(0, Math.min(defaultMains, mainsRaw.length)), breaths: baseBreaths };
@@ -1697,11 +1759,17 @@ export function planCustomSequence(
   const style: Style =
     constraintStyle || (primaryAim ? (aimDef ? AIM_PLAN_STYLE[aimDef.id] : "hatha") : themeStyle);
 
-  // Estimate the practice length from the final pose list and pace.
-  const mainPoseCount = finalPoses.filter((p) => !REST_CLOSERS.has(p.id)).length;
-  const closerCount = finalPoses.length - mainPoseCount;
-  let estimatedSeconds = estimatePlanSeconds(mainPoseCount, suggestedBreaths, cycleSec, closerCount > 0);
-  if (closerCount > 1) estimatedSeconds += (closerCount - 1) * (suggestedBreaths * cycleSec + PLAN_CLOSER_ENTRY_SEC);
+  // Estimate the practice length from the final pose list and pace, using the
+  // same timing as the practice timer with auto-advance on: each pose's own
+  // breath cue (or the gentle hold pattern), the default entry time, and both
+  // sides for two-sided poses.
+  const mainPoses = finalPoses.filter((p) => !REST_CLOSERS.has(p.id));
+  const closerPoses = finalPoses.filter((p) => REST_CLOSERS.has(p.id));
+  const mainTimings = timingsOf(mainPoses);
+  const mainPoseCount = mainTimings.length;
+  const closerCount = closerPoses.length;
+  const twoSided = mainTimings.some((m) => m.sides === 2);
+  const estimatedSeconds = estimatePlanSeconds(mainTimings, suggestedBreaths, closerPoses.map(cycleFor));
   const estimatedMinutes = Math.max(1, Math.round(estimatedSeconds / 60));
 
   const centerFacetSummary = activeCenters
@@ -1844,11 +1912,15 @@ export function planCustomSequence(
     }
   }
   if (effectiveMinutes > 0) {
-    const pace = breathPatternId ? "the gentle hold (4 in / 2 hold / 6 out)" : "about 4 in / 6 out at the pose's own cue";
+    const pace = breathPatternId
+      ? "the gentle hold breath pattern (4 in / 2 hold / 6 out)"
+      : "each pose's own breath cue";
     const far = Math.abs(estimatedMinutes - effectiveMinutes) > Math.max(2, effectiveMinutes * 0.15);
     notes.push(
-      `Fitted to your chosen length: about ${estimatedMinutes} min at ${suggestedBreaths} slow breaths per pose (${mainPoseCount} main pose${mainPoseCount === 1 ? "" : "s"}${closerCount > 0 ? " plus closing rest" : ""}). The estimate assumes ${pace} plus about 20 s to settle into each pose. Move at your own pace.` +
-        (far ? " This is the closest fit the library can make for that length within the gentle breath limits." : ""),
+      `Fitted to your chosen length: about ${estimatedMinutes} min at ${suggestedBreaths} slow breaths per pose (${mainPoseCount} main pose${mainPoseCount === 1 ? "" : "s"}${closerCount > 0 ? " plus closing rest" : ""}). The estimate follows ${pace} with 5 s to get into each pose or side, the practice timer's default${twoSided ? ", and counts both sides for two-sided poses" : ""}. Move at your own pace.` +
+        (far
+          ? ` This is the closest fit the library can make for that length: a plan uses at most ${PLAN_MAX_MAINS} main poses and ${PLAN_MAX_BREATHS} breaths per pose, and fewer poses when the style, level, or body targets narrow the pose pool.`
+          : ""),
     );
   }
   if (ceiling < 2) {

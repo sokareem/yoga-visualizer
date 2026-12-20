@@ -18,6 +18,26 @@ export const RESPIRATORY_VAGAL_MODEL =
   "Gerritsen & Band 2018, Front Hum Neurosci, respiratory vagal stimulation model";
 export const MUSCLE_LOAD_HEART_RATE =
   "ACSM's Guidelines for Exercise Testing and Prescription, heart rate response to muscle load";
+export const INTEROCEPTION_REVIEW =
+  "Farb et al. 2015, Front Psychol 6:763, 'Interoception, contemplative practice, and health'";
+export const FASCIA_MECHANICS =
+  "Langevin, Churchill & Cipolla 2001, FASEB J 15(12):2275-2282, 'Mechanical signaling through connective tissue: a mechanism for the therapeutic effect of acupuncture'";
+
+// Remote photoplethysmography (rPPG) and HRV measurement context for the
+// Vitals check page. These are method references, not claims that a webcam
+// estimate equals a medical device or that a vital measures an energy center.
+export const RPPG_POS =
+  "Wang, den Brinker, Stuijk & de Haan 2017, IEEE Trans Biomed Eng 64(7):1479-1491, doi:10.1109/TBME.2016.2609282, 'Algorithmic Principles of Remote PPG' (POS method)";
+export const RPPG_CHROM =
+  "de Haan & Jeanne 2013, IEEE Trans Biomed Eng 60(10):2878-2886, doi:10.1109/TBME.2013.2266196, 'Robust Pulse Rate From Chrominance-Based rPPG' (CHROM method)";
+export const RPPG_GREEN =
+  "Verkruysse, Svaasand & Nelson 2008, Opt Express 16(26):21434-21445, doi:10.1364/OE.16.021434, 'Remote plethysmographic imaging using ambient light' (green-channel method)";
+export const RPPG_CARDIOCAM =
+  "CardioCam browser rPPG engine (adityachaturvedii/cardiocam; Apache-2.0 per its LICENSE file; repository README says MIT), used locally for heart rate and breathing rate estimates";
+export const RPPG_LIMITS =
+  "Remote PPG estimates pulse from tiny skin colour changes in video. Motion, uneven light, skin tone, and camera compression can lower accuracy. Values are wellness estimates, not medical measurements.";
+export const HRV_TASK_FORCE =
+  "Task Force of the ESC and NASPE 1996, Circulation 93(5):1043-1065, doi:10.1161/01.CIR.93.5.1043, 'Heart rate variability: standards of measurement, physiological interpretation, and clinical use'";
 
 // Traditional channel / emotion layer. Always traditional or symbolic.
 export const TCM_CHANNELS =

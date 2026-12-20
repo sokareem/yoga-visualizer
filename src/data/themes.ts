@@ -995,7 +995,7 @@ export const THEMES: ThemeDef[] = [
       "viparita-karani",
     ],
     sequenceIds: ["restorative-reset", "tantra-seated-centering", "hatha-slow-open", "wind-down-for-rest"],
-    meditationIds: ["settle-breath", "guided-rest", "morning-wake"],
+    meditationIds: ["settle-breath", "guided-rest", "morning-wake", "open-presence"],
     contextNote:
       "Meditation is a practice, not a cure. Some people feel anxious, spaced out, or emotional during meditation. Stop if that happens. People with trauma, psychosis, severe anxiety, or mania should work with a qualified teacher or clinician.",
     researchNote: `${SLOW_BREATH_NOTE} ${MEDITATION_NOTE}`,
@@ -1055,7 +1055,7 @@ export const THEMES: ThemeDef[] = [
       "prana-vital-force",
       "subtle-body-light-body",
     ],
-    meditationIds: ["root-sacral-grounding", "third-eye-focus", "stillness-intention"],
+    meditationIds: ["root-sacral-grounding", "third-eye-focus", "stillness-intention", "open-presence"],
     contextNote:
       "Kundalini, nadis, and chakras are traditional / symbolic maps, not measured anatomy. This app does not teach kundalini awakening, forceful breathing, or kriya. Intense practices can cause strong distress and need in-person guidance; choose the gentle practices here.",
     researchNote: `${MEDITATION_NOTE} ${ENERGY_NOTE}`,

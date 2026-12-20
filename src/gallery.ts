@@ -3,7 +3,10 @@ import { POSES } from "./data/poses";
 import { CENTERS } from "./data/centers";
 import { BREATH_PATTERNS } from "./data/breathPatterns";
 import { MISSION, MERIDIAN_SHORT_LINE } from "./mission";
-import { glossaryBar, initGlossary } from "./glossaryUI";
+import { glossaryBar, initGlossary, term } from "./glossaryUI";
+import { poseVayuGuide } from "./poseVayus";
+import { poseVayuBoxHtml, drawPoseWinds } from "./poseVayuView";
+import { VAYU_BY_ID } from "./data/vayus";
 import { renderBodyTargets } from "./bodyTargetsView";
 import { BODY_TARGET_SHORT_NOTE } from "./data/bodyTargets";
 import { evidenceForCenter, evidenceForSourceRef } from "./data/evidence";
@@ -144,6 +147,7 @@ function renderCard(pose: Pose): string {
           <h3>Energy flow <span class="badge badge-traditional">Traditional / symbolic</span></h3>
           <p class="small"><strong>${esc(pose.energyFlow.name)}</strong> — ${esc(pose.energyFlow.description)}</p>
         </div>
+        ${poseVayuBoxHtml(pose, { termHtml: term("vayu") })}
         ${renderBodyTargets(pose)}
         ${renderMeridianBox(pose)}
         ${renderEmotions(pose)}
@@ -192,6 +196,7 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number, spine
     }),
   );
 
+  drawPoseWinds(svg, pose, W, H, `pw-${pose.id}`);
   const activeDesc: string[] = [];
   const quietDesc: string[] = [];
 
@@ -250,13 +255,18 @@ function drawOverlay(svg: SVGSVGElement, pose: Pose, W: number, H: number, spine
     svg.appendChild(g);
   }
 
+  const guide = poseVayuGuide(pose);
+  const windDesc = guide.winds
+    .map((id, i) => `${VAYU_BY_ID.get(id)?.name ?? id} (${i === 0 ? "primary" : "supporting"})`)
+    .join(", ");
   const label =
     `Energy center overlay for ${pose.names.english}. ` +
     `Active: ${activeDesc.join(", ") || "none"}. ` +
     `Quiet or subtle: ${quietDesc.join(", ") || "none"}. ` +
     `Energy flow: ${pose.energyFlow.name}. ${pose.energyFlow.description}. ` +
+    `Five winds for this pose: ${windDesc}; colored arrows show their symbolic directions. ` +
     `Detection basis: ${detection.basis} ` +
-    `Energy scores, detection, and flow are traditional and symbolic, not measured.`;
+    `Energy scores, detection, flow, and winds are traditional and symbolic, not measured.`;
   svg.setAttribute("aria-label", label);
 }
 
@@ -406,8 +416,10 @@ function render(): void {
       <a href="/find.html">Find a practice</a>
       <a href="/meditation.html">Meditation</a>
       <a href="/journey.html">Energy journey</a>
+      <a href="/vayus.html">Five winds</a>
       <a href="/breath.html">Breathwork</a>
       <a href="/tantra.html">Tantra</a>
+      <a href="/vitals.html">Vitals check</a>
       <a href="/channels.html">Body &amp; channels</a>
     </nav>
     <header class="gallery-header">
@@ -422,6 +434,7 @@ function render(): void {
         · <a href="/meditation.html">Guided meditation</a>
         · <a href="/journey.html">Energy journey</a>
         · <a href="/breath.html">Breathwork visual guide</a>
+        · <a href="/vitals.html">Vitals check</a>
         · <a href="/channels.html">Body &amp; channels guide and research notes</a>
         · <a href="/quad.html">GLSL smoke test</a>
       </p>
@@ -434,7 +447,7 @@ function render(): void {
         acupoints as discrete anatomical structures (Ahn et al. 2008; NCCIH 2019).
         <a href="/channels.html#research-findings">Read the cited research notes</a>.
       </p>
-      ${glossaryBar(["chakra", "prana", "nadi", "subtle-body", "meridian", "acupoint"], "Energy words on this page — open any word:")}
+      ${glossaryBar(["chakra", "prana", "vayu", "nadi", "subtle-body", "meridian", "acupoint"], "Energy words on this page — open any word:")}
     </header>
     <section class="safety compact" role="note" aria-label="Safety notice">
       <p><strong>Educational tool only — not medical advice.</strong> Stop if you feel pain, dizziness, chest pressure, or numbness.
@@ -449,6 +462,7 @@ function render(): void {
           <li><span class="legend-dot small"></span> Small dashed ring = quiet center (not listed, score 0).</li>
           <li><span class="legend-swatch" style="background:hsl(130 75% 55%)"></span> Color = the center's fixed hue (e.g. Heart = green). Number in the card list = exact score.</li>
           <li><span class="legend-dot flow"></span> Moving gold dot = symbolic energy flow, paced by the pose's breath cue. Rising goes up the spine; grounding goes down; circulating rises on inhale and returns on exhale; expanding moves out from the middle; centering gathers toward the middle. Poses that are still show no dot.</li>
+          <li><span class="legend-swatch" style="background:#1f8a70"></span> Colored arrows = the five winds of this pose (teal Prana, amber Apana, ochre Samana, violet Udana, rose Vyana). The primary wind is brighter and the supporting winds are lighter. The arrows show traditional symbolic directions, not measured energy.</li>
           <li><span class="badge badge-traditional">Traditional / symbolic</span> All energy-center scores, detection reasons, and flows carry this label. The detector is a rule-based symbolic map, not a body scan or measurement.</li>
         </ul>
         <p class="muted small">With reduced motion turned on, the gold dots rest still and the flow text stays readable.</p>
